@@ -13,7 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link href="style.css?v=signature-11" rel="stylesheet">
-  <link href="risultati.css?v=1" rel="stylesheet">
+  <link href="risultati.css?v=2" rel="stylesheet">
 </head>
 <body class="results-page" id="top">
   <div class="nav-wrapper">
@@ -98,8 +98,8 @@
             <div><h3>Fatturato per anno</h3><p>Valori in euro, dal 2022 al 2026.</p></div>
             <div class="rp-legend"><span><i class="rp-key"></i> Consuntivo</span><span><i class="rp-key rp-key-forecast"></i> Previsione</span></div>
           </div>
-          <div class="rp-chart rp-chart-wide"><canvas id="fatturatoChart" role="img" aria-label="Grafico del fatturato annuale. Dati disponibili nella tabella sottostante."></canvas></div>
-          <details class="rp-data" data-chart="fatturatoChart"><summary>Consulta i dati del fatturato</summary><div class="rp-table"></div></details>
+          <div class="rp-chart rp-chart-wide"><canvas id="fatturatoChart" role="img" aria-label="Grafico del fatturato annuale. Dati disponibili con il pulsante Dettagli."></canvas></div>
+          <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="fatturatoChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Fatturato per anno"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
         </article>
       </div>
     </section>
@@ -115,13 +115,13 @@
             <div class="rp-card-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Clienti gestiti</h3><p>Portafoglio attivo per anno.</p></div></div>
             <div class="rp-chart"><canvas id="clientiChart" role="img" aria-label="Grafico dei clienti gestiti per anno."></canvas></div>
-            <details class="rp-data" data-chart="clientiChart"><summary>Consulta i dati</summary><div class="rp-table"></div></details>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="clientiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Clienti gestiti"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card">
             <div class="rp-card-icon"><i class="bi bi-file-earmark-check" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Contratti chiusi</h3><p>Trattative concluse per anno.</p></div></div>
             <div class="rp-chart"><canvas id="contrattiChart" role="img" aria-label="Grafico dei contratti chiusi per anno."></canvas></div>
-            <details class="rp-data" data-chart="contrattiChart"><summary>Consulta i dati</summary><div class="rp-table"></div></details>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="contrattiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Contratti chiusi"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card rp-review">
             <div class="rp-card-icon"><i class="bi bi-chat-quote" aria-hidden="true"></i></div>
@@ -143,12 +143,12 @@
           <article class="rp-card">
             <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale.</p></div></div>
             <div class="rp-chart rp-chart-tall"><canvas id="incidenzaChart" role="img" aria-label="Grafico dell'incidenza percentuale per anno."></canvas></div>
-            <details class="rp-data" data-chart="incidenzaChart"><summary>Consulta i dati</summary><div class="rp-table"></div></details>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="incidenzaChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Incidenza sul fatturato"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card">
             <div class="rp-card-head"><div><h3>Evoluzione del ticket medio</h3><p>Valore medio del singolo contratto in euro.</p></div></div>
             <div class="rp-chart rp-chart-tall"><canvas id="ticketChart" role="img" aria-label="Grafico del ticket medio per anno."></canvas></div>
-            <details class="rp-data" data-chart="ticketChart"><summary>Consulta i dati</summary><div class="rp-table"></div></details>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="ticketChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Ticket medio"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
         </div>
       </div>
@@ -174,19 +174,38 @@
           <article class="rp-card">
             <div class="rp-card-head"><div><h3>Modalità di incasso</h3><p>Distribuzione dei termini di pagamento.</p></div></div>
             <div class="rp-chart rp-chart-tall"><canvas id="pagamentiChart" role="img" aria-label="Grafico della distribuzione dei termini di pagamento."></canvas></div>
-            <details class="rp-data" data-chart="pagamentiChart"><summary>Consulta i dati</summary><div class="rp-table"></div></details>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="pagamentiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Modalità di incasso"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
         </div>
         <p class="rp-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> I dati sono stime semplificate e arrotondate, riportate a scopo illustrativo. Non costituiscono comunicazioni ufficiali dell’azienda né garanzia di risultati futuri.</p>
       </div>
     </section>
   </main>
+  <dialog class="rp-dialog" id="rpDataDialog" aria-labelledby="rp-dialog-title" aria-describedby="rp-dialog-description">
+    <div class="rp-dialog-inner">
+      <header class="rp-dialog-header">
+        <div>
+          <p class="rp-dialog-label"><i class="bi bi-table" aria-hidden="true"></i> Dati del grafico</p>
+          <h2 id="rp-dialog-title"></h2>
+          <p id="rp-dialog-description"></p>
+        </div>
+        <button type="button" class="rp-dialog-close" aria-label="Chiudi i dettagli" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </header>
+      <div class="rp-dialog-body">
+        <table class="rp-dialog-table">
+          <thead><tr><th scope="col" id="rp-dialog-label">Periodo</th><th scope="col" id="rp-dialog-unit">Valore</th></tr></thead>
+          <tbody id="rp-dialog-rows"></tbody>
+        </table>
+      </div>
+      <p class="rp-dialog-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Valori indicativi e arrotondati.</p>
+    </div>
+  </dialog>
   <footer class="rp-footer"><div class="rp-shell"><p><span id="currentYear"></span> — Sviluppato da Alessandro Idà</p></div></footer>
   <a href="#" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=signature-9"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="risultati.js?v=1"></script>
+  <script src="risultati.js?v=2"></script>
 </body>
 </html>
 
