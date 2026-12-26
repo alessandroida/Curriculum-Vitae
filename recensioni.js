@@ -5,6 +5,76 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 767px)');
   const behavior = () => reduced.matches ? 'auto' : 'smooth';
+  const format = number => String(number).padStart(2, '0');
+
+  page.querySelectorAll('.rv-mobile-jump a').forEach(link => {
+    link.addEventListener('click', () => { link.closest('details').open = false; });
+  });
+
+  // Pause while the reader interacts, leaves the page, or requests less motion.
+  function autoplay(root, pause, advance) {
+    if (!root || !pause) return () => {};
+    let paused = reduced.matches, visible = !('IntersectionObserver' in window);
+    let hovering = false, focused = false, timer;
+    function syncButton() {
+      pause.setAttribute('aria-label', paused ? 'Avvia il carosello' : 'Metti in pausa il carosello');
+      pause.setAttribute('aria-pressed', String(paused));
+      const icon = pause.querySelector('i');
+      if (icon) icon.className = 'bi ' + (paused ? 'bi-play-fill' : 'bi-pause-fill');
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (paused || !visible || hovering || focused || document.hidden) return;
+      timer = setTimeout(() => { advance(); schedule(); }, 6500);
+    }
+    pause.addEventListener('click', () => { paused = !paused; syncButton(); schedule(); });
+    root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; schedule(); } });
+    root.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovering = false; schedule(); } });
+    root.addEventListener('focusin', () => { focused = true; schedule(); });
+    root.addEventListener('focusout', event => { focused = root.contains(event.relatedTarget); schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    reduced.addEventListener('change', () => { paused = reduced.matches; syncButton(); schedule(); });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        schedule();
+      }, { threshold: .12 });
+      observer.observe(root);
+    }
+    syncButton();
+    schedule();
+    return schedule;
+  }
+
+  const show = page.querySelector('.rv-show');
+  if (show) {
+    const slides = [...show.querySelectorAll('.rv-show-slide')];
+    const controls = show.querySelector('.rv-show-controls');
+    const indicator = show.querySelector('.rv-show-indicator');
+    const progress = show.querySelector('.rv-show-progress span');
+    const status = show.querySelector('.rv-sr-status');
+    if (slides.length > 1 && controls && indicator && progress) {
+      let index = 0;
+      function select(next, announce = false) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+          slide.inert = !active;
+        });
+        indicator.textContent = format(index + 1) + ' / ' + format(slides.length);
+        progress.style.setProperty('--progress', (index + 1) / slides.length);
+        if (announce && status) status.textContent = 'Testimonianza ' + (index + 1) + ' di ' + slides.length;
+      }
+      select(0);
+      show.classList.add('rv-show-ready');
+      controls.hidden = false;
+      const reset = autoplay(show, show.querySelector('.rv-show-pause'), () => select(index + 1));
+      show.querySelector('.rv-show-prev').addEventListener('click', () => { select(index - 1, true); reset(); });
+      show.querySelector('.rv-show-next').addEventListener('click', () => { select(index + 1, true); reset(); });
+    }
+  }
 
   const track = page.querySelector('.rv-track');
   const controls = page.querySelector('.rv-carousel-controls');
@@ -30,34 +100,37 @@
         Math.abs(value - track.scrollLeft) < Math.abs(positions[best] - track.scrollLeft) ? index : best, 0);
     }
     function update() {
-      const positions = stops();
-      const index = nearest(positions);
-      indicator.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(positions.length).padStart(2, '0');
+      const positions = stops(), index = nearest(positions);
+      indicator.textContent = format(index + 1) + ' / ' + format(positions.length);
       indicator.setAttribute('aria-label', 'Pagina ' + (index + 1) + ' di ' + positions.length);
-      prev.disabled = track.scrollLeft < 3;
-      next.disabled = track.scrollLeft >= positions[positions.length - 1] - 3;
       progress.style.setProperty('--progress', (index + 1) / positions.length);
       controls.hidden = positions.length < 2;
     }
     function move(direction) {
       const positions = stops();
-      const index = Math.max(0, Math.min(positions.length - 1, nearest(positions) + direction));
+      const index = (nearest(positions) + direction + positions.length) % positions.length;
       track.scrollTo({ left: positions[index], behavior: behavior() });
     }
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
+    indicator.setAttribute('aria-live', 'off');
+    update();
+    const reset = autoplay(track.closest('.rv-section'), controls.querySelector('.rv-pause'), () => {
+      if (stops().length > 1) move(1);
+    });
+    prev.addEventListener('click', () => { move(-1); reset(); });
+    next.addEventListener('click', () => { move(1); reset(); });
     track.addEventListener('keydown', event => {
       if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
+      reset();
     });
+    track.addEventListener('touchstart', reset, { passive: true });
     let frame = 0;
     track.addEventListener('scroll', () => {
       if (frame) return;
       frame = requestAnimationFrame(() => { frame = 0; update(); });
     }, { passive: true });
     window.addEventListener('resize', update);
-    update();
   }
 
   const layout = page.querySelector('.rv-tabs-layout');
@@ -115,7 +188,7 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: .12 });
-    page.querySelectorAll('.rv-timeline .rv-quote, .rv-slide .rv-quote, .rv-value-quote, .rv-private-quote')
+    page.querySelectorAll('.rv-slide .rv-quote, .rv-value-quote, .rv-private-quote')
       .forEach(quote => observer.observe(quote));
   }
 })();
