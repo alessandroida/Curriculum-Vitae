@@ -2,59 +2,83 @@
   'use strict';
   const page = document.querySelector('.projects-page');
   if (!page) return;
-  const cards = [...page.querySelectorAll('.pj-case')];
-  const filter = page.querySelector('.pj-filter');
-  const buttons = [...page.querySelectorAll('[data-filter]')];
-  const count = page.querySelector('.pj-count');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let selected = 'all';
+  const dialog = page.querySelector('#pjProjectDialog');
+  const closeButton = dialog?.querySelector('.pj-dialog-close');
+  const title = dialog?.querySelector('#pj-dialog-title');
+  const category = dialog?.querySelector('#pj-dialog-category');
+  const description = dialog?.querySelector('#pj-dialog-description');
+  const parts = dialog?.querySelector('.pj-dialog-parts');
+  const placeholder = dialog?.querySelector('.pj-media-placeholder');
+  let opener = null;
+  let backdropPressed = false;
 
-  function applyFilter(value, updateHash = true) {
-    selected = value;
-    let visible = 0;
-    cards.forEach(card => {
-      const match = value === 'all' || card.dataset.category === value;
-      card.hidden = !match;
-      if (match) {
-        visible++;
-        card.classList.remove('pj-reveal');
-      }
+  if (dialog && typeof dialog.showModal === 'function') {
+    page.querySelectorAll('.pj-details summary').forEach(trigger => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', event => {
+        const card = trigger.closest('.pj-case');
+        if (!card || dialog.open) return;
+        const source = card.querySelector('.pj-parts');
+        if (!source) return;
+        title.textContent = card.querySelector('h3').textContent;
+        category.textContent = card.querySelector('.pj-kicker').textContent;
+        description.textContent = card.querySelector('.pj-case-summary').textContent;
+        parts.replaceChildren(source.cloneNode(true));
+
+        // Each project can provide its own image using data-image and data-image-alt.
+        const oldImage = dialog.querySelector('.pj-dialog-image');
+        const image = document.createElement('img');
+        image.className = 'pj-dialog-image';
+        image.hidden = true;
+        image.alt = card.dataset.imageAlt || 'Immagine del progetto ' + title.textContent;
+        oldImage.replaceWith(image);
+        placeholder.hidden = false;
+        if (card.dataset.image) {
+          image.addEventListener('load', () => { image.hidden = false; placeholder.hidden = true; }, { once: true });
+          image.addEventListener('error', () => { image.hidden = true; placeholder.hidden = false; }, { once: true });
+          image.src = card.dataset.image;
+        }
+        try {
+          dialog.showModal();
+        } catch {
+          return; // Native details remain available if the dialog cannot open.
+        }
+        event.preventDefault();
+        opener = trigger;
+        document.documentElement.classList.add('pj-dialog-open');
+        dialog.scrollTop = 0;
+        closeButton.focus({ preventScroll: true });
+      });
     });
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
-    if (count) count.textContent = visible + (visible === 1 ? ' progetto' : ' progetti');
-    const target = document.getElementById(location.hash.slice(1));
-    if (updateHash && target?.closest('.pj-case')?.hidden) {
-      history.replaceState(null, '', '#progetti');
+    closeButton.addEventListener('click', () => dialog.close());
+    function outside(event) {
+      const r = dialog.getBoundingClientRect();
+      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
     }
+    dialog.addEventListener('pointerdown', event => { backdropPressed = event.target === dialog && outside(event); });
+    dialog.addEventListener('click', event => {
+      if (backdropPressed && event.target === dialog && outside(event)) dialog.close();
+      backdropPressed = false;
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('pj-dialog-open');
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    });
   }
 
-  if (filter && buttons.length) {
-    buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
-    filter.hidden = false;
-  }
-
-  function prepareTarget(hash) {
-    const target = document.getElementById(hash.replace(/^#/, ''));
-    if (!target) return null;
-    const card = target.closest('.pj-case');
-    if (card) {
-      if (card.hidden) applyFilter('all', false);
-      card.classList.remove('pj-reveal');
-      const details = card.querySelector('details');
-      if (details) details.open = true;
-    }
-    return target;
-  }
-
-  // Keep the address and browser history in sync with section links.
+  // Keep section links and the browser history in sync.
   page.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = link.getAttribute('href');
-    const target = prepareTarget(hash);
+    const target = document.getElementById(hash.slice(1));
     if (!target) return;
     event.preventDefault();
     event.stopPropagation();
+    const mobileIndex = link.closest('.pj-mobile-index');
+    if (mobileIndex) mobileIndex.open = false;
     if (location.hash !== hash) history.pushState(null, '', hash);
     target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
     if (event.detail === 0) {
@@ -62,28 +86,24 @@
       target.focus({ preventScroll: true });
     }
   }, true);
-  window.addEventListener('hashchange', () => prepareTarget(location.hash));
-  if (location.hash) prepareTarget(location.hash);
 
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.remove('pj-reveal');
+        entry.target.classList.remove('pj-step-pending');
         observer.unobserve(entry.target);
       });
-    }, { threshold: .06 });
-    cards.forEach(card => {
-      // Keep initially visible cards and deep-linked content immediately readable.
-      if (card.getBoundingClientRect().top < window.innerHeight || '#' + card.id === location.hash) return;
-      card.classList.add('pj-reveal');
-      observer.observe(card);
+    }, { threshold: .12 });
+    page.querySelectorAll('.pj-step').forEach(step => {
+      if (step.getBoundingClientRect().top < window.innerHeight) return;
+      step.classList.add('pj-step-pending');
+      observer.observe(step);
     });
     reduced.addEventListener('change', () => {
-      if (reduced.matches) {
-        cards.forEach(card => card.classList.remove('pj-reveal'));
-        observer.disconnect();
-      }
+      if (!reduced.matches) return;
+      page.querySelectorAll('.pj-step-pending').forEach(step => step.classList.remove('pj-step-pending'));
+      observer.disconnect();
     });
   }
 })();
