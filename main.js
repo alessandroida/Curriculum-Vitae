@@ -246,3 +246,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+/* Animate the hero metrics once, when they enter the viewport. */
+(() => {
+    const init = () => {
+        const metrics = document.querySelectorAll('.signature-metric');
+        if (!metrics.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const format = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
+        const animate = metric => {
+            const number = metric.querySelector('[data-count]');
+            if (!number) return;
+            const target = Number(number.dataset.count);
+            const start = performance.now();
+            metric.classList.add('is-counted');
+            const frame = now => {
+                const progress = Math.min((now - start) / 1400, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = target < 10 && !Number.isInteger(target)
+                    ? Math.round(target * eased * 10) / 10
+                    : Math.round(target * eased);
+                number.textContent = format.format(value);
+                if (progress < 1) requestAnimationFrame(frame);
+            };
+            requestAnimationFrame(frame);
+        };
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animate(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        metrics.forEach(metric => observer.observe(metric));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
