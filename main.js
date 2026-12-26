@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const id = this.getAttribute('href');
-            if (id === '#') return;
+            if (id === '#' || this.id === 'scrollTopBtn') return;
 
             const target = document.querySelector(id);
             if (target) {
@@ -74,17 +74,22 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ── Scroll to Top Button ── */
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 400) {
-                scrollTopBtn.classList.add('show');
-            } else {
-                scrollTopBtn.classList.remove('show');
-            }
-        }, { passive: true });
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const updateScrollTop = () => scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+        window.addEventListener('scroll', updateScrollTop, { passive: true });
+        window.addEventListener('pageshow', updateScrollTop);
+        updateScrollTop();
 
         scrollTopBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+            if (e.detail === 0) {
+                const heading = document.querySelector('main h1') || document.querySelector('h1');
+                if (heading) {
+                    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+                    heading.focus({ preventScroll: true });
+                }
+            }
         });
     }
 
