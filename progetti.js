@@ -24,7 +24,26 @@
         title.textContent = card.querySelector('h3').textContent;
         category.textContent = card.querySelector('.pj-kicker').textContent;
         description.textContent = card.querySelector('.pj-case-summary').textContent;
-        parts.replaceChildren(source.cloneNode(true));
+        const sequence = source.cloneNode(true);
+        const icons = ['bi-bullseye', 'bi-diagram-3', 'bi-graph-up-arrow'];
+        sequence.querySelectorAll('.pj-part').forEach((part, index) => {
+          const top = document.createElement('div');
+          top.className = 'pj-part-top';
+          const number = document.createElement('span');
+          number.className = 'pj-part-number';
+          number.textContent = String(index + 1).padStart(2, '0');
+          number.setAttribute('aria-hidden', 'true');
+          const icon = document.createElement('i');
+          icon.className = 'bi ' + icons[index];
+          icon.setAttribute('aria-hidden', 'true');
+          top.append(number, icon);
+          const oldHeading = part.querySelector('h4');
+          const heading = document.createElement('h3');
+          heading.textContent = oldHeading.textContent;
+          oldHeading.replaceWith(heading);
+          part.prepend(top);
+        });
+        parts.replaceChildren(sequence);
 
         // Each project can provide its own image using data-image and data-image-alt.
         const oldImage = dialog.querySelector('.pj-dialog-image');
@@ -68,8 +87,28 @@
     });
   }
 
+  const topButton = page.querySelector('#scrollTopBtn');
+  if (topButton) {
+    const syncTopButton = () => topButton.classList.toggle('show', window.scrollY > 400);
+    window.addEventListener('scroll', syncTopButton, { passive: true });
+    window.addEventListener('pageshow', syncTopButton);
+    syncTopButton();
+  }
+
   // Keep section links and the browser history in sync.
   page.addEventListener('click', event => {
+    const topLink = event.target.closest('.scroll-top-btn');
+    if (topLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      event.stopPropagation();
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+      if (event.detail === 0) {
+        const heading = page.querySelector('#pj-title');
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+      }
+      return;
+    }
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = link.getAttribute('href');
