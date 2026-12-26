@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ── AOS init ── */
-    AOS.init({
+    if (window.AOS) AOS.init({
         duration: 800,
         easing: 'ease-out-cubic',
         once: true,
@@ -154,7 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = evoHub.querySelectorAll('.evo-dot');
         const stageKicker = document.getElementById('evoStageKicker');
         const stageTitle = document.getElementById('evoStageTitle');
-        const stageImpact = document.getElementById('evoStageImpact');
         const beforeText = document.getElementById('evoBeforeText');
         const afterText = document.getElementById('evoAfterText');
         const comparison = document.getElementById('evoComparison');
@@ -176,7 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 stageKicker.textContent = `Pilastro ${item.num}`;
                 stageTitle.textContent = item.title;
-                stageImpact.innerHTML = `<i class="bi bi-lightning-charge-fill"></i> ${item.impact}`;
                 beforeText.textContent = item.before;
                 afterText.textContent = item.after;
                 comparison.classList.remove('is-switching');
@@ -281,6 +279,36 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }, { threshold: 0.2 });
         metrics.forEach(metric => observer.observe(metric));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
+
+
+/* Reveal home content as it enters the viewport. Content stays visible without JavaScript. */
+(() => {
+    const init = () => {
+        const home = document.querySelector('.home-page');
+        if (!home || !('IntersectionObserver' in window) ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const items = [...home.querySelectorAll('[data-reveal]')];
+        if (!items.length) return;
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+        items.forEach(item => observer.observe(item));
+        home.classList.add('reveal-ready');
+        home.addEventListener('focusin', event => {
+            const item = event.target.closest('[data-reveal]');
+            if (item) {
+                item.classList.add('is-revealed');
+                observer.unobserve(item);
+            }
+        });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
