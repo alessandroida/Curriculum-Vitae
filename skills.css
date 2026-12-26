@@ -461,3 +461,85 @@
   .skills-editorial .sp-dossier-details p { grid-template-columns: 1fr; gap: 2px; }
   .skills-editorial .sp-dossier-details { gap: 10px; }
 }
+
+/* Competenze commerciali e digitali */
+.skills-editorial .sp-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+.skills-editorial .sp-cap-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(22px,2.7vw,34px);
+  border: 1px solid #dce5e8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(0,45,65,.045);
+}
+.skills-editorial .sp-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.skills-editorial .sp-cap-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--main);
+  font-size: 1.25rem;
+}
+.skills-editorial .sp-cap-number {
+  color: #668393;
+  font-size: .78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.skills-editorial .sp-cap-card h3 {
+  margin: 0 0 9px;
+  color: var(--main);
+  font-size: clamp(1.35rem,2.1vw,1.8rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.skills-editorial .sp-cap-card > p {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: .96rem;
+  line-height: 1.65;
+}
+.skills-editorial .sp-cap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e6eaec;
+}
+.skills-editorial .sp-cap-tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #dce3e6;
+  border-radius: 6px;
+  background: #f5f7f8;
+  color: #284b5d;
+  font-size: .77rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+@media (max-width: 767.98px) {
+  .skills-editorial .sp-cap-grid { grid-template-columns: 1fr; gap: 11px; }
+  .skills-editorial .sp-cap-card { padding: 19px; border-radius: 10px; }
+  .skills-editorial .sp-cap-top { margin-bottom: 14px; }
+  .skills-editorial .sp-cap-card > p { font-size: .91rem; margin-bottom: 14px; }
+  .skills-editorial .sp-cap-tags { gap: 6px; padding-top: 12px; }
+  .skills-editorial .sp-cap-tags span { font-size: .73rem; padding: 5px 8px; }
+}
