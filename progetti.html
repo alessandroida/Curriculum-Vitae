@@ -18,7 +18,7 @@
 
     <link href="style.css?v=signature-8" rel="stylesheet">
   <link href="mobile-nav.css?v=1" rel="stylesheet">
-  <link href="progetti.css?v=3" rel="stylesheet">
+  <link href="progetti.css?v=4" rel="stylesheet">
 </head>
 
 <body class="projects-page" id="top">
@@ -200,10 +200,16 @@
         <ol class="pj-timeline"><li><div class="pj-step"><span class="pj-step-number">01</span><div><h3>Analisi e fattibilità</h3><p>Definisco obiettivi, vincoli e opportunità.</p></div></div></li><li><div class="pj-step"><span class="pj-step-number">02</span><div><h3>Pianificazione</h3><p>Organizzo attività, priorità e tempi.</p></div></div></li><li><div class="pj-step"><span class="pj-step-number">03</span><div><h3>Progettazione</h3><p>Raccolgo i requisiti e definisco la soluzione.</p></div></div></li><li><div class="pj-step"><span class="pj-step-number">04</span><div><h3>Realizzazione</h3><p>Coordino lo sviluppo e le attività operative.</p></div></div></li><li><div class="pj-step"><span class="pj-step-number">05</span><div><h3>Test e rilascio</h3><p>Verifico il funzionamento prima del rilascio.</p></div></div></li><li><div class="pj-step"><span class="pj-step-number">06</span><div><h3>Monitoraggio</h3><p>Seguo i risultati e le esigenze di manutenzione.</p></div></div></li></ol>
       </div>
     </section>
-    <section class="pj-contact">
-      <div class="pj-shell pj-contact-inner">
-        <div><p class="pj-kicker">Contatti</p><h2>Parliamo di progetti</h2><p>Per informazioni sul mio percorso e sulle collaborazioni professionali.</p></div>
-        <a class="pj-button" href="index.html#contatti">Contattami <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <section class="pj-contact" aria-labelledby="pj-contact-title">
+      <div class="pj-shell">
+        <div class="pj-contact-panel">
+          <div class="pj-contact-copy">
+            <p class="pj-kicker pj-kicker-dark">Contatti</p>
+            <h2 id="pj-contact-title">Parliamo di progetti</h2>
+            <p>Per informazioni sul mio percorso e sulle collaborazioni professionali.</p>
+          </div>
+          <a class="pj-button" href="index.html#contatti">Contattami <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
   </main>
@@ -226,9 +232,10 @@
       </div>
     </div>
   </dialog>
-  <footer class="pj-footer"><div class="pj-shell"><p><span id="currentYear"></span> — Sviluppato da Alessandro Idà</p><a href="#top">Torna all’inizio <i class="bi bi-arrow-up" aria-hidden="true"></i></a></div></footer>
+  <footer class="pj-footer"><div class="pj-shell"><p><span id="currentYear"></span> — Sviluppato da Alessandro Idà</p></div></footer>
+  <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=mobile-nav-1"></script>
-  <script src="progetti.js?v=2"></script>
+  <script src="progetti.js?v=3"></script>
 </body>
 </html>
