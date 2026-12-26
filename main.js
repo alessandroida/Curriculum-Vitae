@@ -402,3 +402,48 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
     else init();
 })();
+
+
+/* Reveal each project card independently in Panoramica. */
+(() => {
+    const init = () => {
+        const grid = document.querySelector('.home-page #progetti .projects-bento-grid');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!grid || reduced.matches || !('IntersectionObserver' in window)) return;
+        const cards = [...grid.querySelectorAll('.pb-card')];
+        if (!cards.length) return;
+        const enter = card => {
+            card.classList.remove('project-pending');
+            card.classList.add('project-entered');
+        };
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                enter(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0, rootMargin: '0px 0px -3% 0px' });
+        cards.forEach((card, index) => {
+            card.style.setProperty('--project-entry-delay', (index % 3) * 65 + 'ms');
+            const rect = card.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) enter(card);
+            else {
+                card.classList.add('project-pending');
+                observer.observe(card);
+            }
+        });
+        grid.classList.add('project-reveal-ready');
+        grid.addEventListener('focusin', event => {
+            const card = event.target.closest('.pb-card');
+            if (card) { enter(card); observer.unobserve(card); }
+        });
+        reduced.addEventListener('change', () => {
+            if (!reduced.matches) return;
+            observer.disconnect();
+            grid.classList.remove('project-reveal-ready');
+            cards.forEach(card => card.classList.remove('project-pending', 'project-entered'));
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();

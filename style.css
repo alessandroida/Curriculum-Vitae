@@ -3489,3 +3489,44 @@ body.home-page { --control-radius: 9px; }
     .skills-page .capability-card,
     .skills-page .expertise-row { transition: none; }
 }
+
+
+/* The site footer stays dark on every page. */
+:root body > footer,
+:root body > footer[class] {
+    background: #002a3d;
+    color: #d3e6ed;
+    border-top: 1px solid #164356;
+}
+:root body > footer p,
+:root body > footer[class] p {
+    color: #d3e6ed;
+}
+:root body > footer a { color: #fff; }
+
+/* Individual project cards enter as they reach the viewport. */
+.home-page .projects-bento-grid.project-reveal-ready .pb-card.project-pending {
+    opacity: 0;
+    translate: 0 18px;
+}
+.home-page .projects-bento-grid.project-reveal-ready .pb-card.project-entered {
+    animation: project-card-enter .65s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: var(--project-entry-delay, 0ms);
+}
+@keyframes project-card-enter {
+    from { opacity: 0; translate: 0 18px; }
+    to { opacity: 1; translate: 0 0; }
+}
+.home-page .projects-bento-grid .pb-card:focus-within {
+    opacity: 1;
+    translate: 0 0;
+    animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-page .projects-bento-grid.project-reveal-ready .pb-card.project-pending,
+    .home-page .projects-bento-grid.project-reveal-ready .pb-card.project-entered {
+        opacity: 1;
+        translate: 0 0;
+        animation: none;
+    }
+}

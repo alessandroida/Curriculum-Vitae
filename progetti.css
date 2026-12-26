@@ -358,3 +358,71 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
   .projects-page .pj-hero-index a:nth-child(odd) { padding-left: 0; border-right: 1px solid rgba(255,255,255,.16); }
   .projects-page .pj-hero-index a strong { font-size: .9rem; overflow-wrap: anywhere; }
 }
+
+
+/* Project details: a distinct, readable colour for each stage. */
+.projects-page .pj-dialog-parts .pj-part:nth-child(1) {
+  --stage-bg: #fff2f0; --stage-border: #efcfca; --stage-ink: #803b35; --stage-icon: #f7dcd7;
+}
+.projects-page .pj-dialog-parts .pj-part:nth-child(2) {
+  --stage-bg: #fff8e4; --stage-border: #ead9a6; --stage-ink: #715319; --stage-icon: #f7e9bc;
+}
+.projects-page .pj-dialog-parts .pj-part:nth-child(3) {
+  --stage-bg: #eff8ed; --stage-border: #cce2c6; --stage-ink: #315d36; --stage-icon: #d9eed4;
+}
+.projects-page .pj-dialog-parts .pj-part:nth-child(n) {
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
+}
+.projects-page .pj-dialog-parts .pj-part:nth-child(n) h3,
+.projects-page .pj-dialog-parts .pj-part:nth-child(n) p,
+.projects-page .pj-dialog-parts .pj-part:nth-child(n) .pj-part-number {
+  color: var(--stage-ink);
+}
+.projects-page .pj-dialog-parts .pj-part:nth-child(n) .pj-part-top i {
+  background: var(--stage-icon);
+  color: var(--stage-ink);
+}
+.projects-page .pj-dialog-parts .pj-part:not(:last-child)::after { display: none; }
+
+/* Animate the dialog and its content in sequence. */
+@media (prefers-reduced-motion: no-preference) {
+  .projects-page .pj-dialog[open] {
+    animation: project-dialog-in .4s cubic-bezier(.22,1,.36,1) both;
+  }
+  .projects-page .pj-dialog[open]::backdrop {
+    animation: project-backdrop-in .3s ease both;
+  }
+  .projects-page .pj-dialog[open] .pj-dialog-content > p,
+  .projects-page .pj-dialog[open] .pj-dialog-media {
+    animation: project-content-in .48s cubic-bezier(.22,1,.36,1) both;
+  }
+  .projects-page .pj-dialog[open] .pj-dialog-content > p { animation-delay: .08s; }
+  .projects-page .pj-dialog[open] .pj-dialog-media { animation-delay: .14s; }
+  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part {
+    animation: project-content-in .5s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: .19s;
+  }
+  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part:nth-child(2) { animation-delay: .25s; }
+  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part:nth-child(3) { animation-delay: .31s; }
+  .projects-page .pj-dialog[open].is-closing {
+    animation: project-dialog-out .2s ease-in both;
+  }
+  .projects-page .pj-dialog[open].is-closing::backdrop {
+    animation: project-backdrop-out .2s ease-in both;
+  }
+  @keyframes project-dialog-in {
+    from { opacity: 0; transform: translateY(18px) scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes project-dialog-out {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(12px) scale(.99); }
+  }
+  @keyframes project-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes project-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes project-content-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
