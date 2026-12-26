@@ -9,6 +9,7 @@
   const category = dialog?.querySelector('#pj-dialog-category');
   const description = dialog?.querySelector('#pj-dialog-description');
   const parts = dialog?.querySelector('.pj-dialog-parts');
+  const crmLink = dialog?.querySelector("#pj-crm-link");
   const placeholder = dialog?.querySelector('.pj-media-placeholder');
   let opener = null;
   let backdropPressed = false;
@@ -44,6 +45,7 @@
           part.prepend(top);
         });
         parts.replaceChildren(sequence);
+        if (crmLink) crmLink.hidden = card.id !== "crm-custom";
 
         // Each project can provide its own image using data-image and data-image-alt.
         const oldImage = dialog.querySelector('.pj-dialog-image');
