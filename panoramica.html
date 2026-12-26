@@ -20,6 +20,7 @@
   <link href="mobile-nav.css?v=1" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
   <link href="panoramica-hero.css?v=3" rel="stylesheet">
+  <link href="panoramica-layout.css?v=1" rel="stylesheet">
 </head>
 
 <body class="home-page" id="top">
@@ -124,49 +125,49 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="page-index" class="cv-section white timeline-section page-explorer" aria-labelledby="explorer-title">
         <div class="container">
-            <div class="explorer-header">
+            <div class="explorer-header" data-reveal>
                 <div>
                     <p class="explorer-kicker">Esplora</p>
                     <h2 id="explorer-title">In questa pagina troverai</h2>
                 </div>
             </div>
             <nav class="explorer-grid" aria-label="Sezioni della pagina">
-                <a class="explorer-link" href="#chi-sono">
+                <a class="explorer-link" data-reveal href="#chi-sono">
                     <span class="explorer-number" aria-hidden="true">01</span>
                     <span class="explorer-label">Chi sono</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#task">
+                <a class="explorer-link" data-reveal href="#task">
                     <span class="explorer-number" aria-hidden="true">02</span>
                     <span class="explorer-label">Le mie competenze</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#progetti">
+                <a class="explorer-link" data-reveal href="#progetti">
                     <span class="explorer-number" aria-hidden="true">03</span>
                     <span class="explorer-label">I miei progetti</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#startup">
+                <a class="explorer-link" data-reveal href="#startup">
                     <span class="explorer-number" aria-hidden="true">04</span>
                     <span class="explorer-label">Progetto per freelance</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#obiettivi">
+                <a class="explorer-link" data-reveal href="#obiettivi">
                     <span class="explorer-number" aria-hidden="true">05</span>
                     <span class="explorer-label">La mia evoluzione</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#risultati">
+                <a class="explorer-link" data-reveal href="#risultati">
                     <span class="explorer-number" aria-hidden="true">06</span>
                     <span class="explorer-label">Risultati</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#reasons">
+                <a class="explorer-link" data-reveal href="#reasons">
                     <span class="explorer-number" aria-hidden="true">07</span>
                     <span class="explorer-label">Perché scegliermi</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#contatti">
+                <a class="explorer-link" data-reveal href="#contatti">
                     <span class="explorer-number" aria-hidden="true">08</span>
                     <span class="explorer-label">Contatti</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
@@ -180,22 +181,22 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="chi-sono" class="cv-section about-refined">
         <div class="container">
-            <div class="refined-header">
+            <div class="refined-header" data-reveal>
                 <div><p class="refined-kicker">Chi sono</p><h2>Oltre al semplice curriculum</h2></div>
                 <p>Sono un Senior Business Manager. Unisco sviluppo commerciale, gestione delle relazioni e competenze digitali per portare i progetti dalla strategia alla realizzazione.</p>
             </div>
             <div class="about-grid">
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-compass" aria-hidden="true"></i><span>01</span></div>
                     <h3>La mission</h3>
                     <p>Creare valore trasformando idee, problemi e opportunità in progetti concreti, con un approccio pragmatico e orientato al risultato.</p>
                 </article>
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-binoculars" aria-hidden="true"></i><span>02</span></div>
                     <h3>La vision</h3>
                     <p>Essere un professionista capace di fare la differenza, costruendo relazioni solide e migliorando il modo in cui si lavora.</p>
                 </article>
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-buildings" aria-hidden="true"></i><span>03</span></div>
                     <h3>Contesto ideale</h3>
                     <p>Realtà in cui marketing, vendita e tecnologia collaborano, con spazio per iniziativa, responsabilità e crescita.</p>
@@ -210,14 +211,14 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="task" class="cv-section white">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header" data-reveal>
                 <div class="kicker"><i class="bi bi-diagram-3-fill"></i> Dove opero</div>
                 <h2>Le mie aree di competenza</h2>
                 <p>Quattro macro-aree strategiche in cui opero giornalmente si possono riassumere con l'acronimo
                     "T.A.S.K": clicca su un'area per scoprire cosa faccio concretamente.</p>
             </div>
 
-            <div class="task-explorer" data-aos="fade-up" data-aos-delay="100">
+            <div class="task-explorer" data-reveal data-reveal-delay="100">
 
                 <!-- Left: tab navigation -->
                 <div class="task-tabs">
@@ -395,9 +396,8 @@
 
                 </div>
             </div>
-        </div>
 
-        <div class="text-center mt-5" data-aos="fade-up">
+            <div class="text-center mt-5" data-reveal>
             <a href="skills.html" class="btn-cta">Vedi le mie skills e competenze <i class="bi bi-arrow-right"></i></a>
         </div>
         </div>
@@ -417,14 +417,14 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="progetti" class="cv-section soft">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header" data-reveal>
                 <div class="kicker"><i class="bi bi-folder2-open"></i> Portfolio</div>
                 <h2>I miei progetti</h2>
                 <p>Ho potuto mettere in campo la mia creatività, ideando, progettando e realizzando progetti in modo
                     proattivo e autonomo.</p>
             </div>
 
-            <div class="projects-bento-grid" data-aos="fade-up" data-aos-delay="100">
+            <div class="projects-bento-grid" data-reveal data-reveal-delay="100">
                 <!-- Box 1 (Largo) -->
                 <div class="pb-card pb-wide">
                     <span class="pb-num">01</span>
@@ -485,9 +485,8 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="text-center mt-5" data-aos="fade-up">
+            <div class="text-center mt-5" data-reveal>
             <a href="progetti.html" class="btn-cta">Vedi i dettagli dei progetti <i class="bi bi-arrow-right"></i></a>
         </div>
         </div>
@@ -500,14 +499,14 @@
     <section id="startup" class="cv-section white">
         <div class="container">
             <div class="row">
-                <div class="col-lg-5" data-aos="fade-right">
+                <div class="col-lg-5" data-reveal>
                     <div class="section-header mb-0">
                         <div class="kicker"><i class="bi bi-stars"></i> Case Study</div>
                         <h2>Startup da zero</h2>
                         <p>Ho avviato un'attività freelance da zero, curandone ogni singolo aspetto in totale autonomia,
                             dall'ideazione del brand fino all'advertising e il monitoraggio.</p>
                     </div>
-                    <div class="flow-chips mt-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flow-chips mt-4" data-reveal data-reveal-delay="200">
                         <span><i class="bi bi-lightbulb-fill"></i> Branding</span>
                         <span><i class="bi bi-code-slash"></i> Sito web</span>
                         <span><i class="bi bi-megaphone-fill"></i> Ads</span>
@@ -526,7 +525,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6 offset-lg-1 mt-5 mt-lg-0" data-aos="fade-left">
+                <div class="col-lg-6 offset-lg-1 mt-5 mt-lg-0" data-reveal>
                     <div class="accordion startup-accordion" id="startupAcc">
                         <div class="accordion-item">
                             <h2 class="accordion-header"><button class="accordion-button" type="button"
@@ -595,13 +594,13 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="obiettivi" class="cv-section soft">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header" data-reveal>
                 <div class="kicker"><i class="bi bi-graph-up-arrow"></i> Evoluzione</div>
                 <h2>La mia evoluzione professionale</h2>
                 <p>Un percorso che ha reso il mio contributo più strategico, consapevole e orientato ai risultati.</p>
             </div>
 
-            <div class="evo-hub" id="evoHub" data-aos="fade-up" data-aos-delay="100">
+            <div class="evo-hub" id="evoHub" data-reveal data-reveal-delay="100">
                 <div class="evo-nav" role="tablist" aria-label="Pilastri evoluzione professionale">
                     <button type="button" class="evo-tab active" role="tab" aria-selected="true">
                         <span class="evo-tab-icon"><i class="bi bi-briefcase-fill"></i></span>
@@ -715,11 +714,11 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="risultati" class="cv-section white results-refined">
         <div class="container">
-            <div class="refined-header">
+            <div class="refined-header" data-reveal>
                 <div><p class="refined-kicker">Numeri</p><h2>I risultati</h2></div>
                 <p>Una sintesi dei risultati commerciali del mio percorso, con lo storico annuale e le previsioni per il 2026.*</p>
             </div>
-            <div class="results-current">
+            <div class="results-current" data-reveal>
                 <div class="results-current-main"><span class="results-period">Previsione 2026</span><strong>354.000 €</strong><small>Fatturato già consolidato</small></div>
                 <div class="results-current-metrics">
                     <div><span>Clienti gestiti</span><strong>65</strong><small>+15% a fine anno</small></div>
@@ -730,25 +729,25 @@
             </div>
             <h3 class="results-history-title">Storico annuale</h3>
             <div class="results-history">
-                <article class="history-panel"><h4>2022</h4><strong class="history-value">215.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2022</h4><strong class="history-value">215.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>21%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>77</dd></div>
                     <div><dt>Ticket medio</dt><dd>5.100 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>80</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2023</h4><strong class="history-value">351.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2023</h4><strong class="history-value">351.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>27%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>73</dd></div>
                     <div><dt>Ticket medio</dt><dd>4.700 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>75</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2024</h4><strong class="history-value">259.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2024</h4><strong class="history-value">259.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>23%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>67</dd></div>
                     <div><dt>Ticket medio</dt><dd>3.800 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>69</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2025</h4><strong class="history-value">163.697 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2025</h4><strong class="history-value">163.697 €</strong><small>Fatturato</small><dl>
                     <div><dt>Clienti gestiti</dt><dd>61</dd></div>
                     <div><dt>Ticket medio</dt><dd>4.300 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>38</dd></div>
@@ -765,7 +764,7 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="reasons" class="cv-section soft">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
+            <div class="section-header" data-reveal>
                 <div class="kicker"><i class="bi bi-patch-question-fill"></i> Perché me?</div>
                 <h2>6 Reasons Why</h2>
                 <p>Sono fiducioso che possiate trovare in me un candidato in grado di apportare un valore significativo.
@@ -773,37 +772,37 @@
             </div>
 
             <div class="quote-grid">
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="quote-card" data-reveal data-reveal-delay="50">
                     <span class="quote-num">01</span>
                     <h4>Passione professionale</h4>
                     <p>La passione mi spinge a dare sempre il massimo; anche in contesti nuovi, quando il lavoro mi
                         coinvolge, raggiungo risultati concreti.</p>
                 </div>
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="quote-card" data-reveal data-reveal-delay="100">
                     <span class="quote-num">02</span>
                     <h4>Dialogo strategico</h4>
                     <p>Ottime capacità comunicative, che mi permettono di trasmettere idee in modo chiaro, facilitando
                         la collaborazione e il consenso.</p>
                 </div>
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="quote-card" data-reveal data-reveal-delay="150">
                     <span class="quote-num">03</span>
                     <h4>Resilienza attiva</h4>
                     <p>Determinato e resiliente, mantengo impegno e motivazione anche nelle situazioni difficili,
                         superando costantemente i miei limiti.</p>
                 </div>
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="quote-card" data-reveal data-reveal-delay="200">
                     <span class="quote-num">04</span>
                     <h4>Team player</h4>
                     <p>Supporto il lavoro di squadra collaborando e guidando il team verso gli obiettivi comuni, con
                         determinazione e positività.</p>
                 </div>
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="quote-card" data-reveal data-reveal-delay="250">
                     <span class="quote-num">05</span>
                     <h4>Visione innovativa</h4>
                     <p>Pensiero innovativo e fuori dagli schemi. Esprimo idee originali e anticipo le tendenze di
                         mercato con soluzioni creative.</p>
                 </div>
-                <div class="quote-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="quote-card" data-reveal data-reveal-delay="300">
                     <span class="quote-num">06</span>
                     <h4>Dedizione costante</h4>
                     <p>Metto il massimo impegno in ogni progetto, con l'obiettivo di superare le aspettative e
@@ -819,7 +818,7 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="contatti" class="contact-section contacts-refined">
         <div class="container">
-            <div class="contact-refined-panel">
+            <div class="contact-refined-panel" data-reveal>
                 <div class="contact-refined-copy">
                     <p class="refined-kicker">Contatti</p>
                     <h2>Restiamo in contatto.</h2>
@@ -864,7 +863,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js?v=back-top-1"></script>
+    <script src="main.js?v=home-reveal-2"></script>
 
     
 
