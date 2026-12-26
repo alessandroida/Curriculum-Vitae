@@ -16,7 +16,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="style.css?v=signature-5" rel="stylesheet">
+    <link href="style.css?v=signature-6" rel="stylesheet">
 </head>
 
 <body>
@@ -115,47 +115,57 @@
     <!-- ═══════════════════════════════════════════════════════════════
      PAGE INDEX / TIMELINE (IN QUESTA PAGINA TROVERAI)
      ═══════════════════════════════════════════════════════════════ -->
-    <section id="page-index" class="cv-section white timeline-section">
+    <section id="page-index" class="cv-section white timeline-section page-explorer" aria-labelledby="explorer-title">
         <div class="container">
-            <div class="section-header mb-5" data-aos="fade-up">
-                <div class="kicker"><i class="bi bi-map-fill"></i> Esplora</div>
-                <h2>In questa pagina troverai</h2>
+            <div class="explorer-header">
+                <div>
+                    <p class="explorer-kicker">Esplora</p>
+                    <h2 id="explorer-title">In questa pagina troverai</h2>
+                </div>
+                <span class="explorer-total" aria-hidden="true">8 sezioni</span>
             </div>
-
-            <div class="explore-matrix" data-aos="fade-up" data-aos-delay="100">
-                <a href="#chi-sono" class="matrix-item">
-                    <div class="mi-dot">01</div>
-                    <span class="mi-text">Chi sono</span>
+            <nav class="explorer-grid" aria-label="Sezioni della pagina">
+                <a class="explorer-link" href="#chi-sono">
+                    <span class="explorer-number" aria-hidden="true">01</span>
+                    <span class="explorer-label">Chi sono</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#task" class="matrix-item">
-                    <div class="mi-dot">02</div>
-                    <span class="mi-text">Le mie competenze</span>
+                <a class="explorer-link" href="#task">
+                    <span class="explorer-number" aria-hidden="true">02</span>
+                    <span class="explorer-label">Le mie competenze</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#progetti" class="matrix-item">
-                    <div class="mi-dot">03</div>
-                    <span class="mi-text">I miei progetti</span>
+                <a class="explorer-link" href="#progetti">
+                    <span class="explorer-number" aria-hidden="true">03</span>
+                    <span class="explorer-label">I miei progetti</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#startup" class="matrix-item">
-                    <div class="mi-dot">04</div>
-                    <span class="mi-text">Progetto per freelance</span>
+                <a class="explorer-link" href="#startup">
+                    <span class="explorer-number" aria-hidden="true">04</span>
+                    <span class="explorer-label">Progetto per freelance</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#obiettivi" class="matrix-item">
-                    <div class="mi-dot">05</div>
-                    <span class="mi-text">La mia evoluzione</span>
+                <a class="explorer-link" href="#obiettivi">
+                    <span class="explorer-number" aria-hidden="true">05</span>
+                    <span class="explorer-label">La mia evoluzione</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#risultati" class="matrix-item">
-                    <div class="mi-dot">06</div>
-                    <span class="mi-text">Risultati</span>
+                <a class="explorer-link" href="#risultati">
+                    <span class="explorer-number" aria-hidden="true">06</span>
+                    <span class="explorer-label">Risultati</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#reasons" class="matrix-item">
-                    <div class="mi-dot">07</div>
-                    <span class="mi-text">Perché scegliermi</span>
+                <a class="explorer-link" href="#reasons">
+                    <span class="explorer-number" aria-hidden="true">07</span>
+                    <span class="explorer-label">Perché scegliermi</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a href="#contatti" class="matrix-item">
-                    <div class="mi-dot">08</div>
-                    <span class="mi-text">Contatti</span>
+                <a class="explorer-link" href="#contatti">
+                    <span class="explorer-number" aria-hidden="true">08</span>
+                    <span class="explorer-label">Contatti</span>
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-            </div>
+            </nav>
         </div>
     </section>
 
