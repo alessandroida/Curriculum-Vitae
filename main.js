@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     /* ── AOS init ── */
-    AOS.init({
+    if (window.AOS) AOS.init({
         duration: 800,
         easing: 'ease-out-cubic',
         once: true,
@@ -65,10 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (taskTabs.length > 0 && taskPanels.length > 0) {
         taskTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                taskTabs.forEach(t => t.classList.remove('active'));
+                taskTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
                 taskPanels.forEach(p => p.classList.remove('active'));
 
                 tab.classList.add('active');
+                tab.setAttribute('aria-pressed', 'true');
                 const targetId = 'panel-' + tab.getAttribute('data-tab');
                 const targetPanel = document.getElementById(targetId);
                 if (targetPanel) {
@@ -92,6 +93,132 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+    }
+
+    /* ── Evoluzione Professionale — Interactive Evolution Hub ── */
+    const evoHub = document.getElementById('evoHub');
+    if (evoHub) {
+        const evoData = [
+            {
+                num: '01 / 06',
+                icon: 'bi-briefcase-fill',
+                title: 'Area Commerciale',
+                impact: 'Visione Strategica',
+                before: 'Gestione delle attività commerciali focalizzata soprattutto sull’operatività quotidiana.',
+                after: 'Approccio strategico: analisi dei trend, identificazione delle opportunità, pianificazione commerciale e gestione strutturata del portafoglio clienti.'
+            },
+            {
+                num: '02 / 06',
+                icon: 'bi-graph-up-arrow',
+                title: 'KPI e Performance',
+                impact: 'Data-Driven',
+                before: 'Monitoraggio dei risultati limitato ai numeri principali, senza una vera lettura predittiva.',
+                after: 'Gestione avanzata dei KPI: analisi dei dati, interpretazione dei segnali, definizione di obiettivi misurabili e ottimizzazione continua delle performance.'
+            },
+            {
+                num: '03 / 06',
+                icon: 'bi-people-fill',
+                title: 'Gestione dei Clienti e Relazioni',
+                impact: 'Partnership',
+                before: 'Relazioni gestite in modo reattivo, con focus sulla singola trattativa.',
+                after: 'Costruzione di partnership solide: ascolto attivo, visione di lungo periodo, gestione end‑to‑end e sviluppo di relazioni basate su fiducia e trasparenza.'
+            },
+            {
+                num: '04 / 06',
+                icon: 'bi-kanban-fill',
+                title: 'Project Management',
+                impact: 'End-to-End',
+                before: 'Supporto operativo ai progetti, con responsabilità limitate alle fasi esecutive.',
+                after: 'Gestione completa: dall’idea alla realizzazione, coordinamento dei team, definizione delle priorità, controllo dei tempi e dei risultati.'
+            },
+            {
+                num: '05 / 06',
+                icon: 'bi-diagram-3-fill',
+                title: 'Team e Collaborazione',
+                impact: 'Leadership',
+                before: 'Collaborazione interna basata principalmente sullo scambio di informazioni.',
+                after: 'Leadership collaborativa: coordinamento di piccoli team, condivisione di obiettivi, supporto alla crescita delle persone e gestione efficace delle dinamiche di gruppo.'
+            },
+            {
+                num: '06 / 06',
+                icon: 'bi-mortarboard-fill',
+                title: 'Formazione e Crescita Personale',
+                impact: 'Continuous Learning',
+                before: 'Aggiornamento sporadico, legato alle necessità del momento.',
+                after: 'Formazione continua: investo tempo e risorse per ampliare competenze commerciali, digitali e gestionali, portando valore concreto ai progetti che seguo.'
+            }
+        ];
+
+        let currentIdx = 0;
+        const tabs = evoHub.querySelectorAll('.evo-tab');
+        const dots = evoHub.querySelectorAll('.evo-dot');
+        const stageKicker = document.getElementById('evoStageKicker');
+        const stageTitle = document.getElementById('evoStageTitle');
+        const beforeText = document.getElementById('evoBeforeText');
+        const afterText = document.getElementById('evoAfterText');
+        const comparison = document.getElementById('evoComparison');
+        const prevBtn = document.getElementById('evoPrevBtn');
+        const nextBtn = document.getElementById('evoNextBtn');
+
+        function renderEvolution(index) {
+            currentIdx = (index + evoData.length) % evoData.length;
+            const item = evoData[currentIdx];
+
+            tabs.forEach((t, i) => {
+                const isActive = i === currentIdx;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+
+            comparison.classList.add('is-switching');
+            setTimeout(() => {
+                stageKicker.textContent = `Pilastro ${item.num}`;
+                stageTitle.textContent = item.title;
+                beforeText.textContent = item.before;
+                afterText.textContent = item.after;
+                comparison.classList.remove('is-switching');
+            }, 160);
+        }
+
+        tabs.forEach((tab, i) => tab.addEventListener('click', () => renderEvolution(i)));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => renderEvolution(i)));
+        if (prevBtn) prevBtn.addEventListener('click', () => renderEvolution(currentIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => renderEvolution(currentIdx + 1));
+    }
+
+    /* ── Vision Cards Mobile Scroll Highlight ── */
+    const visionCards = document.querySelectorAll('#chi-sono .vision-card');
+    if (visionCards.length > 0) {
+        const updateActiveVisionCard = () => {
+            if (window.innerWidth >= 768) {
+                visionCards.forEach(card => card.classList.remove('mobile-active'));
+                return;
+            }
+            const viewportCenter = window.innerHeight / 2;
+            let closestCard = null;
+            let closestDistance = Infinity;
+
+            visionCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                    const cardCenter = rect.top + rect.height / 2;
+                    const distance = Math.abs(cardCenter - viewportCenter);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        closestCard = card;
+                    }
+                }
+            });
+
+            visionCards.forEach(card => {
+                card.classList.toggle('mobile-active', card === closestCard);
+            });
+        };
+
+        window.addEventListener('scroll', updateActiveVisionCard, { passive: true });
+        window.addEventListener('resize', updateActiveVisionCard, { passive: true });
+        updateActiveVisionCard();
     }
 
     /* ── Mobile Sidebar Menu 3/4 ── */
@@ -118,3 +245,71 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+/* Animate the hero metrics once, when they enter the viewport. */
+(() => {
+    const init = () => {
+        const metrics = document.querySelectorAll('.signature-metric');
+        if (!metrics.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const format = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
+        const animate = metric => {
+            const number = metric.querySelector('[data-count]');
+            if (!number) return;
+            const target = Number(number.dataset.count);
+            const start = performance.now();
+            metric.classList.add('is-counted');
+            const frame = now => {
+                const progress = Math.min((now - start) / 1400, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const value = target < 10 && !Number.isInteger(target)
+                    ? Math.round(target * eased * 10) / 10
+                    : Math.round(target * eased);
+                number.textContent = format.format(value);
+                if (progress < 1) requestAnimationFrame(frame);
+            };
+            requestAnimationFrame(frame);
+        };
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animate(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        metrics.forEach(metric => observer.observe(metric));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
+
+
+/* Reveal home content as it enters the viewport. Content stays visible without JavaScript. */
+(() => {
+    const init = () => {
+        const home = document.querySelector('.home-page');
+        if (!home || !('IntersectionObserver' in window) ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const items = [...home.querySelectorAll('[data-reveal]')];
+        if (!items.length) return;
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
+        items.forEach(item => observer.observe(item));
+        home.classList.add('reveal-ready');
+        home.addEventListener('focusin', event => {
+            const item = event.target.closest('[data-reveal]');
+            if (item) {
+                item.classList.add('is-revealed');
+                observer.unobserve(item);
+            }
+        });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+})();
