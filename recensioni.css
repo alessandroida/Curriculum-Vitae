@@ -232,3 +232,105 @@
 .reviews-page .rv-tabs-layout:not(.rv-tabs-ready) .rv-tab-list { display: none; }
 .reviews-page .rv-tabs-layout:not(.rv-tabs-ready) { grid-template-columns: minmax(0,1fr); }
 .reviews-page .rv-tabs-layout:not(.rv-tabs-ready) .rv-panel + .rv-panel { margin-top: 12px; }
+
+/* The same section labels used in Panoramica. */
+.reviews-page .rv-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+  border-radius: 6px; padding: 5px 10px; font-size: .75rem; font-weight: 800;
+  line-height: 1.35; letter-spacing: .1em; text-transform: uppercase;
+  margin: 0 0 12px; background: var(--card-bg-soft, #f0f3f4);
+  color: var(--second-dark, #00415a); border: 1px solid var(--border-accent, #dce5e8);
+}
+.reviews-page .rv-eyebrow-dark {
+  color: #d3edf4; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22);
+}
+
+/* Navigation keeps a single, predictable reading order. */
+.reviews-page .rv-hero-grid { align-items: center; }
+.reviews-page .rv-jump a { min-width: 0; text-decoration: none; }
+.reviews-page .rv-jump strong { white-space: nowrap; }
+.reviews-page .rv-mobile-jump { display: none; }
+.reviews-page .rv-mobile-jump summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 48px; color: #fff; font-weight: 700; cursor: pointer; list-style: none;
+  border-top: 1px solid rgba(255,255,255,.24);
+}
+.reviews-page .rv-mobile-jump summary::-webkit-details-marker { display: none; }
+.reviews-page .rv-mobile-jump summary i { transition: transform .2s ease; }
+.reviews-page .rv-mobile-jump[open] summary i { transform: rotate(180deg); }
+.reviews-page .rv-mobile-jump nav { display: grid; padding-bottom: 12px; }
+.reviews-page .rv-mobile-jump a {
+  display: grid; grid-template-columns: 2rem minmax(0,1fr) auto; align-items: center;
+  gap: 8px; padding: 12px 4px; color: #fff; text-decoration: none;
+  border-top: 1px solid rgba(255,255,255,.15); line-height: 1.35;
+}
+.reviews-page .rv-mobile-jump a span, .reviews-page .rv-mobile-jump a i { color: #b6dce5; font-size: .8rem; }
+.reviews-page .rv-mobile-jump a:hover { background: rgba(255,255,255,.07); }
+@media (max-width: 1100px) {
+  .reviews-page .rv-jump { display: none; }
+  .reviews-page .rv-mobile-jump { display: block; }
+}
+@media (max-width: 991px) {
+  .reviews-page .rv-hero { padding-top: 100px; }
+  .reviews-page .rv-hero-grid { grid-template-columns: minmax(0,1fr); gap: 26px; padding-bottom: 24px; }
+  .reviews-page .rv-hero-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; }
+  .reviews-page .rv-hero-stats > div { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; padding: 14px 12px 14px 0; }
+  .reviews-page .rv-hero-stats > div + div { border-left: 1px solid rgba(255,255,255,.22); padding-left: 18px; }
+  .reviews-page .rv-hero-stats span { text-align: left; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .reviews-page .rv-hero h1 { font-size: clamp(3.1rem, 7vw, 4.5rem); }
+}
+
+/* E-commerce testimonies */
+.reviews-page .rv-show-stack { display: grid; gap: 16px; }
+.reviews-page .rv-show-ready .rv-show-slide { grid-area: 1 / 1; visibility: hidden; pointer-events: none; }
+.reviews-page .rv-show-ready .rv-show-slide.is-active { visibility: visible; pointer-events: auto; }
+.reviews-page .rv-show-quote {
+  display: grid; grid-template-columns: minmax(210px,.38fr) minmax(0,1fr);
+  grid-template-rows: auto 1fr; grid-template-areas: "author stars" "author quote";
+  height: 100%; margin: 0; overflow: hidden; border: 1px solid #e1e4e5; border-radius: 12px;
+  background: #fff; box-shadow: 0 8px 26px rgba(0,35,50,.055);
+}
+.reviews-page .rv-show-quote > .rv-stars {
+  grid-area: stars; padding: clamp(24px,3.5vw,46px) clamp(24px,4vw,54px) 0;
+  font-size: 1rem; letter-spacing: .17em;
+}
+.reviews-page .rv-show-quote blockquote {
+  grid-area: quote; align-self: center; margin: 0; padding: 14px clamp(24px,4vw,54px) clamp(24px,3.5vw,46px);
+}
+.reviews-page .rv-show-quote blockquote p {
+  margin: 0; color: var(--main); font-weight: 600; font-size: clamp(1.15rem,2.1vw,1.8rem);
+  line-height: 1.48; letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+.reviews-page .rv-show-quote .rv-author {
+  grid-area: author; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 15px; padding: clamp(24px,3.5vw,46px); border: 0;
+  color: #fff; background: linear-gradient(145deg,#002d42,#003f5b);
+}
+.reviews-page .rv-show-quote .rv-author-mark { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 9px; background: rgba(255,255,255,.12); color: #fff; font-size: 1rem; }
+.reviews-page .rv-show-quote .rv-author strong { color: #fff; font-size: 1.1rem; }
+.reviews-page .rv-show-quote .rv-author small { color: #d3e6ed; font-size: .9rem; }
+.reviews-page .rv-show-controls {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px;
+}
+.reviews-page .rv-show-indicator { color: var(--text-secondary); font-size: .85rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reviews-page .rv-show-progress { flex: 1; height: 3px; margin: 0 12px; background: #dce1e3; overflow: hidden; border-radius: 2px; }
+.reviews-page .rv-show-progress span { display: block; height: 100%; width: 100%; background: var(--main); transform: scaleX(var(--progress,0)); transform-origin: left; transition: transform .25s ease; }
+.reviews-page .rv-show-controls button {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px;
+  border: 1px solid #e0e3e4; border-radius: 8px; background: #fff; color: var(--main); cursor: pointer;
+}
+.reviews-page .rv-show-controls button:hover { background: var(--main); color: #fff; border-color: var(--main); }
+@media (max-width: 767px) {
+  .reviews-page .rv-show-quote {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr auto;
+    grid-template-areas: "stars" "quote" "author";
+  }
+  .reviews-page .rv-show-quote > .rv-stars { padding: 22px 22px 0; }
+  .reviews-page .rv-show-quote blockquote { padding: 12px 22px 22px; }
+  .reviews-page .rv-show-quote .rv-author { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 15px 22px; background: #f0f3f4; }
+  .reviews-page .rv-show-quote .rv-author-mark { width: 40px; height: 40px; background: #e1e7e9; color: var(--main); font-size: .8rem; }
+  .reviews-page .rv-show-quote .rv-author strong { color: var(--main); font-size: .92rem; }
+  .reviews-page .rv-show-quote .rv-author small { color: var(--text-secondary); font-size: .8rem; }
+}
