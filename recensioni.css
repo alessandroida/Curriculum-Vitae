@@ -488,7 +488,7 @@
     font-size: clamp(1.12rem,4.7vw,1.35rem);
     line-height: 1.5;
   }
-  .reviews-page .scroll-top-btn { display: none !important; }
+
   .reviews-page .rv-footer-top { display: inline-flex; }
 }
 

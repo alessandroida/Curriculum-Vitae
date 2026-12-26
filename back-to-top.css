@@ -1,0 +1,52 @@
+/* Shared return-to-top control */
+#scrollTopBtn.scroll-top-btn {
+  position: fixed;
+  top: auto;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  background: var(--main, #003f5b);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,35,50,.18);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: opacity .22s ease, transform .22s ease, background .2s ease, visibility .22s;
+}
+#scrollTopBtn.scroll-top-btn.show { transform: translateY(0); }
+#scrollTopBtn.scroll-top-btn:hover {
+  background: var(--second-dark, #13788f);
+  color: #fff;
+  transform: translateY(-2px);
+}
+#scrollTopBtn.scroll-top-btn:focus-visible {
+  outline: 3px solid var(--cta, #ff7043);
+  outline-offset: 3px;
+}
+#scrollTopBtn i { display: block; line-height: 1; }
+html.pj-dialog-open #scrollTopBtn,
+html.rp-dialog-open #scrollTopBtn,
+body:has(dialog[open]) #scrollTopBtn { visibility: hidden; }
+
+@media (max-width: 767px) {
+  #scrollTopBtn.scroll-top-btn {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    font-size: 1.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scrollTopBtn.scroll-top-btn { transition: none; }
+  #scrollTopBtn.scroll-top-btn:hover { transform: none; }
+}
