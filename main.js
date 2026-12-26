@@ -32,14 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
                 window.scrollTo({ top, behavior: 'smooth' });
 
-                // Close sidebar menu if open
-                const mobileSidebar = document.getElementById('mobileSidebar');
-                const sidebarBackdrop = document.getElementById('sidebarBackdrop');
-                if (mobileSidebar && mobileSidebar.classList.contains('open')) {
-                    mobileSidebar.classList.remove('open');
-                    if(sidebarBackdrop) sidebarBackdrop.classList.remove('show');
-                    document.body.style.overflow = '';
-                }
+                closeMobileMenu({ restoreFocus: false });
             }
         });
     });
@@ -221,27 +214,73 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveVisionCard();
     }
 
-    /* ── Mobile Sidebar Menu 3/4 ── */
+    /* Navigazione mobile */
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenuClose = document.getElementById('mobileMenuClose');
     const mobileSidebar = document.getElementById('mobileSidebar');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    let menuOpen = false;
+    let previousOverflow = '';
+
+    function closeMobileMenu({ restoreFocus = true } = {}) {
+        if (!menuOpen || !mobileSidebar || !mobileMenuBtn || !sidebarBackdrop) return;
+        menuOpen = false;
+        mobileSidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('show');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileSidebar.inert = true;
+        mobileSidebar.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = previousOverflow;
+        document.documentElement.classList.remove('mobile-nav-open');
+        if (restoreFocus && mobileMenuBtn.getClientRects().length) mobileMenuBtn.focus({ preventScroll: true });
+    }
 
     if (mobileMenuBtn && mobileSidebar && mobileMenuClose && sidebarBackdrop) {
+        mobileMenuBtn.setAttribute('aria-controls', 'mobileSidebar');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.setAttribute('aria-label', 'Apri il menu');
         mobileMenuBtn.addEventListener('click', () => {
+            if (menuOpen) return;
+            menuOpen = true;
+            previousOverflow = document.body.style.overflow;
+            mobileSidebar.inert = false;
+            mobileSidebar.removeAttribute('aria-hidden');
             mobileSidebar.classList.add('open');
             sidebarBackdrop.classList.add('show');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
+            document.documentElement.classList.add('mobile-nav-open');
+            mobileMenuClose.focus({ preventScroll: true });
         });
-        
-        const closeSidebar = () => {
-            mobileSidebar.classList.remove('open');
-            sidebarBackdrop.classList.remove('show');
-            document.body.style.overflow = '';
-        };
-
-        mobileMenuClose.addEventListener('click', closeSidebar);
-        sidebarBackdrop.addEventListener('click', closeSidebar);
+        mobileMenuClose.addEventListener('click', () => closeMobileMenu());
+        sidebarBackdrop.addEventListener('click', () => closeMobileMenu());
+        mobileSidebar.addEventListener('click', event => {
+            if (event.target.closest('a')) closeMobileMenu({ restoreFocus: false });
+        });
+        document.addEventListener('keydown', event => {
+            if (!menuOpen) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeMobileMenu();
+            } else if (event.key === 'Tab') {
+                const controls = [...mobileSidebar.querySelectorAll('a[href], button:not([disabled])')]
+                    .filter(element => element.getClientRects().length);
+                if (!controls.length) return;
+                const first = controls[0];
+                const last = controls[controls.length - 1];
+                if (event.shiftKey && (document.activeElement === first || !mobileSidebar.contains(document.activeElement))) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        window.matchMedia('(min-width: 992px)').addEventListener('change', event => {
+            if (event.matches) closeMobileMenu({ restoreFocus: false });
+        });
+        window.addEventListener('pageshow', () => closeMobileMenu({ restoreFocus: false }));
     }
 
 });
