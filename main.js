@@ -65,10 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (taskTabs.length > 0 && taskPanels.length > 0) {
         taskTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                taskTabs.forEach(t => t.classList.remove('active'));
+                taskTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
                 taskPanels.forEach(p => p.classList.remove('active'));
 
                 tab.classList.add('active');
+                tab.setAttribute('aria-pressed', 'true');
                 const targetId = 'panel-' + tab.getAttribute('data-tab');
                 const targetPanel = document.getElementById(targetId);
                 if (targetPanel) {
