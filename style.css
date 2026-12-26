@@ -2827,3 +2827,107 @@ footer {
 }
 @media (max-width: 480px) { .results-history { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .refined-action, .refined-action-secondary { transition: none; } }
+
+/* Consistent typography and home components */
+body, button, input, select, textarea { font-family: var(--font-primary); }
+body.home-page { --control-radius: 9px; }
+.home-page section[id] { scroll-margin-top: 105px; }
+.home-page .refined-header { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.home-page .refined-header > p { max-width: 760px; }
+.home-page .section-header { margin-bottom: 26px; }
+.home-page .section-header h2, .home-page .refined-header h2, .home-page .explorer-header h2 {
+    letter-spacing: -.035em; line-height: 1.16;
+}
+.home-page .section-header p { max-width: 760px; margin: 0; line-height: 1.65; }
+.home-page .section-header .kicker, .home-page .signature-kicker,
+.home-page .explorer-kicker, .home-page .refined-kicker {
+    display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+    border-radius: 6px; padding: 5px 10px; font-size: .75rem; font-weight: 800;
+    line-height: 1.35; letter-spacing: .1em; text-transform: uppercase;
+    margin: 0 0 12px; background: var(--card-bg-soft); color: var(--second-dark);
+    border: 1px solid var(--border-accent);
+}
+.home-page .signature-kicker { color: #d3edf4; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22); }
+.home-page .section-header .kicker i { font-size: .95rem; }
+.home-page .btn-cta, .home-page .btn-outline, .home-page .refined-action,
+.home-page .refined-action-secondary, .home-page .signature-actions a,
+.home-page .nav-cta-btn, .home-page .msb-link.cta {
+    border-radius: var(--control-radius) !important; font-weight: 800;
+    text-decoration: none; line-height: 1.35; min-height: 44px;
+}
+.home-page .btn-cta, .home-page .btn-outline, .home-page .refined-action,
+.home-page .refined-action-secondary, .home-page .signature-actions a {
+    padding: 12px 19px;
+}
+.home-page .btn-outline { background: transparent; border: 1px solid var(--border-accent); color: var(--main); }
+.home-page .signature-secondary, .home-page .refined-action-secondary { color: #fff; }
+.home-page .nav-cta-btn { min-height: 0; }
+.home-page a:focus-visible, .home-page button:focus-visible {
+    outline: 3px solid var(--second); outline-offset: 3px;
+}
+.home-page .task-explorer {
+    border-radius: 14px; background: #fff; box-shadow: var(--shadow-sm);
+    grid-template-columns: minmax(210px,28%) minmax(0,1fr); gap: 0;
+}
+.home-page .task-tabs { background: var(--section-soft); padding: 12px; gap: 6px; }
+.home-page .task-tab {
+    border: 1px solid transparent; border-radius: 9px; padding: 15px 12px; gap: 10px;
+}
+.home-page .task-tab.active { border-color: var(--border-accent); background: #fff; box-shadow: var(--shadow-sm); }
+.home-page .task-tab-icon, .home-page .tp-icon { border-radius: 9px; }
+.home-page .task-detail { min-width: 0; padding: clamp(20px,3vw,38px); }
+.home-page .tp-head { margin-bottom: 20px; }
+.home-page .tp-item, .home-page .tp-tags span { border-radius: 8px; }
+.home-page .tp-item { padding: 12px 14px; background: var(--section-soft); }
+.home-page .tp-tags span, .home-page .flow-chips span {
+    border-radius: 6px; padding: 7px 10px; background: #fff; border: 1px solid var(--border-light);
+}
+.home-page .projects-bento-grid { gap: 14px; margin-top: 26px; }
+.home-page .pb-card {
+    border-radius: 12px; padding: 22px; justify-content: flex-start;
+    background: #fff; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+}
+.home-page .pb-num {
+    position: static; color: var(--second-dark); font-size: .8rem; font-weight: 800;
+    line-height: 1.3; letter-spacing: .08em; margin-bottom: 18px;
+}
+.home-page .pb-content h4 { color: var(--main); margin-bottom: 8px; font-size: 1.22rem; }
+.home-page .pb-content p { line-height: 1.6; }
+.home-page .pb-highlight { background: linear-gradient(120deg,var(--main-dark),var(--main)); border-color: var(--main); }
+.home-page .pb-highlight .pb-num, .home-page .pb-highlight .pb-content p { color: #c6e4ed; }
+.home-page .pb-highlight .pb-content h4 { color: #fff; }
+.home-page .startup-accordion .accordion-item {
+    border-radius: 9px !important; border: 1px solid var(--border-light); margin-bottom: 8px;
+}
+.home-page .startup-accordion .accordion-button { padding: 15px 17px; }
+.home-page .startup-accordion .accordion-button:not(.collapsed) { background: var(--main); }
+.home-page .startup-accordion .accordion-body { line-height: 1.65; padding: 17px; }
+.home-page .flow-chips { gap: 7px; }
+.home-page .flow-chips span { font-size: .82rem; }
+.home-page .about-panel, .home-page .history-panel, .home-page .contact-refined-panel,
+.home-page .results-current { border-radius: 12px; }
+.home-page .contact-refined-links a { border-radius: 8px; }
+@media (max-width: 767px) {
+    .home-page section[id] { scroll-margin-top: 85px; }
+    .home-page .task-explorer { grid-template-columns: 1fr; }
+    .home-page .task-tabs {
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+        border-right: 0; border-bottom: 1px solid var(--border-light); padding: 8px;
+    }
+    .home-page .task-tab { padding: 10px 8px; gap: 7px; min-width: 0; }
+    .home-page .task-tab-icon { width: 30px; height: 30px; flex-shrink: 0; border-radius: 6px; }
+    .home-page .task-tab strong { font-size: .8rem; }
+    .home-page .task-tab span, .home-page .task-tab-arrow { display: none; }
+    .home-page .task-detail { padding: 18px 14px; }
+    .home-page .tp-item-grid { grid-template-columns: 1fr; gap: 8px; }
+    .home-page .projects-bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 10px; }
+    .home-page .pb-card, .home-page .pb-wide, .home-page .pb-tall, .home-page .pb-highlight {
+        grid-column: auto; grid-row: auto; min-height: 0; padding: 18px;
+    }
+    .home-page #startup .row > div { margin-top: 0 !important; }
+    .home-page #startup .startup-accordion { margin-top: 22px; }
+    .home-page .contact-refined-actions a { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-page .task-panel, .home-page .pb-card, .home-page .task-tab { animation: none; transition: none; }
+}
