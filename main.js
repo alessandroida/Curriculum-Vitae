@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 const offset = navbar ? navbar.offsetHeight + 30 : 80;
                 const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
+                window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
                 closeMobileMenu({ restoreFocus: false });
             }
@@ -329,29 +329,47 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-/* Reveal home content as it enters the viewport. Content stays visible without JavaScript. */
+/* Reveal Panoramica content once, including in desktop view on touch devices. */
 (() => {
     const init = () => {
         const home = document.querySelector('.home-page');
-        if (!home || !('IntersectionObserver' in window) ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (!home || reducedMotion.matches || !('IntersectionObserver' in window)) return;
         const items = [...home.querySelectorAll('[data-reveal]')];
         if (!items.length) return;
+
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
                 entry.target.classList.add('is-revealed');
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
-        items.forEach(item => observer.observe(item));
+        }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+
+        items.forEach(item => {
+            const delay = Math.min(200, Math.max(0, Number(item.dataset.revealDelay) || 0));
+            if (delay) item.style.setProperty('--reveal-delay', delay + 'ms');
+            const nested = item.parentElement.closest('[data-reveal]');
+            const rect = item.getBoundingClientRect();
+            if (nested || (rect.top < window.innerHeight && rect.bottom > 0)) {
+                item.classList.add('is-revealed');
+            } else {
+                observer.observe(item);
+            }
+        });
         home.classList.add('reveal-ready');
         home.addEventListener('focusin', event => {
-            const item = event.target.closest('[data-reveal]');
-            if (item) {
+            let item = event.target.closest('[data-reveal]');
+            while (item && home.contains(item)) {
                 item.classList.add('is-revealed');
                 observer.unobserve(item);
+                item = item.parentElement.closest('[data-reveal]');
             }
+        });
+        reducedMotion.addEventListener('change', event => {
+            if (!event.matches) return;
+            observer.disconnect();
+            home.classList.remove('reveal-ready');
         });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
