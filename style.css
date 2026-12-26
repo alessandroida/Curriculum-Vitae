@@ -3086,7 +3086,7 @@ body.home-page { --control-radius: 9px; }
     max-width: 720px;
     margin: 0;
     color: var(--main);
-    font-size: clamp(3.2rem,6.6vw,5.75rem);
+    font-size: clamp(3.2rem,5vw,4.75rem);
     font-weight: 800;
     letter-spacing: -.075em;
     line-height: .99;
