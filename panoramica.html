@@ -16,7 +16,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="style.css?v=signature-6" rel="stylesheet">
+    <link href="style.css?v=signature-7" rel="stylesheet">
 </head>
 
 <body>
@@ -122,7 +122,6 @@
                     <p class="explorer-kicker">Esplora</p>
                     <h2 id="explorer-title">In questa pagina troverai</h2>
                 </div>
-                <span class="explorer-total" aria-hidden="true">8 sezioni</span>
             </div>
             <nav class="explorer-grid" aria-label="Sezioni della pagina">
                 <a class="explorer-link" href="#chi-sono">
@@ -172,40 +171,28 @@
     <!-- ═══════════════════════════════════════════════════════════════
      CHI SONO — accent-top vision cards + Before/After rows
      ═══════════════════════════════════════════════════════════════ -->
-    <section id="chi-sono" class="cv-section soft">
+    <section id="chi-sono" class="cv-section about-refined">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <div class="kicker"><i class="bi bi-person-fill"></i> Chi Sono</div>
-                <h2>Oltre al semplice curriculum</h2>
-                <p>Sono un giovane e intraprendente professionista, pronto a condividere con voi il lato autentico della
-                    mia carriera, andando oltre al «semplice» curriculum.</p>
+            <div class="refined-header">
+                <div><p class="refined-kicker">Chi sono</p><h2>Oltre al semplice curriculum</h2></div>
+                <p>Sono un Senior Business Manager. Unisco sviluppo commerciale, gestione delle relazioni e competenze digitali per portare i progetti dalla strategia alla realizzazione.</p>
             </div>
-
-            <div class="row g-4 mb-5">
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
-                    <div class="vision-card">
-                        <div class="vision-icon"><i class="bi bi-rocket-takeoff"></i></div>
-                        <h3>La mission</h3>
-                        <p>Creare valore trasformando idee, problemi e opportunità in progetti concreti, con un approccio
-                            creativo, pragmatico e orientato al risultato.</p>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
-                    <div class="vision-card">
-                        <div class="vision-icon"><i class="bi bi-eye"></i></div>
-                        <h3>La vision</h3>
-                        <p>Essere riconosciuto come un professionista capace di fare la differenza. Ogni progetto è
-                            un'opportunità per creare valore.</p>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
-                    <div class="vision-card">
-                        <div class="vision-icon"><i class="bi bi-building"></i></div>
-                        <h3>Contesto ideale</h3>
-                        <p>Cerco realtà dove trovino spazio marketing, vendita, tecnologia o progetti ambiziosi,
-                            orientate alla crescita.</p>
-                    </div>
-                </div>
+            <div class="about-grid">
+                <article class="about-panel">
+                    <div class="about-panel-top"><i class="bi bi-compass" aria-hidden="true"></i><span>01</span></div>
+                    <h3>La mission</h3>
+                    <p>Creare valore trasformando idee, problemi e opportunità in progetti concreti, con un approccio pragmatico e orientato al risultato.</p>
+                </article>
+                <article class="about-panel">
+                    <div class="about-panel-top"><i class="bi bi-binoculars" aria-hidden="true"></i><span>02</span></div>
+                    <h3>La vision</h3>
+                    <p>Essere un professionista capace di fare la differenza, costruendo relazioni solide e migliorando il modo in cui si lavora.</p>
+                </article>
+                <article class="about-panel">
+                    <div class="about-panel-top"><i class="bi bi-buildings" aria-hidden="true"></i><span>03</span></div>
+                    <h3>Contesto ideale</h3>
+                    <p>Realtà in cui marketing, vendita e tecnologia collaborano, con spazio per iniziativa, responsabilità e crescita.</p>
+                </article>
             </div>
         </div>
     </section>
@@ -719,181 +706,49 @@
     <!-- ═══════════════════════════════════════════════════════════════
      RISULTATI — Dashboard window-mockup (macOS-style)
      ═══════════════════════════════════════════════════════════════ -->
-    <section id="risultati" class="cv-section white">
+    <section id="risultati" class="cv-section white results-refined">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <div class="kicker"><i class="bi bi-bar-chart-fill"></i> Numeri</div>
-                <h2>I Risultati</h2>
-                <p>I numeri parlano chiaro. Ecco una dashboard con i dati economici commerciali del mio percorso.*</p>
+            <div class="refined-header">
+                <div><p class="refined-kicker">Numeri</p><h2>I risultati</h2></div>
+                <p>Una sintesi dei risultati commerciali del mio percorso, con lo storico annuale e le previsioni per il 2026.*</p>
             </div>
-
-            <div class="results-dashboard" data-aos="fade-up">
-                <!-- macOS window bar -->
-                <div class="results-window-bar">
-                    <span></span><span></span><span></span>
+            <div class="results-current">
+                <div class="results-current-main"><span class="results-period">Previsione 2026</span><strong>354.000 €</strong><small>Fatturato già consolidato</small></div>
+                <div class="results-current-metrics">
+                    <div><span>Clienti gestiti</span><strong>65</strong><small>+15% a fine anno</small></div>
+                    <div><span>Ticket medio</span><strong>7.200 €</strong><small>+25% a fine anno</small></div>
+                    <div><span>Contratti chiusi</span><strong>49</strong><small>+18% a fine anno</small></div>
                 </div>
-
-                <div class="results-body" style="padding-top: 10px;">
-                    <!-- Year columns -->
-                    <div class="year-grid">
-                        <div class="year-col">
-                            <div class="year-label">2022</div>
-                            <div class="year-value">215.000 €</div>
-                            <div class="year-rows">
-                                <div class="year-row"><span>Incidenza sul fatt. aziendale</span><strong>21%</strong>
-                                </div>
-                                <div class="year-row"><span>Clienti gestiti</span><strong>77</strong></div>
-                                <div class="year-row"><span>Ticket medio</span><strong>5.100 €</strong></div>
-                                <div class="year-row"><span>Contratti chiusi</span><strong>80</strong></div>
-                            </div>
-                        </div>
-                        <div class="year-col">
-                            <div class="year-label">2023</div>
-                            <div class="year-value">351.000 €</div>
-                            <div class="year-rows">
-                                <div class="year-row"><span>Incidenza sul fatt. aziendale</span><strong>27%</strong>
-                                </div>
-                                <div class="year-row"><span>Clienti gestiti</span><strong>73</strong></div>
-                                <div class="year-row"><span>Ticket medio</span><strong>4.700 €</strong></div>
-                                <div class="year-row"><span>Contratti chiusi</span><strong>75</strong></div>
-                            </div>
-                        </div>
-                        <div class="year-col">
-                            <div class="year-label">2024</div>
-                            <div class="year-value">259.000 €</div>
-                            <div class="year-rows">
-                                <div class="year-row"><span>Incidenza sul fatt. aziendale</span><strong>23%</strong>
-                                </div>
-                                <div class="year-row"><span>Clienti gestiti</span><strong>67</strong></div>
-                                <div class="year-row"><span>Ticket medio</span><strong>3.800 €</strong></div>
-                                <div class="year-row"><span>Contratti chiusi</span><strong>69</strong></div>
-                            </div>
-                        </div>
-                        <div class="year-col">
-                            <div class="year-label">2025</div>
-                            <div class="year-value">163.697 €</div>
-                            <div class="year-rows">
-                                <div class="year-row"><span>Clienti gestiti</span><strong>61</strong></div>
-                                <div class="year-row"><span>Ticket medio</span><strong>4.300 €</strong></div>
-                                <div class="year-row"><span>Contratti chiusi</span><strong>38</strong></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 2026 Forecast Column -->
-                    <div class="year-col-full" style="margin-top: 24px;">
-                        <div class="year-col featured dark-theme"
-                            style="background: var(--main); color: #fff; border: none; box-shadow: var(--shadow-lg);">
-                            <div class="year-badge" style="background: var(--second); color: #fff;">Anno in corso</div>
-                            <div class="year-label" style="color: rgba(255,255,255,0.7);">Previsione 2026</div>
-                            <div class="year-value"
-                                style="color: #fff; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
-                                <div>
-                                    <span
-                                        style="font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; line-height: 1;">354.000
-                                        €</span>
-                                    <div
-                                        style="font-size: 0.8rem; font-weight: normal; color: rgba(255,255,255,0.6); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
-                                        Già consolidato</div>
-                                </div>
-                                <div style="margin-bottom: 5px;">
-                                    <span class="forecast-arrow"
-                                        style="font-size: 1.2rem; color: #22c55e; font-weight: 800;"><i
-                                            class="bi bi-arrow-up-right"></i> +21%</span>
-                                    <div
-                                        style="font-size: 0.75rem; font-weight: bold; color: rgba(34,197,94,0.9); text-transform: uppercase; letter-spacing: 0.5px;">
-                                        Stima a fine anno</div>
-                                </div>
-                            </div>
-                            <div class="year-rows forecast-rows"
-                                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 20px;">
-                                <div class="year-row"
-                                    style="border: none; padding: 0; flex-direction: column; align-items: flex-start;">
-                                    <span
-                                        style="color: rgba(255,255,255,0.7); margin-bottom: 12px; font-weight: 600;">Clienti
-                                        gestiti</span>
-                                    <div style="display:flex; width: 100%; gap: 20px;">
-                                        <div style="display: flex; flex-direction: column;">
-                                            <strong style="font-size: 1.6rem; color: #fff; line-height: 1;">65</strong>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 4px;">Già
-                                                chiusi</small>
-                                        </div>
-                                        <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                                            <small
-                                                style="color: #22c55e; font-weight: 800; font-size: 1.1rem; line-height: 1;"><i
-                                                    class="bi bi-arrow-up-right"></i> +15%</small>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(34,197,94,0.8); text-transform: uppercase; margin-top: 4px;">A
-                                                fine anno</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="year-row"
-                                    style="border: none; padding: 0; flex-direction: column; align-items: flex-start;">
-                                    <span
-                                        style="color: rgba(255,255,255,0.7); margin-bottom: 12px; font-weight: 600;">Ticket
-                                        medio</span>
-                                    <div style="display:flex; width: 100%; gap: 20px;">
-                                        <div style="display: flex; flex-direction: column;">
-                                            <strong style="font-size: 1.6rem; color: #fff; line-height: 1;">7.200
-                                                €</strong>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 4px;">Attuale</small>
-                                        </div>
-                                        <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                                            <small
-                                                style="color: #22c55e; font-weight: 800; font-size: 1.1rem; line-height: 1;"><i
-                                                    class="bi bi-arrow-up-right"></i> +25%</small>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(34,197,94,0.8); text-transform: uppercase; margin-top: 4px;">A
-                                                fine anno</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="year-row"
-                                    style="border: none; padding: 0; flex-direction: column; align-items: flex-start;">
-                                    <span
-                                        style="color: rgba(255,255,255,0.7); margin-bottom: 12px; font-weight: 600;">Contratti
-                                        chiusi</span>
-                                    <div style="display:flex; width: 100%; gap: 20px;">
-                                        <div style="display: flex; flex-direction: column;">
-                                            <strong style="font-size: 1.6rem; color: #fff; line-height: 1;">49</strong>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 4px;">Già
-                                                chiusi</small>
-                                        </div>
-                                        <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                                            <small
-                                                style="color: #22c55e; font-weight: 800; font-size: 1.1rem; line-height: 1;"><i
-                                                    class="bi bi-arrow-up-right"></i> +18%</small>
-                                            <small
-                                                style="font-size: 0.7rem; color: rgba(34,197,94,0.8); text-transform: uppercase; margin-top: 4px;">A
-                                                fine anno</small>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Inner Disclaimer -->
-                    <div class="mt-4 pt-3 text-center" style="border-top: 1px dashed var(--border-light);">
-                        <p class="text-muted mb-0"
-                            style="font-size: 0.75rem; max-width: 800px; margin: 0 auto; line-height: 1.5;">
-                            *Tutti i dati riportati sono stime semplificate relative alla mia attività, a mero scopo
-                            illustrativo. I numeri sono indicativi, arrotondati, non rappresentano comunicazioni
-                            ufficiali dell'azienda e non costituiscono garanzia di risultati futuri.
-                        </p>
-                    </div>
-                </div>
+                <div class="results-estimate"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +21% stima a fine anno</div>
             </div>
-
-            <!-- CTA ONLY -->
-            <div class="results-footer text-center mt-5" data-aos="fade-up">
-                <a href="risultati.html" class="btn-cta mb-4" style="text-decoration: none;">Scopri tutti i dettagli <i
-                        class="bi bi-arrow-right"></i></a>
+            <h3 class="results-history-title">Storico annuale</h3>
+            <div class="results-history">
+                <article class="history-panel"><h4>2022</h4><strong class="history-value">215.000 €</strong><small>Fatturato</small><dl>
+                    <div><dt>Incidenza sul fatturato</dt><dd>21%</dd></div>
+                    <div><dt>Clienti gestiti</dt><dd>77</dd></div>
+                    <div><dt>Ticket medio</dt><dd>5.100 €</dd></div>
+                    <div><dt>Contratti chiusi</dt><dd>80</dd></div>
+                </dl></article>
+                <article class="history-panel"><h4>2023</h4><strong class="history-value">351.000 €</strong><small>Fatturato</small><dl>
+                    <div><dt>Incidenza sul fatturato</dt><dd>27%</dd></div>
+                    <div><dt>Clienti gestiti</dt><dd>73</dd></div>
+                    <div><dt>Ticket medio</dt><dd>4.700 €</dd></div>
+                    <div><dt>Contratti chiusi</dt><dd>75</dd></div>
+                </dl></article>
+                <article class="history-panel"><h4>2024</h4><strong class="history-value">259.000 €</strong><small>Fatturato</small><dl>
+                    <div><dt>Incidenza sul fatturato</dt><dd>23%</dd></div>
+                    <div><dt>Clienti gestiti</dt><dd>67</dd></div>
+                    <div><dt>Ticket medio</dt><dd>3.800 €</dd></div>
+                    <div><dt>Contratti chiusi</dt><dd>69</dd></div>
+                </dl></article>
+                <article class="history-panel"><h4>2025</h4><strong class="history-value">163.697 €</strong><small>Fatturato</small><dl>
+                    <div><dt>Clienti gestiti</dt><dd>61</dd></div>
+                    <div><dt>Ticket medio</dt><dd>4.300 €</dd></div>
+                    <div><dt>Contratti chiusi</dt><dd>38</dd></div>
+                </dl></article>
             </div>
+            <p class="results-note">* I dati sono stime semplificate e indicative relative alla mia attività, a mero scopo illustrativo. Non rappresentano comunicazioni ufficiali dell’azienda e non costituiscono garanzia di risultati futuri.</p>
+            <a href="risultati.html" class="refined-action">Scopri tutti i dettagli <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
@@ -955,63 +810,32 @@
     <!-- ═══════════════════════════════════════════════════════════════
      CONTATTI — Executive Closing Card
      ═══════════════════════════════════════════════════════════════ -->
-    <section id="contatti" class="contact-section">
+    <section id="contatti" class="contact-section contacts-refined">
         <div class="container">
-            <div class="contact-box" data-aos="fade-up">
-                <div class="contact-box-left">
-                    <div class="kicker"><i class="bi bi-send-fill"></i> Contatti</div>
+            <div class="contact-refined-panel">
+                <div class="contact-refined-copy">
+                    <p class="refined-kicker">Contatti</p>
                     <h2>Restiamo in contatto.</h2>
-                    <p>Hai visto chi sono e cosa so fare. Se pensi che possa essere il valore aggiunto che cerchi, sono
-                        a un clic di distanza.</p>
-                    <div class="contact-box-actions">
-                        <a href="mailto:ida.alessandro@outlook.it" class="btn-cta">
-                            <i class="bi bi-envelope-fill"></i> Scrivimi una mail
-                        </a>
-                        <a href="tel:+393342689942" class="btn-outline">
-                            <i class="bi bi-telephone-fill"></i> Chiama ora
-                        </a>
-                    </div>
-                    <div class="contact-availability">
-                        <span class="avail-dot"></span>
-                        <span>Disponibile per nuove opportunità</span>
+                    <p>Per opportunità professionali, collaborazioni o per conoscere meglio il mio percorso, puoi scrivermi direttamente.</p>
+                    <div class="contact-refined-actions">
+                        <a href="mailto:ida.alessandro@outlook.it" class="refined-action">Scrivimi una mail <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="tel:+393342689942" class="refined-action-secondary">Chiama ora <i class="bi bi-telephone" aria-hidden="true"></i></a>
                     </div>
                 </div>
-
-                <div class="contact-box-right">
-                    <a href="tel:+393342689942" class="contact-row">
-                        <div class="contact-row-icon"><i class="bi bi-telephone-fill"></i></div>
-                        <div class="contact-row-text">
-                            <span class="contact-row-label">Telefono</span>
-                            <strong class="contact-row-value">+39 334 268 9942</strong>
-                        </div>
-                        <i class="bi bi-arrow-up-right contact-row-arrow"></i>
+                <nav class="contact-refined-links" aria-label="Canali di contatto">
+                    <a href="tel:+393342689942" >
+                        <i class="bi bi-telephone" aria-hidden="true"></i><span><small>Telefono</small><strong>+39 334 268 9942</strong></span><i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
                     </a>
-                    <a href="mailto:ida.alessandro@outlook.it" class="contact-row">
-                        <div class="contact-row-icon"><i class="bi bi-envelope-fill"></i></div>
-                        <div class="contact-row-text">
-                            <span class="contact-row-label">Email</span>
-                            <strong class="contact-row-value">ida.alessandro@outlook.it</strong>
-                        </div>
-                        <i class="bi bi-arrow-up-right contact-row-arrow"></i>
+                    <a href="mailto:ida.alessandro@outlook.it" >
+                        <i class="bi bi-envelope" aria-hidden="true"></i><span><small>Email</small><strong>ida.alessandro@outlook.it</strong></span><i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
                     </a>
-                    <a href="https://wa.me/393342689942" target="_blank" rel="noopener noreferrer" class="contact-row">
-                        <div class="contact-row-icon"><i class="bi bi-whatsapp"></i></div>
-                        <div class="contact-row-text">
-                            <span class="contact-row-label">WhatsApp</span>
-                            <strong class="contact-row-value">Messaggio rapido</strong>
-                        </div>
-                        <i class="bi bi-arrow-up-right contact-row-arrow"></i>
+                    <a href="https://wa.me/393342689942" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i><span><small>WhatsApp</small><strong>Messaggio rapido</strong></span><i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/alessandro-idà/" target="_blank" rel="noopener noreferrer"
-                        class="contact-row">
-                        <div class="contact-row-icon"><i class="bi bi-linkedin"></i></div>
-                        <div class="contact-row-text">
-                            <span class="contact-row-label">LinkedIn</span>
-                            <strong class="contact-row-value">Connettiti al profilo</strong>
-                        </div>
-                        <i class="bi bi-arrow-up-right contact-row-arrow"></i>
+                    <a href="https://www.linkedin.com/in/alessandro-idà/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-linkedin" aria-hidden="true"></i><span><small>LinkedIn</small><strong>Connettiti al profilo</strong></span><i class="bi bi-arrow-up-right contact-arrow" aria-hidden="true"></i>
                     </a>
-                </div>
+                </nav>
             </div>
         </div>
     </section>
