@@ -94,6 +94,134 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    /* ── Evoluzione Professionale — Interactive Evolution Hub ── */
+    const evoHub = document.getElementById('evoHub');
+    if (evoHub) {
+        const evoData = [
+            {
+                num: '01 / 06',
+                icon: 'bi-briefcase-fill',
+                title: 'Area Commerciale',
+                impact: 'Visione Strategica',
+                before: 'Gestione delle attività commerciali focalizzata soprattutto sull’operatività quotidiana.',
+                after: 'Approccio strategico: analisi dei trend, identificazione delle opportunità, pianificazione commerciale e gestione strutturata del portafoglio clienti.'
+            },
+            {
+                num: '02 / 06',
+                icon: 'bi-graph-up-arrow',
+                title: 'KPI e Performance',
+                impact: 'Data-Driven',
+                before: 'Monitoraggio dei risultati limitato ai numeri principali, senza una vera lettura predittiva.',
+                after: 'Gestione avanzata dei KPI: analisi dei dati, interpretazione dei segnali, definizione di obiettivi misurabili e ottimizzazione continua delle performance.'
+            },
+            {
+                num: '03 / 06',
+                icon: 'bi-people-fill',
+                title: 'Gestione dei Clienti e Relazioni',
+                impact: 'Partnership',
+                before: 'Relazioni gestite in modo reattivo, con focus sulla singola trattativa.',
+                after: 'Costruzione di partnership solide: ascolto attivo, visione di lungo periodo, gestione end‑to‑end e sviluppo di relazioni basate su fiducia e trasparenza.'
+            },
+            {
+                num: '04 / 06',
+                icon: 'bi-kanban-fill',
+                title: 'Project Management',
+                impact: 'End-to-End',
+                before: 'Supporto operativo ai progetti, con responsabilità limitate alle fasi esecutive.',
+                after: 'Gestione completa: dall’idea alla realizzazione, coordinamento dei team, definizione delle priorità, controllo dei tempi e dei risultati.'
+            },
+            {
+                num: '05 / 06',
+                icon: 'bi-diagram-3-fill',
+                title: 'Team e Collaborazione',
+                impact: 'Leadership',
+                before: 'Collaborazione interna basata principalmente sullo scambio di informazioni.',
+                after: 'Leadership collaborativa: coordinamento di piccoli team, condivisione di obiettivi, supporto alla crescita delle persone e gestione efficace delle dinamiche di gruppo.'
+            },
+            {
+                num: '06 / 06',
+                icon: 'bi-mortarboard-fill',
+                title: 'Formazione e Crescita Personale',
+                impact: 'Continuous Learning',
+                before: 'Aggiornamento sporadico, legato alle necessità del momento.',
+                after: 'Formazione continua: investo tempo e risorse per ampliare competenze commerciali, digitali e gestionali, portando valore concreto ai progetti che seguo.'
+            }
+        ];
+
+        let currentIdx = 0;
+        const tabs = evoHub.querySelectorAll('.evo-tab');
+        const dots = evoHub.querySelectorAll('.evo-dot');
+        const stageKicker = document.getElementById('evoStageKicker');
+        const stageTitle = document.getElementById('evoStageTitle');
+        const stageImpact = document.getElementById('evoStageImpact');
+        const beforeText = document.getElementById('evoBeforeText');
+        const afterText = document.getElementById('evoAfterText');
+        const comparison = document.getElementById('evoComparison');
+        const prevBtn = document.getElementById('evoPrevBtn');
+        const nextBtn = document.getElementById('evoNextBtn');
+
+        function renderEvolution(index) {
+            currentIdx = (index + evoData.length) % evoData.length;
+            const item = evoData[currentIdx];
+
+            tabs.forEach((t, i) => {
+                const isActive = i === currentIdx;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+
+            comparison.classList.add('is-switching');
+            setTimeout(() => {
+                stageKicker.textContent = `Pilastro ${item.num}`;
+                stageTitle.textContent = item.title;
+                stageImpact.innerHTML = `<i class="bi bi-lightning-charge-fill"></i> ${item.impact}`;
+                beforeText.textContent = item.before;
+                afterText.textContent = item.after;
+                comparison.classList.remove('is-switching');
+            }, 160);
+        }
+
+        tabs.forEach((tab, i) => tab.addEventListener('click', () => renderEvolution(i)));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => renderEvolution(i)));
+        if (prevBtn) prevBtn.addEventListener('click', () => renderEvolution(currentIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => renderEvolution(currentIdx + 1));
+    }
+
+    /* ── Vision Cards Mobile Scroll Highlight ── */
+    const visionCards = document.querySelectorAll('#chi-sono .vision-card');
+    if (visionCards.length > 0) {
+        const updateActiveVisionCard = () => {
+            if (window.innerWidth >= 768) {
+                visionCards.forEach(card => card.classList.remove('mobile-active'));
+                return;
+            }
+            const viewportCenter = window.innerHeight / 2;
+            let closestCard = null;
+            let closestDistance = Infinity;
+
+            visionCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                    const cardCenter = rect.top + rect.height / 2;
+                    const distance = Math.abs(cardCenter - viewportCenter);
+                    if (distance < closestDistance) {
+                        closestDistance = distance;
+                        closestCard = card;
+                    }
+                }
+            });
+
+            visionCards.forEach(card => {
+                card.classList.toggle('mobile-active', card === closestCard);
+            });
+        };
+
+        window.addEventListener('scroll', updateActiveVisionCard, { passive: true });
+        window.addEventListener('resize', updateActiveVisionCard, { passive: true });
+        updateActiveVisionCard();
+    }
+
     /* ── Mobile Sidebar Menu 3/4 ── */
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenuClose = document.getElementById('mobileMenuClose');
