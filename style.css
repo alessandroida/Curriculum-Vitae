@@ -2670,29 +2670,55 @@ footer {
     .signature-hero * { animation: none !important; transition: none !important; }
 }
 
-/* Refined metrics and portrait framing */
-.signature-photo img { object-position: center top; }
-.signature-kicker { letter-spacing: .12em; }
-.signature-kicker::before { content: ''; width: 26px; height: 2px; background: var(--cta); }
-.signature-stats { gap: 0; margin-top: 24px; padding: 18px 0 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
-.signature-stats > .signature-metric { position: relative; display: block; min-width: 0; padding: 6px clamp(16px,2.5vw,36px) 15px; background: transparent; border: 0; border-left: 1px solid var(--border-light); border-radius: 0; overflow: hidden; }
-.signature-stats > .signature-metric:first-child { border-left: 0; padding-left: 0; }
-.metric-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--text-secondary); font-size: .73rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.signature-stats .metric-heading i { display: inline-block; width: auto; height: auto; background: none; color: var(--second-dark); border-radius: 0; font-size: 1.15rem; }
-.metric-value { display: flex; align-items: baseline; gap: 6px; color: var(--main); margin: 8px 0 0; font-weight: 800; font-size: clamp(1rem,1.8vw,1.4rem); line-height: 1.15; }
-.metric-value strong { font-size: clamp(2.4rem,4vw,3.7rem); font-variant-numeric: tabular-nums; letter-spacing: -.065em; line-height: 1; }
-.signature-stats small { display: block; margin-top: 5px; font-size: .86rem; color: var(--text-secondary); font-weight: 600; }
-.metric-line { display: block; width: 100%; height: 22px; margin-top: 13px; overflow: visible; }
-.metric-line path { fill: none; stroke: var(--second); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-.signature-metric.is-counted .metric-line path { stroke-dasharray: 1; animation: metric-trace 1.4s var(--ease-out) both; }
-@keyframes metric-trace { from { stroke-dashoffset: 1; opacity: .2; } to { stroke-dashoffset: 0; opacity: .8; } }
+
+/* Portrait framing and metric panels */
+.signature-photo img { object-position: center 18%; }
+.signature-kicker { color: #b7e5ef; letter-spacing: .13em; font-weight: 700; }
+.signature-kicker::before, .signature-kicker::after { content: none; }
+.signature-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 20px; padding: 0; border: 0; }
+.signature-stats > .signature-metric {
+    --metric-ink: var(--main); --metric-muted: var(--text-secondary);
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    min-height: 144px; padding: 23px 24px; overflow: hidden;
+    border: 1px solid var(--border-light); border-radius: 20px;
+    background: linear-gradient(125deg,#fff 35%,#e6f3f8);
+    box-shadow: 0 7px 20px rgba(0,63,91,.055);
+    transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+.signature-stats > .signature-metric:first-child { padding-left: 24px; border-left: 1px solid var(--border-light); }
+.signature-stats > .metric-revenue {
+    --metric-ink: #fff; --metric-muted: #c8e8f0;
+    background: linear-gradient(120deg,var(--main-dark),var(--main) 70%,var(--main-light));
+    border-color: var(--main);
+}
+.signature-stats > .metric-projects { background: linear-gradient(125deg,#fff 35%,#edf6f9); }
+.signature-stats > .signature-metric::before {
+    content: ''; pointer-events: none; position: absolute; right: -38px; bottom: -78px;
+    width: 150px; height: 150px; border: 1px solid rgba(24,149,178,.16);
+    border-radius: 50%; box-shadow: 0 0 0 12px rgba(24,149,178,.045), 0 0 0 13px rgba(24,149,178,.12), 0 0 0 25px rgba(24,149,178,.035), 0 0 0 26px rgba(24,149,178,.09);
+}
+.signature-stats .metric-revenue::before { border-color: rgba(118,214,232,.23); opacity: .8; }
+.signature-stats .metric-icon {
+    position: absolute; top: 20px; right: 20px; display: grid; place-items: center;
+    width: 38px; height: 38px; border-radius: 12px;
+    color: var(--second-dark); background: rgba(24,149,178,.10);
+    border: 1px solid rgba(24,149,178,.15); font-size: 1.15rem;
+}
+.signature-stats .metric-revenue .metric-icon { color: #fff; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); }
+.signature-stats .metric-value { position: relative; display: flex; align-items: baseline; gap: 5px; margin: 0; color: var(--metric-ink); line-height: 1.1; font-weight: 800; font-size: clamp(1.05rem,1.8vw,1.4rem); }
+.signature-stats .metric-value strong { color: inherit; font-size: clamp(2.4rem,4vw,3.5rem); font-variant-numeric: tabular-nums; letter-spacing: -.06em; line-height: 1; }
+.signature-stats small { position: relative; display: block; margin-top: 8px; color: var(--metric-muted); font-weight: 600; font-size: .9rem; }
+@media (hover: hover) {
+    .signature-stats > .signature-metric:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+}
 @media (max-width: 767px) {
-    .signature-stats { grid-template-columns: 1fr; gap: 0; padding: 0; }
-    .signature-stats > .signature-metric, .signature-stats > .signature-metric:first-child { padding: 14px 0; border-left: 0; }
-    .signature-stats > .signature-metric + .signature-metric { border-top: 1px solid var(--border-light); }
-    .metric-line { height: 14px; margin-top: 8px; }
-    .signature-photo img { object-position: center 18%; }
+    .signature-photo img { object-position: center 10%; }
+    .signature-stats { grid-template-columns: 1fr; gap: 10px; }
+    .signature-stats > .signature-metric, .signature-stats > .signature-metric:first-child {
+        min-height: 104px; padding: 16px 20px; border: 1px solid var(--border-light); border-radius: 16px;
+    }
+    .signature-stats > .metric-revenue { border-color: var(--main); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .signature-metric.is-counted .metric-line path { animation: none; }
+    .signature-stats > .signature-metric { transition: none; }
 }
