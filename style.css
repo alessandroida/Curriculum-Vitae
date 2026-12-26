@@ -3038,3 +3038,11 @@ body.home-page { --control-radius: 9px; }
 .home-page .contact-refined-copy > p:not(.refined-kicker) { margin-inline: auto; }
 .home-page .contact-refined-actions { justify-content: center; }
 .home-page .contact-refined-links .contact-arrow { color: var(--second-dark); }
+
+/* Keep selected competence labels readable at every breakpoint. */
+.home-page .task-tab.active strong { color: var(--main); }
+.home-page .task-tab.active span { color: var(--text-secondary); }
+.home-page .task-tab:focus-visible, .home-page .evo-tab:focus-visible {
+    outline: 2px solid var(--second-dark);
+    outline-offset: 2px;
+}
