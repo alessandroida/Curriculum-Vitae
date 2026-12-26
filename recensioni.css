@@ -422,3 +422,94 @@
   .reviews-page .rv-private-layout .rv-private-feature { padding: 24px; }
   .reviews-page .rv-private-feature::before { right: 18px; top: 8px; }
 }
+
+
+/* Private reviews on small screens */
+@media (max-width: 767px) {
+  .reviews-page .rv-private-layout { gap: 14px; }
+  .reviews-page .rv-private-list {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+  .reviews-page .rv-private-layout .rv-quote {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "author stars" "quote quote";
+    align-items: start;
+    gap: 14px 8px;
+    height: auto;
+    padding: 18px;
+    border: 1px solid #e1e4e5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0,35,50,.045);
+  }
+  .reviews-page .rv-private-layout .rv-author {
+    grid-area: author;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .reviews-page .rv-private-layout .rv-author-mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 6px;
+    font-size: .73rem;
+  }
+  .reviews-page .rv-private-layout .rv-author strong { font-size: .92rem; }
+  .reviews-page .rv-private-layout .rv-author small { font-size: .75rem; }
+  .reviews-page .rv-private-layout .rv-stars {
+    grid-area: stars;
+    align-self: center;
+    margin: 0;
+    font-size: .85rem;
+    letter-spacing: .07em;
+  }
+  .reviews-page .rv-private-layout blockquote {
+    grid-area: quote;
+    margin: 0;
+    max-width: none;
+  }
+  .reviews-page .rv-private-layout blockquote p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .reviews-page .rv-private-layout .rv-private-feature {
+    padding: 20px;
+    background: linear-gradient(145deg,#002d42,#003f5b 75%,#07536a);
+    border-color: transparent;
+  }
+  .reviews-page .rv-private-feature::before { content: none; }
+  .reviews-page .rv-private-feature blockquote p {
+    font-size: clamp(1.12rem,4.7vw,1.35rem);
+    line-height: 1.5;
+  }
+  .reviews-page .scroll-top-btn { display: none !important; }
+  .reviews-page .rv-footer-top { display: inline-flex; }
+}
+
+.reviews-page .rv-footer-top {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .reviews-page .rv-footer-top { display: inline-flex; }
+  .reviews-page .rv-footer .rv-shell {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
+}
