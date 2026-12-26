@@ -456,3 +456,8 @@
   .skills-editorial .sp-enhanced .sp-soft-panel:not([hidden]) { animation: none; }
   .skills-editorial .sp-button, .skills-editorial .sp-soft-tab, .skills-editorial .sp-linkedin { transition: none; }
 }
+
+@media (max-width: 575.98px) {
+  .skills-editorial .sp-dossier-details p { grid-template-columns: 1fr; gap: 2px; }
+  .skills-editorial .sp-dossier-details { gap: 10px; }
+}
