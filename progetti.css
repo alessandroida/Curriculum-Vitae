@@ -340,3 +340,21 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
     width: 46px; height: 46px; font-size: 1.15rem;
   }
 }
+
+/* The mobile project index stays visible, with the same two-column rhythm as Skills. */
+@media (max-width: 991px) {
+  .projects-page .pj-hero-index { display: block; min-width: 0; }
+  .projects-page .pj-hero-index > p { padding-bottom: 10px; }
+  .projects-page .pj-hero-index > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .projects-page .pj-hero-index a {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 12px;
+    gap: 6px;
+    min-height: 52px;
+    padding: 10px 8px;
+  }
+  .projects-page .pj-hero-index a:nth-child(odd) { padding-left: 0; border-right: 1px solid rgba(255,255,255,.16); }
+  .projects-page .pj-hero-index a strong { font-size: .9rem; overflow-wrap: anywhere; }
+}

@@ -100,3 +100,56 @@
         transition: none;
     }
 }
+
+/* Evolution controls and the comparison between earlier and current work. */
+.home-page .evo-mobile-arrow { display: none; }
+.home-page .evo-arrow-btn,
+.home-page .evo-divider-pill { border-radius: 8px; }
+.home-page .evo-card-before {
+    background: #fff6f5;
+    border: 1px solid #efdedb;
+}
+.home-page .evo-card-before .evo-card-label {
+    background: #f9dedb;
+    color: #84362f;
+    border-color: #efc8c3;
+}
+.home-page .evo-card-after {
+    background: #f2f8f0;
+    border: 1px solid #d5e5d1;
+}
+.home-page .evo-card-after p { color: #304d36; }
+.home-page .evo-card-after .evo-card-label {
+    background: #dcefd7;
+    color: #315d36;
+    border-color: #c4dfbe;
+}
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) and (max-width: 1100px) {
+    .home-page .evo-hub.evo-ready .evo-nav,
+    .home-page .evo-hub.evo-ready .evo-stage-footer { display: none; }
+    .home-page .evo-hub.evo-ready .evo-stage-header {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 16px;
+    }
+    .home-page .evo-hub.evo-ready .evo-mobile-arrow {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--main);
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+    .home-page .evo-mobile-arrow:hover,
+    .home-page .evo-mobile-arrow:active { background: var(--main); color: #fff; }
+    .home-page .evo-stage-title-wrap { min-width: 0; justify-content: center; text-align: center; }
+    .home-page .evo-stage-title { font-size: clamp(1.05rem, 4.5vw, 1.5rem); overflow-wrap: anywhere; }
+    .home-page .evo-stage-kicker { font-size: .68rem; }
+}
