@@ -158,31 +158,58 @@ document.addEventListener('DOMContentLoaded', () => {
         const prevBtn = document.getElementById('evoPrevBtn');
         const nextBtn = document.getElementById('evoNextBtn');
 
+        let switchTimer;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const mobilePrev = evoHub.querySelector('[data-evo-prev]');
+        const mobileNext = evoHub.querySelector('[data-evo-next]');
+
         function renderEvolution(index) {
             currentIdx = (index + evoData.length) % evoData.length;
             const item = evoData[currentIdx];
 
-            tabs.forEach((t, i) => {
-                const isActive = i === currentIdx;
-                t.classList.toggle('active', isActive);
-                t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tabs.forEach((tab, i) => {
+                const active = i === currentIdx;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-selected', String(active));
+                tab.tabIndex = active ? 0 : -1;
             });
-            dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIdx);
+                dot.setAttribute('aria-pressed', String(i === currentIdx));
+            });
 
-            comparison.classList.add('is-switching');
-            setTimeout(() => {
-                stageKicker.textContent = `Pilastro ${item.num}`;
+            clearTimeout(switchTimer);
+            comparison.classList.toggle('is-switching', !reducedMotion.matches);
+            const update = () => {
+                stageKicker.textContent = 'Pilastro ' + item.num;
                 stageTitle.textContent = item.title;
                 beforeText.textContent = item.before;
                 afterText.textContent = item.after;
                 comparison.classList.remove('is-switching');
-            }, 160);
+            };
+            if (reducedMotion.matches) update();
+            else switchTimer = setTimeout(update, 160);
         }
 
-        tabs.forEach((tab, i) => tab.addEventListener('click', () => renderEvolution(i)));
+        tabs.forEach((tab, i) => {
+            tab.tabIndex = i === 0 ? 0 : -1;
+            tab.addEventListener('click', () => renderEvolution(i));
+            tab.addEventListener('keydown', event => {
+                let target;
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = (currentIdx + 1) % tabs.length;
+                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = (currentIdx + tabs.length - 1) % tabs.length;
+                else if (event.key === 'Home') target = 0;
+                else if (event.key === 'End') target = tabs.length - 1;
+                else return;
+                event.preventDefault();
+                renderEvolution(target);
+                tabs[target].focus();
+            });
+        });
         dots.forEach((dot, i) => dot.addEventListener('click', () => renderEvolution(i)));
-        if (prevBtn) prevBtn.addEventListener('click', () => renderEvolution(currentIdx - 1));
-        if (nextBtn) nextBtn.addEventListener('click', () => renderEvolution(currentIdx + 1));
+        [prevBtn, mobilePrev].filter(Boolean).forEach(button => button.addEventListener('click', () => renderEvolution(currentIdx - 1)));
+        [nextBtn, mobileNext].filter(Boolean).forEach(button => button.addEventListener('click', () => renderEvolution(currentIdx + 1)));
+        evoHub.classList.add('evo-ready');
     }
 
     /* ── Vision Cards Mobile Scroll Highlight ── */
