@@ -426,3 +426,11 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
     to { opacity: 1; transform: none; }
   }
 }
+
+.projects-page .pj-dialog-crm-link {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 46px; margin-top: 20px;
+  padding: 10px 16px; border: 1px solid #003f5b; border-radius: 8px;
+  background: #003f5b; color: #fff; font-weight: 700; text-decoration: none;
+}
+.projects-page .pj-dialog-crm-link:hover { background: #00567d; color: #fff; }
+.projects-page .pj-dialog-crm-link[hidden] { display: none; }
