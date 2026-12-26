@@ -564,3 +564,54 @@
   .skills-editorial .sp-map-label,
   .skills-editorial .sp-map-caption { font-size: .6rem; }
 }
+
+/* Professional profile */
+.skills-editorial .sp-contact-layout { display: block; }
+.skills-editorial .sp-contact-copy { max-width: 790px; margin-bottom: 25px; }
+.skills-editorial .sp-linkedin {
+  grid-template-columns: 52px minmax(0,1fr) auto;
+  gap: 16px;
+  padding: clamp(18px,2.4vw,28px);
+  border: 1px solid #185a72;
+  border-radius: 10px;
+  background: linear-gradient(110deg,#003b55,#07536a);
+  color: #fff;
+}
+.skills-editorial .sp-linkedin:hover {
+  border-color: #318199;
+  background: linear-gradient(110deg,#00445f,#09627a);
+  color: #fff;
+}
+.skills-editorial .sp-linkedin-icon {
+  width: 52px;
+  height: 52px;
+  background: #e7f4f7;
+  color: var(--main);
+  font-size: 1.45rem;
+}
+.skills-editorial .sp-linkedin-copy strong { color: #fff; font-size: 1.15rem; }
+.skills-editorial .sp-linkedin-copy small { margin-top: 2px; color: #c4dfe8; font-size: .86rem; }
+.skills-editorial .sp-linkedin-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid rgba(198,230,238,.36);
+  border-radius: 7px;
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 800;
+}
+.skills-editorial .sp-linkedin-action i { color: #a7dce5; }
+.skills-editorial .sp-linkedin:focus-visible { outline-offset: 4px; }
+@media (max-width: 575.98px) {
+  .skills-editorial .sp-linkedin {
+    grid-template-columns: 42px minmax(0,1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .skills-editorial .sp-linkedin-icon { width: 42px; height: 42px; font-size: 1.2rem; }
+  .skills-editorial .sp-linkedin-copy strong { font-size: 1rem; }
+  .skills-editorial .sp-linkedin-action { grid-column: 1 / -1; justify-self: stretch; padding: 9px 10px; }
+}
