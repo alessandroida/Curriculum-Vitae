@@ -239,3 +239,15 @@ html.pj-dialog-open { overflow: hidden; }
     animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
+
+/* Connect the timeline markers to their steps. */
+.projects-page .pj-timeline li::before { z-index: 1; }
+.projects-page .pj-timeline li::after {
+  content: ''; position: absolute; top: 31px; width: 28px; height: 1px; background: #b8cbd2;
+}
+.projects-page .pj-timeline li:nth-child(odd)::after { left: calc(50% - 28px); }
+.projects-page .pj-timeline li:nth-child(even)::after { left: 50%; }
+.projects-page .pj-step-number { font-size: 1rem; line-height: 1.3; }
+@media (max-width: 767px) {
+  .projects-page .pj-timeline li:nth-child(n)::after { left: 8px; top: 29px; width: 22px; }
+}
