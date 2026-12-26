@@ -30,8 +30,11 @@
     pause.addEventListener('click', () => { paused = !paused; syncButton(); schedule(); });
     root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; schedule(); } });
     root.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovering = false; schedule(); } });
-    root.addEventListener('focusin', () => { focused = true; schedule(); });
-    root.addEventListener('focusout', event => { focused = root.contains(event.relatedTarget); schedule(); });
+    root.addEventListener('focusin', event => { focused = event.target.matches(':focus-visible'); schedule(); });
+    root.addEventListener('focusout', event => {
+      focused = !!event.relatedTarget && root.contains(event.relatedTarget) && event.relatedTarget.matches(':focus-visible');
+      schedule();
+    });
     document.addEventListener('visibilitychange', schedule);
     reduced.addEventListener('change', () => { paused = reduced.matches; syncButton(); schedule(); });
     if ('IntersectionObserver' in window) {
