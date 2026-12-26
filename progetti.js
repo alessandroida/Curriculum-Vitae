@@ -70,17 +70,30 @@
         closeButton.focus({ preventScroll: true });
       });
     });
-    closeButton.addEventListener('click', () => dialog.close());
+    let closeTimer;
+    const requestClose = () => {
+      if (!dialog.open || dialog.classList.contains('is-closing')) return;
+      if (reduced.matches) { dialog.close(); return; }
+      dialog.classList.add('is-closing');
+      closeTimer = window.setTimeout(() => { if (dialog.open) dialog.close(); }, 230);
+    };
+    closeButton.addEventListener('click', requestClose);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); requestClose(); });
+    dialog.addEventListener('animationend', event => {
+      if (event.target === dialog && event.animationName === 'project-dialog-out' && dialog.open) dialog.close();
+    });
     function outside(event) {
       const r = dialog.getBoundingClientRect();
       return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
     }
     dialog.addEventListener('pointerdown', event => { backdropPressed = event.target === dialog && outside(event); });
     dialog.addEventListener('click', event => {
-      if (backdropPressed && event.target === dialog && outside(event)) dialog.close();
+      if (backdropPressed && event.target === dialog && outside(event)) requestClose();
       backdropPressed = false;
     });
     dialog.addEventListener('close', () => {
+      window.clearTimeout(closeTimer);
+      dialog.classList.remove('is-closing');
       document.documentElement.classList.remove('pj-dialog-open');
       if (opener) opener.focus({ preventScroll: true });
       opener = null;
