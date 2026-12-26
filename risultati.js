@@ -13,34 +13,112 @@
     pagamentiChart: { labels: ['Alla firma', 'A 60 giorni', 'A 30 giorni', 'A 90 giorni', 'Altro'], values: [63, 23, 10, 2, 2], unit: 'Quota', format: v => v + '%' }
   };
 
-  // Le tabelle rimangono disponibili anche quando il grafico non viene caricato.
-  document.querySelectorAll('.rp-data[data-chart]').forEach(details => {
-    const metric = metrics[details.dataset.chart];
-    if (!metric) return;
-    const table = document.createElement('table');
-    const head = table.createTHead().insertRow();
-    const labelHeading = document.createElement('th');
-    labelHeading.scope = 'col';
-    labelHeading.textContent = 'Periodo o categoria';
-    head.append(labelHeading);
-    const valueHeading = document.createElement('th');
-    valueHeading.scope = 'col';
-    valueHeading.textContent = metric.unit;
-    head.append(valueHeading);
-    const body = table.createTBody();
-    metric.labels.forEach((label, index) => {
-      const row = body.insertRow();
-      const cell = document.createElement('th');
-      cell.scope = 'row';
-      cell.textContent = label;
-      row.append(cell);
-      row.insertCell().textContent = metric.format(metric.values[index]);
+  const descriptions = {
+    fatturatoChart: ['Fatturato per anno', 'Importi individuali in euro. Il 2026 è una previsione.'],
+    clientiChart: ['Clienti gestiti', 'Clienti attivi per anno. Il 2026 è una previsione.'],
+    contrattiChart: ['Contratti chiusi', 'Contratti conclusi per anno. Il 2026 è una previsione.'],
+    incidenzaChart: ['Incidenza sul fatturato', 'Quota individuale sul fatturato aziendale, per anno.'],
+    ticketChart: ['Ticket medio', 'Valore medio del contratto in euro. Il 2026 è una previsione.'],
+    pagamentiChart: ['Modalità di incasso', 'Distribuzione percentuale dei termini di pagamento.']
+  };
+  const dialog = document.getElementById('rpDataDialog');
+  const dialogTitle = document.getElementById('rp-dialog-title');
+  const dialogDescription = document.getElementById('rp-dialog-description');
+  const dialogLabel = document.getElementById('rp-dialog-label');
+  const dialogUnit = document.getElementById('rp-dialog-unit');
+  const dialogRows = document.getElementById('rp-dialog-rows');
+  let opener = null;
+  let backdropPressed = false;
+
+  document.querySelectorAll('.rp-data-trigger').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.chart;
+      const metric = metrics[id];
+      if (!metric || !descriptions[id]) return;
+      opener = button;
+      dialogTitle.textContent = descriptions[id][0];
+      dialogDescription.textContent = descriptions[id][1];
+      dialogLabel.textContent = id === 'pagamentiChart' ? 'Categoria' : 'Anno';
+      dialogUnit.textContent = metric.unit === '€' ? 'Importo' : metric.unit;
+      dialogRows.replaceChildren();
+      const max = Math.max(...metric.values);
+      metric.labels.forEach((label, index) => {
+        const row = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        const text = document.createElement('span');
+        text.textContent = label;
+        const track = document.createElement('span');
+        track.className = 'rp-dialog-track';
+        track.setAttribute('aria-hidden', 'true');
+        const fill = document.createElement('span');
+        fill.style.width = (metric.values[index] / max * 100) + '%';
+        if (label.includes('prev.')) fill.className = 'rp-dialog-forecast';
+        track.append(fill);
+        name.append(text, track);
+        const value = document.createElement('td');
+        value.textContent = metric.format(metric.values[index]);
+        row.append(name, value);
+        dialogRows.append(row);
+      });
+      dialog.showModal();
+      document.documentElement.classList.add('rp-dialog-open');
     });
-    details.querySelector('.rp-table').append(table);
+  });
+  dialog.querySelector('.rp-dialog-close').addEventListener('click', () => dialog.close());
+  function outsideDialog(event) {
+    const rect = dialog.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom;
+  }
+  dialog.addEventListener('pointerdown', event => { backdropPressed = event.target === dialog && outsideDialog(event); });
+  dialog.addEventListener('click', event => {
+    if (backdropPressed && event.target === dialog && outsideDialog(event)) dialog.close();
+    backdropPressed = false;
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('rp-dialog-open');
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
   });
 
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const revealItems = document.querySelectorAll('.rp-section-head, .rp-card, .rp-disclaimer');
+  if (!motionPreference.matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('rp-motion');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('rp-will-reveal');
+        entry.target.classList.add('rp-revealed');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    revealItems.forEach((item, index) => {
+      if (item.getBoundingClientRect().top < window.innerHeight * 0.94) return;
+      item.style.setProperty('--reveal-delay', ((index % 3) * 65) + 'ms');
+      item.classList.add('rp-will-reveal');
+      revealObserver.observe(item);
+    });
+
+    const value = document.querySelector('.rp-hero-value');
+    if (value && value.firstChild && value.firstChild.nodeType === Node.TEXT_NODE) {
+      const valueText = value.firstChild;
+      value.setAttribute('role', 'img');
+      value.setAttribute('aria-label', '354.000 euro');
+      const start = performance.now();
+      const count = now => {
+        const progress = Math.min((now - start) / 850, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        valueText.nodeValue = number.format(Math.round(354000 * eased)) + ' ';
+        if (progress < 1 && !motionPreference.matches) requestAnimationFrame(count);
+        else valueText.nodeValue = '354.000 ';
+      };
+      requestAnimationFrame(count);
+    }
+  }
+
   if (typeof Chart === 'undefined') {
-    document.querySelectorAll('.rp-data').forEach(details => { details.open = true; });
     document.querySelectorAll('.rp-chart').forEach(chart => { chart.hidden = true; });
     return;
   }
@@ -82,9 +160,30 @@
       }
     };
   }
+  // I grafici si disegnano quando entrano nell'area visibile.
+  const chartObserver = !motionPreference.matches && 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const config = pendingCharts.get(entry.target);
+        if (config) {
+          new Chart(entry.target, config);
+          pendingCharts.delete(entry.target);
+        }
+        chartObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '100px 0px' })
+    : null;
+  const pendingCharts = new Map();
   function makeChart(id, config) {
     const canvas = document.getElementById(id);
-    if (canvas) new Chart(canvas, config);
+    if (!canvas) return;
+    if (chartObserver) {
+      pendingCharts.set(canvas, config);
+      chartObserver.observe(canvas);
+    } else {
+      new Chart(canvas, config);
+    }
   }
   function lineDataset(id, color, fill, extra = {}) {
     return {
