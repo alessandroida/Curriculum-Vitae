@@ -10,7 +10,7 @@
     fatturatoChart: { labels: years, values: [215000, 351000, 259000, 163697, 438332.12], unit: '€', format: v => exactEuro.format(v) },
     clientiChart: { labels: years, values: [77, 73, 67, 61, 44], unit: 'Clienti', format: v => number.format(v) },
     contrattiChart: { labels: years, values: [80, 75, 69, 38, 74], unit: 'Contratti', format: v => number.format(v) },
-    incidenzaChart: { labels: ['2022', '2023', '2024', '2025'], values: [21, 27, 23, 20], unit: 'Incidenza', format: v => v + '%' },
+    incidenzaChart: { labels: ['2022', '2023', '2024', '2025', '2026'], values: [21, 27, 23, 20, 32], forecastIndex: 4, unit: 'Incidenza', format: v => v + '%' },
     ticketChart: { labels: years, values: [5100, 4700, 3800, 4300, 5900], unit: '€', format: v => euro.format(v) },
     pagamentiChart: { labels: ['Alla firma', 'A 60 giorni', 'A 30 giorni', 'A 90 giorni', 'Altro'], values: [63, 23, 10, 2, 2], unit: 'Quota', format: v => v + '%' }
   };
@@ -49,7 +49,7 @@
         const name = document.createElement('th');
         name.scope = 'row';
         const text = document.createElement('span');
-        text.textContent = label;
+        text.textContent = index === metric.forecastIndex ? label + ' (previsionale)' : label;
         const track = document.createElement('span');
         track.className = 'rp-dialog-track';
         track.setAttribute('aria-hidden', 'true');
@@ -235,7 +235,7 @@
       key.setAttribute('aria-hidden', 'true');
       const value = document.createElement('strong');
       value.textContent = metric.format(metric.values[index]);
-      item.append(key, document.createTextNode(label), value);
+      item.append(key, document.createTextNode(index === metric.forecastIndex ? label + ' (previsionale)' : label), value);
       legend.append(item);
     });
     canvas.parentElement.after(legend);
@@ -247,12 +247,13 @@
         ...(type === 'doughnut' ? { cutout: '62%' } : { scales: { r: { ticks: { display: false }, grid: { color: grid } } } }),
         plugins: {
           ...base.plugins,
-          tooltip: { ...base.plugins.tooltip, callbacks: { label: c => c.label + ': ' + metric.format(c.raw) } }
+          tooltip: { ...base.plugins.tooltip, callbacks: { label: c => c.label + (c.dataIndex === metric.forecastIndex ? ' (previsionale)' : '') + ': ' + metric.format(c.raw) } }
         }
       }
     });
   }
-  distribution('incidenzaChart', 'polarArea', palette);
+  distribution('incidenzaChart', 'polarArea', [...palette.slice(0, 4), '#d47151']);
   distribution('pagamentiChart', 'doughnut', palette);
 })();
+
 

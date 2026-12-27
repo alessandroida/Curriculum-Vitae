@@ -17,6 +17,7 @@
   <link href="mobile-nav.css?v=menu-motion-2" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
   <link href="site-refinements.css?v=4" rel="stylesheet">
+  <link href="forecast-info.css?v=1" rel="stylesheet">
 </head>
 <body class="results-page" id="top">
   <div class="nav-wrapper">
@@ -157,7 +158,8 @@
         </header>
         <div class="rp-grid rp-value-grid">
           <article class="rp-card">
-            <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale. Il dato 2026 non è disponibile.</p></div></div>
+            <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale.</p></div></div>
+            <div class="rp-incidence-latest"><span>2026 · <b>32%</b></span><span class="forecast-info"><button type="button" class="forecast-info-trigger" aria-label="Informazioni sull’incidenza 2026" aria-expanded="false" aria-describedby="incidenza-2026-info">i</button><span class="forecast-info-tooltip" id="incidenza-2026-info" role="tooltip">Il dato del 2026 è previsionale.</span></span></div>
             <div class="rp-chart rp-chart-tall"><canvas id="incidenzaChart" role="img" aria-label="Grafico dell'incidenza percentuale per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="incidenzaChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Incidenza sul fatturato"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
@@ -222,8 +224,10 @@
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=back-top-1"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="risultati.js?v=results-2026-1"></script>
+  <script src="risultati.js?v=incidence-2026-1"></script>
+  <script src="forecast-info.js?v=1"></script>
 </body>
 </html>
+
 
 
