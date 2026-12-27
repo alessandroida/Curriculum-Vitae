@@ -518,5 +518,5 @@
 .reviews-page #assistenza blockquote p,
 .reviews-page #privati blockquote p { font-weight: 400; }
 
-/* E-commerce testimonials use the emphasized text style. */
-.reviews-page #strategia blockquote p { font-weight: 700; }
+/* E-commerce testimonials use regular text weight. */
+.reviews-page #strategia blockquote p { font-weight: 400; }
