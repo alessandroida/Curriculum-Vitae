@@ -3548,7 +3548,6 @@ body.home-page { --control-radius: 9px; }
     text-align: center;
 }
 
-
 /* Variazioni annuali del consuntivo in panoramica. */
 .home-page .results-current-main small { color: #b6e8df; font-weight: 700; }
 .home-page .results-current-metrics .results-down { color: #ffd0c4; }
