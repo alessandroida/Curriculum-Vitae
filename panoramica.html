@@ -21,7 +21,7 @@
   <link href="back-to-top.css?v=1" rel="stylesheet">
   <link href="panoramica-hero.css?v=3" rel="stylesheet">
   <link href="panoramica-layout.css?v=2" rel="stylesheet">
-  <link href="site-refinements.css?v=4" rel="stylesheet">
+  <link href="site-refinements.css?v=5" rel="stylesheet">
 </head>
 
 <body class="home-page" id="top">
@@ -446,6 +446,7 @@
                         <p>Creato un CRM custom costruito da zero, completo di automazioni, workflow personalizzati e
                             integrazioni API con servizi esterni.</p>
                     </div>
+                    <a class="pb-detail-link" href="crm-suite.html">Vedi dettagli <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> su CRM Suite</span></a>
                 </div>
 
                 <!-- Box 3 (Normale) -->
@@ -662,7 +663,7 @@
                             <div class="evo-stage-title-wrap">
                                 <div>
                                     <div class="evo-stage-kicker" id="evoStageKicker">Pilastro 01 / 06</div>
-                                    <h3 class="evo-stage-title" id="evoStageTitle" aria-live="polite">Area Commerciale</h3>
+                                    <h3 class="evo-stage-title" id="evoStageTitle" aria-live="off">Area Commerciale</h3>
                                 </div>
                             </div>
                             <button type="button" class="evo-mobile-arrow" data-evo-next aria-label="Voce successiva"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
@@ -695,6 +696,7 @@
                             <button type="button" class="evo-dot" aria-label="Pilastro 6"></button>
                         </div>
                         <div class="evo-arrows">
+                            <button type="button" class="evo-arrow-btn evo-pause-btn" id="evoPauseBtn" aria-label="Metti in pausa lo scorrimento automatico" aria-pressed="false"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
                             <button type="button" class="evo-arrow-btn" id="evoPrevBtn" aria-label="Precedente">
                                 <i class="bi bi-arrow-left"></i>
                             </button>
@@ -756,7 +758,7 @@
                 </dl></article>
             </div>
             <p class="results-note">* I dati sono stime semplificate e indicative relative alla mia attività, a mero scopo illustrativo. Non rappresentano comunicazioni ufficiali dell’azienda e non costituiscono garanzia di risultati futuri.</p>
-            <a href="risultati.html" class="refined-action">Scopri tutti i dettagli <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="risultati.html" class="refined-action">Approfondisci i risultati <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
@@ -826,9 +828,9 @@
                     <h2>Restiamo in contatto.</h2>
                     <p>Per opportunità professionali, collaborazioni o per conoscere meglio il mio percorso, puoi scrivermi direttamente.</p>
                     <div class="contact-refined-actions">
-                        <a href="mailto:ida.alessandro@outlook.it" class="refined-action">Scrivimi una mail <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                        <a href="tel:+393342689942" class="refined-action-secondary">Chiama ora <i class="bi bi-telephone" aria-hidden="true"></i></a>
+                        <button type="button" class="refined-action cv-placeholder" disabled title="PDF in preparazione" aria-describedby="cv-status">Scarica CV <i class="bi bi-download" aria-hidden="true"></i></button>
                     </div>
+                    <p class="cv-status" id="cv-status">PDF in preparazione</p>
                 </div>
                 <nav class="contact-refined-links" aria-label="Canali di contatto">
                     <a href="tel:+393342689942" >
@@ -865,7 +867,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js?v=project-reveal-1"></script>
+    <script src="main.js?v=home-interactions-2"></script>
 
     
 
