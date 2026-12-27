@@ -13,6 +13,7 @@
     const select = explorer.querySelector('[data-cx-select]');
     const areas = [...explorer.querySelectorAll('[data-cx-area]')];
     const groups = [...explorer.querySelectorAll('[data-cx-group]')];
+    const lastByArea = new Map();
     const showArea = index => {
       areas.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       groups.forEach((group, i) => { group.hidden = i !== index; });
@@ -30,13 +31,17 @@
       if (panels[index]) panels[index].classList.add('is-entering');
       const tab = tabs[index];
       const group = tab.closest('[data-cx-group]');
-      if (group) showArea(Number(group.dataset.cxGroup));
+      if (group) {
+        const area = Number(group.dataset.cxGroup);
+        lastByArea.set(area, index);
+        showArea(area);
+      }
       if (select) select.value = tab.getAttribute('aria-controls').replace('cx-panel-', '');
       if (focus) tab.focus({ preventScroll: true });
     };
     areas.forEach((button, index) => button.addEventListener('click', () => {
       const firstTab = groups[index]?.querySelector('[role="tab"]');
-      const tabIndex = tabs.indexOf(firstTab);
+      const tabIndex = lastByArea.get(index) ?? tabs.indexOf(firstTab);
       if (tabIndex >= 0) activate(tabIndex);
     }));
     tabs.forEach((tab, index) => {
