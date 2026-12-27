@@ -212,3 +212,11 @@
 @media (prefers-reduced-motion: reduce) {
   .overview-actions .overview-primary, .overview-primary i { transition: none; }
 }
+
+/* Titolo su una sola riga, adattato allo spazio disponibile. */
+.home-page .overview-copy { container-type: inline-size; }
+.home-page .overview-copy h1 {
+  white-space: nowrap;
+  font-size: clamp(2rem, 11.8cqw, 8rem);
+}
+.home-page .overview-copy h1 span { display: inline; }
