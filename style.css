@@ -3555,3 +3555,10 @@ body.home-page { --control-radius: 9px; }
 @media (max-width: 575px) {
   .home-page .results-current-main strong { font-size: clamp(1.75rem, 8vw, 2.5rem); }
 }
+
+/* Home results note */
+.home-page .results-note { display: flex; align-items: flex-start; gap: 10px; }
+.home-page .results-note i { flex: 0 0 auto; color: var(--second-dark); }
+@media (max-width: 767.98px) {
+    .home-page .evo-pause-btn { display: none; }
+}
