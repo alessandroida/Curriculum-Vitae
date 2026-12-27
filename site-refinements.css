@@ -141,3 +141,14 @@
   .projects-page .pj-reveal-pending { opacity: 1; translate: none; }
   .projects-page .pj-reveal-visible { animation: none; }
 }
+
+/* Align the detail panel with the first and last competence tabs. */
+@media (min-width: 992px) {
+  .home-page .task-detail {
+    margin: 12px 12px 12px 0;
+    padding: clamp(18px, 2.4vw, 32px);
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+    background: #fff;
+  }
+}
