@@ -1,0 +1,62 @@
+(() => {
+  'use strict';
+  const page = document.querySelector('.crm-page');
+  if (!page) return;
+
+  const year = page.querySelector('#crm-year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  const explorer = page.querySelector('[data-cx-explorer]');
+  if (explorer) {
+    const tabs = [...explorer.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const activate = (index, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (panels[i]) {
+          panels[i].hidden = !selected;
+          panels[i].classList.remove('is-entering');
+        }
+      });
+      if (panels[index]) panels[index].classList.add('is-entering');
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activate(next, true);
+      });
+    });
+    activate(0);
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const items = [...page.querySelectorAll('[data-cx-reveal]')];
+  const show = item => item.classList.remove('cx-pending');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      show(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -2% 0px' });
+  items.forEach(item => {
+    const rect = item.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    item.classList.add('cx-pending');
+    observer.observe(item);
+  });
+  page.addEventListener('focusin', event => {
+    const item = event.target.closest('[data-cx-reveal]');
+    if (item) show(item);
+  });
+})();
