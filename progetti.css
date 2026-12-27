@@ -434,3 +434,13 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
 }
 .projects-page .pj-dialog-crm-link:hover { background: #00567d; color: #fff; }
 .projects-page .pj-dialog-crm-link[hidden] { display: none; }
+
+/* Keep the project index close to the next section on small screens. */
+.projects-page .pj-hero { padding-bottom: 0; }
+.projects-page .pj-hero-grid { padding-bottom: 32px; }
+@media (max-width: 991px) {
+  .projects-page .pj-hero-grid { padding-bottom: 0; gap: 24px; }
+  .projects-page .pj-hero-index { border-top: 1px solid rgba(202,235,241,.25); }
+  .projects-page .pj-hero-index > p { padding: 10px 0; }
+  .projects-page .pj-hero-index a:nth-last-child(-n+2) { border-bottom: 0; }
+}

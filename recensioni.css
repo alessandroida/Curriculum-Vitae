@@ -513,3 +513,7 @@
     gap: 8px 16px;
   }
 }
+
+/* Keep the testimonial text at regular weight. */
+.reviews-page #assistenza blockquote p,
+.reviews-page #privati blockquote p { font-weight: 400; }
