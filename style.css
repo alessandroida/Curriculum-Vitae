@@ -3530,3 +3530,20 @@ body.home-page { --control-radius: 9px; }
         animation: none;
     }
 }
+
+/* Centre the site credit consistently, including page-specific footers. */
+:root body > footer,
+:root body > footer[class] { text-align: center; }
+:root body > footer > :is(.container, .sp-shell, .pj-shell, .rp-shell, .rv-shell) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+:root body > footer p,
+:root body > footer[class] p { margin-inline: auto; text-align: center; }
+
+:root body > footer[class] > :is(.container, .sp-shell, .pj-shell, .rp-shell, .rv-shell) {
+    justify-content: center;
+    text-align: center;
+}
