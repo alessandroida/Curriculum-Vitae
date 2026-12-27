@@ -15,7 +15,7 @@
   <link href="style.css?v=footer-center-2" rel="stylesheet">
   <link href="mobile-nav.css?v=menu-motion-2" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
-  <link href="crm.css?v=1" rel="stylesheet">
+  <link href="crm.css?v=2" rel="stylesheet">
 
   <link href="site-refinements.css?v=4" rel="stylesheet">
 </head>
@@ -80,29 +80,15 @@
             <a class="cx-secondary" href="#contesto">La scelta iniziale <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
           </div>
         </div>
-        <figure class="cx-preview">
-          <div class="cx-window" role="img" aria-label="Anteprima illustrativa del CRM: dashboard con priorità, Task, opportunità e prossimi contatti.">
-            <div class="cx-window-top" aria-hidden="true"><span class="cx-window-brand"><i class="bi bi-layers" aria-hidden="true"></i> CRM</span><span class="cx-window-meta">Area di lavoro</span></div>
-            <div class="cx-window-body" aria-hidden="true">
-              <div class="cx-rail"><span class="is-current"><i class="bi bi-grid-1x2" aria-hidden="true"></i></span><span class=""><i class="bi bi-people" aria-hidden="true"></i></span><span class=""><i class="bi bi-funnel" aria-hidden="true"></i></span><span class=""><i class="bi bi-check2-square" aria-hidden="true"></i></span><span class=""><i class="bi bi-folder2-open" aria-hidden="true"></i></span><span class=""><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span></div>
-              <div class="cx-screen">
-                <div class="cx-screen-title"><div><small>Panoramica</small><strong>Il lavoro di oggi</strong></div><i class="bi bi-sliders2" aria-hidden="true"></i></div>
-                <div class="cx-screen-stats">
-                  <div><i class="bi bi-check2-square" aria-hidden="true"></i><strong>Task</strong><small>Priorità e scadenze</small></div>
-                  <div><i class="bi bi-funnel" aria-hidden="true"></i><strong>Pipeline</strong><small>Trattative aperte</small></div>
-                  <div><i class="bi bi-people" aria-hidden="true"></i><strong>Contatti</strong><small>Richiami pianificati</small></div>
-                </div>
-                <div class="cx-screen-list">
-                  <strong>Attività in programma</strong>
-                  <div><span class="cx-status"></span><span>Preparare un’offerta</span><small>Oggi</small></div>
-                  <div><span class="cx-status"></span><span>Verificare una strategia</span><small>In piano</small></div>
-                  <div><span class="cx-status"></span><span>Ricontattare un lead</span><small>In piano</small></div>
-                </div>
-              </div>
-            </div>
+        <div class="cx-metrics" aria-label="Il CRM in numeri">
+          <div class="cx-metrics-head"><span>Il CRM in numeri</span><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></div>
+          <div class="cx-metric-grid">
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-sliders2" aria-hidden="true"></i><strong><span data-cx-count="200" data-suffix="+" aria-hidden="true">200+</span><span class="visually-hidden">Oltre 200</span></strong><span>Voci funzionali documentate</span></div>
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-grid" aria-hidden="true"></i><strong><span data-cx-count="12" aria-hidden="true">12</span><span class="visually-hidden">12</span></strong><span>Sezioni operative e di analisi</span></div>
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-diagram-3" aria-hidden="true"></i><strong><span data-cx-count="5" aria-hidden="true">5</span><span class="visually-hidden">5</span></strong><span>Servizi monitorati o collegati</span></div>
           </div>
-          <figcaption>Dashboard illustrativa con dati di esempio</figcaption>
-        </figure>
+          <p>Le voci documentate includono azioni, controlli e dettagli delle schermate.</p>
+        </div>
       </div>
     </section>
     <section class="cx-section cx-white" id="contesto">
@@ -120,21 +106,34 @@
         <div class="cx-explorer" data-cx-explorer>
           <div class="cx-tabs" role="tablist" aria-label="Aree del CRM">
             <button type="button" class="cx-tab" id="cx-tab-clienti" role="tab" aria-controls="cx-panel-clienti" aria-selected="true" tabindex="0"><span class="cx-tab-icon"><i class="bi bi-people" aria-hidden="true"></i></span><span>Clienti e lead</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-pipeline" role="tab" aria-controls="cx-panel-pipeline" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-funnel" aria-hidden="true"></i></span><span>Opportunità</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-task" role="tab" aria-controls="cx-panel-task" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-check2-square" aria-hidden="true"></i></span><span>Task</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-progetti" role="tab" aria-controls="cx-panel-progetti" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><span>Progetti</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-strategie" role="tab" aria-controls="cx-panel-strategie" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span><span>Strategie</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-analisi" role="tab" aria-controls="cx-panel-analisi" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span><span>Analisi</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+<button type="button" class="cx-tab" id="cx-tab-attivita" role="tab" aria-controls="cx-panel-attivita" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span><span>Agenda e attività</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-hub" role="tab" aria-controls="cx-panel-hub" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-hdd-network" aria-hidden="true"></i></span><span>Hub servizi</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button><button type="button" class="cx-tab" id="cx-tab-admin" role="tab" aria-controls="cx-panel-admin" aria-selected="false" tabindex="-1"><span class="cx-tab-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span><span>Amministrazione</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
           </div>
           <noscript><style>.cx-tabs{display:none!important}</style></noscript>
-          <section class="cx-panel" id="cx-panel-clienti" role="tabpanel" aria-labelledby="cx-tab-clienti" tabindex="0">
+          <section class="cx-panel" id="cx-panel-clienti" data-image="" data-image-alt="Schermata CRM: clienti" role="tabpanel" aria-labelledby="cx-tab-clienti" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 01</p><h3>Una scheda unica per ogni relazione</h3><p>Anagrafiche, contratti, contatti e storico delle interazioni convivono nella stessa scheda. Per i lead, scoring e prossima azione aiutano a dare priorità ai contatti.</p><ul class="cx-tags"><li>Scheda cliente</li><li>Lead scoring</li><li>Richiami e appuntamenti</li></ul></div>
-            <div class="cx-panel-visual" aria-hidden="true"><div class="cx-mini-profile"><span><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span><div><strong>Scheda cliente</strong><small>Relazione commerciale</small></div></div><div class="cx-mini-rows"><span><i class="bi bi-person" aria-hidden="true"></i> Contatti</span><span><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Contratti</span><span><i class="bi bi-clock-history" aria-hidden="true"></i> Storico attività</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-pipeline" role="tabpanel" aria-labelledby="cx-tab-pipeline" tabindex="0">
+            <div class="cx-panel-visual" aria-hidden="true"><div class="cx-mini-profile"><span><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span><div><strong>Scheda cliente</strong><small>Relazione commerciale</small></div></div><div class="cx-mini-rows"><span><i class="bi bi-person" aria-hidden="true"></i> Contatti</span><span><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Contratti</span><span><i class="bi bi-clock-history" aria-hidden="true"></i> Storico attività</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-pipeline" data-image="" data-image-alt="Schermata CRM: pipeline" role="tabpanel" aria-labelledby="cx-tab-pipeline" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 02</p><h3>Dalla trattativa alla chiusura</h3><p>La pipeline raccoglie offerte e opportunità con stato, valore e prossimi passi. Le viste elenco, Kanban e analisi aiutano a seguire l’avanzamento commerciale.</p><ul class="cx-tags"><li>Nuova opportunità</li><li>Follow-up</li><li>Esito della trattativa</li></ul></div>
-            <div class="cx-panel-visual" aria-hidden="true"><strong>Pipeline commerciale</strong><div class="cx-mini-kanban"><div><small>Nuova</small><span></span></div><div><small>In corso</small><span></span><span></span></div><div><small>Esito</small><span></span></div></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-task" role="tabpanel" aria-labelledby="cx-tab-task" tabindex="0">
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Pipeline commerciale</strong><div class="cx-mini-kanban"><div><small>Nuova</small><span></span></div><div><small>In corso</small><span></span><span></span></div><div><small>Esito</small><span></span></div></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-task" data-image="" data-image-alt="Schermata CRM: task" role="tabpanel" aria-labelledby="cx-tab-task" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 03</p><h3>Il lavoro operativo sotto controllo</h3><p>Task personali o assegnati al team, scadenze, priorità e microtask rendono il lavoro tracciabile. Le ricorrenze pianificano le attività ripetitive e le notifiche segnalano gli aggiornamenti.</p><ul class="cx-tags"><li>Assegnazione</li><li>Microtask e scadenze</li><li>Ricorrenze e notifiche</li></ul></div>
-            <div class="cx-panel-visual" aria-hidden="true"><strong>Task in programma</strong><div class="cx-mini-rows"><span><i class="bi bi-check2-square" aria-hidden="true"></i> Preparare un’offerta</span><span><i class="bi bi-calendar-event" aria-hidden="true"></i> Verificare una scadenza</span><span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Controllo ricorrente</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-progetti" role="tabpanel" aria-labelledby="cx-tab-progetti" tabindex="0">
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Task in programma</strong><div class="cx-mini-rows"><span><i class="bi bi-check2-square" aria-hidden="true"></i> Preparare un’offerta</span><span><i class="bi bi-calendar-event" aria-hidden="true"></i> Verificare una scadenza</span><span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Controllo ricorrente</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-progetti" data-image="" data-image-alt="Schermata CRM: progetti" role="tabpanel" aria-labelledby="cx-tab-progetti" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 04</p><h3>Responsabilità e avanzamento</h3><p>Ogni progetto raccoglie fasi, Task, scadenze e persone coinvolte. Le viste di avanzamento e la cronologia aiutano a seguire il piano operativo.</p><ul class="cx-tags"><li>Piano operativo</li><li>Task di progetto</li><li>Cronologia</li></ul></div>
-            <div class="cx-panel-visual" aria-hidden="true"><strong>Piano di progetto</strong><div class="cx-mini-phases"><span><small>Analisi</small><b style="--cx-progress:100%"></b></span><span><small>Esecuzione</small><b style="--cx-progress:65%"></b></span><span><small>Verifica</small><b style="--cx-progress:28%"></b></span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-strategie" role="tabpanel" aria-labelledby="cx-tab-strategie" tabindex="0">
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Piano di progetto</strong><div class="cx-mini-phases"><span><small>Analisi</small><b style="--cx-progress:100%"></b></span><span><small>Esecuzione</small><b style="--cx-progress:65%"></b></span><span><small>Verifica</small><b style="--cx-progress:28%"></b></span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-strategie" data-image="" data-image-alt="Schermata CRM: strategie" role="tabpanel" aria-labelledby="cx-tab-strategie" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 05</p><h3>Dai piani ai controlli</h3><p>Le strategie approvate sono collegate ai clienti e alle attività programmate. Il monitoraggio raccoglie target, investimenti e risultati per seguire i controlli periodici.</p><ul class="cx-tags"><li>Strategia approvata</li><li>Controlli programmati</li><li>Monitoraggio</li></ul></div>
-            <div class="cx-panel-visual" aria-hidden="true"><strong>Controllo strategia</strong><div class="cx-mini-steps"><span><b>01</b>Obiettivo</span><span><b>02</b>Attività</span><span><b>03</b>Verifica</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-analisi" role="tabpanel" aria-labelledby="cx-tab-analisi" tabindex="0">
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Controllo strategia</strong><div class="cx-mini-steps"><span><b>01</b>Obiettivo</span><span><b>02</b>Attività</span><span><b>03</b>Verifica</span></div><small class="cx-illustrative">Schema illustrativo</small></div></section><section class="cx-panel" id="cx-panel-analisi" data-image="" data-image-alt="Schermata CRM: analisi" role="tabpanel" aria-labelledby="cx-tab-analisi" tabindex="0">
             <div class="cx-panel-copy"><p class="cx-panel-label">Area 06</p><h3>Indicatori per leggere il portafoglio</h3><p>Dashboard e statistiche riuniscono dati su trattative, attività, servizi e portafoglio. Le viste per ruolo aiutano a individuare scadenze e situazioni da approfondire.</p><ul class="cx-tags"><li>KPI commerciali</li><li>Customer Health</li><li>Report del team</li></ul></div>
             <div class="cx-panel-visual" aria-hidden="true"><strong>Vista indicatori</strong><svg class="cx-mini-chart" viewBox="0 0 220 92" preserveAspectRatio="none"><path d="M0 22H220 M0 46H220 M0 70H220" stroke="#bfd8de" stroke-dasharray="3 4" fill="none"/><path d="M0 76 L37 66 73 70 110 42 147 49 183 23 220 12 L220 92 0 92Z" fill="#b9dfe5"/><path d="M0 76 L37 66 73 70 110 42 147 49 183 23 220 12" fill="none" stroke="#147e94" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg><small class="cx-illustrative">Schema illustrativo</small></div></section>
+<section class="cx-panel" id="cx-panel-attivita" data-image="" data-image-alt="Schermata CRM: attivita" role="tabpanel" aria-labelledby="cx-tab-attivita" tabindex="0">
+            <div class="cx-panel-copy"><p class="cx-panel-label">Area 07</p><h3>Pianificazione e registro</h3><p>Agenda, appuntamenti e registro delle attività aiutano a pianificare i contatti e ricostruire telefonate, email e riunioni. Le viste cronologiche rendono consultabile il lavoro svolto.</p><ul class="cx-tags"><li>Agenda</li><li>Registro attività</li><li>Timeline</li></ul></div>
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Agenda e attività</strong><div class="cx-mini-rows"><span><i class="bi bi-check2-square" aria-hidden="true"></i> Appuntamenti</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> Attività registrate</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> Storico contatti</span></div><small class="cx-illustrative">Schema illustrativo</small></div>
+          </section>
+<section class="cx-panel" id="cx-panel-hub" data-image="" data-image-alt="Schermata CRM: hub" role="tabpanel" aria-labelledby="cx-tab-hub" tabindex="0">
+            <div class="cx-panel-copy"><p class="cx-panel-label">Area 08</p><h3>Servizi dei clienti</h3><p>L’Hub raccoglie informazioni su campagne Google Ads e ChatGPT Ads, convenzioni BRT e Migliorshop Pay. I controlli periodici collegano servizi, clienti e monitoraggio delle strategie.</p><ul class="cx-tags"><li>Campagne</li><li>Convenzioni</li><li>Check strategie</li></ul></div>
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Hub servizi</strong><div class="cx-mini-rows"><span><i class="bi bi-check2-square" aria-hidden="true"></i> Google Ads</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> BRT</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> Migliorshop Pay</span></div><small class="cx-illustrative">Schema illustrativo</small></div>
+          </section>
+<section class="cx-panel" id="cx-panel-admin" data-image="" data-image-alt="Schermata CRM: admin" role="tabpanel" aria-labelledby="cx-tab-admin" tabindex="0">
+            <div class="cx-panel-copy"><p class="cx-panel-label">Area 09</p><h3>Gestione e controllo</h3><p>Le viste amministrative supportano la gestione dei permessi, le statistiche del team e il monitoraggio delle operazioni su Firestore. Supporto e guide accompagnano l’utilizzo del CRM.</p><ul class="cx-tags"><li>Ruoli e permessi</li><li>Statistiche</li><li>Consumi Firestore</li></ul></div>
+            <div class="cx-panel-visual" aria-hidden="true"><strong>Amministrazione</strong><div class="cx-mini-rows"><span><i class="bi bi-check2-square" aria-hidden="true"></i> Permessi</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> Statistiche</span><span><i class="bi bi-check2-square" aria-hidden="true"></i> Consumi</span></div><small class="cx-illustrative">Schema illustrativo</small></div>
+          </section>
         </div>
       </div>
     </section>
@@ -151,12 +150,14 @@
         </div>
       </div>
     </section>
-    <section class="cx-section cx-soft" id="flusso">
+    <!-- Video opzionale. Carica il file nel repository e imposta data-video-src, per esempio media/crm-demo.mp4.
+         Puoi anche impostare data-video-poster con il percorso di un'immagine di copertina. -->
+    <section class="cx-section cx-soft" id="demo">
       <div class="cx-wrap">
-        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Esempio operativo</p><h2>Come si collega il lavoro</h2><p>Un esempio di percorso commerciale, dal primo contatto alle attività successive.</p></header>
-        <ol class="cx-flow">
-          <li data-cx-reveal><span>01</span><h3>Lead</h3><p>Registrazione e prossima azione</p></li><li data-cx-reveal><span>02</span><h3>Opportunità</h3><p>Apertura della trattativa</p></li><li data-cx-reveal><span>03</span><h3>Task</h3><p>Assegnazione e scadenza</p></li><li data-cx-reveal><span>04</span><h3>Controllo</h3><p>Esito e follow-up</p></li>
-        </ol>
+        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-play-btn" aria-hidden="true"></i> Demo</p><h2>Il CRM in azione</h2><p>Una visita alla piattaforma, dalle schede commerciali agli strumenti di monitoraggio.</p></header>
+        <div class="cx-video" data-cx-video data-video-src="" data-video-poster="" data-cx-reveal>
+          <div class="cx-video-placeholder"><span class="cx-video-icon"><i class="bi bi-film" aria-hidden="true"></i></span><div><strong>Video dimostrativo</strong><p>La demo sarà disponibile qui.</p></div></div>
+        </div>
       </div>
     </section>
     <section class="cx-section cx-white" id="sviluppo">
@@ -170,6 +171,6 @@
   <footer><div class="container"><p class="mb-0"><span id="crm-year">2026</span> — Sviluppato da Alessandro Idà</p></div></footer>
   <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   <script src="main.js?v=project-reveal-1"></script>
-  <script src="crm.js?v=1"></script>
+  <script src="crm.js?v=2"></script>
 </body>
 </html>
