@@ -1,0 +1,80 @@
+.forecast-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.forecast-info-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 700 14px/1 Georgia, serif;
+  cursor: pointer;
+}
+.forecast-info-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.forecast-info-tooltip {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 9px);
+  width: max-content;
+  max-width: min(220px, 70vw);
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #002d42;
+  color: #fff;
+  box-shadow: 0 5px 16px rgb(0 28 42 / 20%);
+  font: 500 .8rem/1.45 'Varela Round', sans-serif;
+  text-align: left;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s ease, visibility .16s;
+}
+.forecast-info[data-open="true"] .forecast-info-tooltip,
+.forecast-info:not([data-dismissed]) .forecast-info-trigger:focus-visible + .forecast-info-tooltip {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.forecast-info::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: 9px;
+}
+@media (hover: hover) {
+  .forecast-info:not([data-dismissed]):hover .forecast-info-tooltip {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.results-incidence, .rp-incidence-latest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-page .results-incidence {
+  margin-top: 12px;
+  color: #d1e8f0;
+  font-size: .87rem;
+}
+.results-incidence b { color: #fff; }
+.results-page .rp-incidence-latest {
+  margin: 0 0 14px;
+  color: #34566a;
+  font-size: .88rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .forecast-info-tooltip { transition: none; }
+}

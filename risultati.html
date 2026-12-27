@@ -1,801 +1,233 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Idà Alessandro | Risultati</title>
-    <meta name="description" content="Dashboard dettagliata dei risultati raggiunti, con grafici e statistiche.">
-    <meta name="theme-color" content="#003f5b">
-    <link rel="icon" type="image/png" href="images/Logo Idà Alessandro.png">
-    <link rel="apple-touch-icon" href="images/Logo Idà Alessandro.png">
-    <link href="https://fonts.googleapis.com" rel="preconnect">
-    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="style.css?v=signature-8" rel="stylesheet">
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        /* HERO STYLES */
-        .page-hero {
-            background: #f8fafc;
-            padding: 140px 0 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .page-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1), transparent 70%);
-            z-index: 1;
-        }
-
-        .hero-title {
-            font-size: clamp(2.8rem, 5vw, 4rem);
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            color: var(--main);
-        }
-
-        /* =========================================
-           HERO ANALYTICS WIDGET (Risultati Hero)
-        ========================================= */
-        .hero-analytics-widget {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            margin-left: auto;
-            background: #fff;
-            border-radius: 24px;
-            padding: 35px;
-            box-shadow: 0 25px 50px rgba(0, 63, 91, 0.08);
-            border: 1px solid var(--border-light);
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .haw-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .haw-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-
-        .haw-value {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: var(--main);
-            line-height: 1;
-            letter-spacing: -1px;
-        }
-
-        .haw-badge {
-            background: rgba(34, 197, 94, 0.1);
-            color: #22c55e;
-            padding: 8px 14px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .haw-chart {
-            height: 160px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 10px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed var(--border-light);
-        }
-
-        .haw-bar-wrapper {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            height: 100%;
-            gap: 10px;
-        }
-
-        .haw-bar {
-            width: 100%;
-            background: #f0f5f8;
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .haw-bar-fill {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: var(--main);
-            border-radius: 8px;
-            animation: growBar 1.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
-            transform-origin: bottom;
-        }
-
-        .haw-bar-wrapper:nth-child(4) .haw-bar-fill {
-            background: var(--second);
-        }
-
-        .haw-bar-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        @keyframes growBar {
-            0% {
-                transform: scaleY(0);
-            }
-
-            100% {
-                transform: scaleY(1);
-            }
-        }
-
-        .haw-stats {
-            display: flex;
-            gap: 15px;
-        }
-
-        .haw-stat-card {
-            flex: 1;
-            background: #f8fafc;
-            border-radius: 16px;
-            padding: 20px;
-            border: 1px solid var(--border-light);
-            transition: all 0.3s ease;
-        }
-
-        .haw-stat-card:hover {
-            border-color: var(--second);
-            background: #fff;
-            box-shadow: 0 10px 20px rgba(0, 63, 91, 0.05);
-        }
-
-        .haw-stat-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .haw-stat-val {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--main);
-        }
-
-        .haw-glow {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.15), transparent 70%);
-            top: -50px;
-            right: -50px;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* CHART CARDS */
-        .chart-container {
-            position: relative;
-            height: 100%;
-            width: 100%;
-        }
-
-        .chart-card {
-            background: #fff;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 4px 15px rgba(0, 63, 91, 0.05);
-            border: 1px solid var(--border-light);
-            height: 100%;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .chart-card:hover {
-            box-shadow: 0 12px 30px rgba(0, 63, 91, 0.1);
-            transform: translateY(-5px);
-            border-color: var(--second);
-        }
-
-        .chart-card-title {
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--main);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .chart-card-title i {
-            font-size: 1.4rem;
-            color: var(--second);
-        }
-
-        .chart-desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            line-height: 1.5;
-        }
-
-        /* PROGRESS LIST */
-        .progress-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .progress-item {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .pi-head {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--main);
-        }
-
-        .pi-track {
-            height: 10px;
-            background: #f0f4f8;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .pi-fill {
-            height: 100%;
-            border-radius: 10px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risultati commerciali | Alessandro Idà</title>
+  <meta name="description" content="Fatturato, clienti, contratti e attività commerciali di Alessandro Idà.">
+  <meta name="theme-color" content="#003f5b">
+  <link rel="icon" type="image/png" href="images/Logo Idà Alessandro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="style.css?v=footer-center-2" rel="stylesheet">
+  <link href="risultati.css?v=results-2026-1" rel="stylesheet">
+  <link href="mobile-nav.css?v=brand-home-1" rel="stylesheet">
+  <link href="back-to-top.css?v=1" rel="stylesheet">
+  <link href="site-refinements.css?v=4" rel="stylesheet">
+  <link href="forecast-info.css?v=1" rel="stylesheet">
 </head>
+<body class="results-page" id="top">
+  <div class="nav-wrapper">
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-floating" aria-label="Navigazione principale">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html" aria-label="Alessandro Idà, home"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo" style="height:30px;width:auto"></a>
+        <button class="custom-hamburger d-lg-none" id="mobileMenuBtn" type="button" aria-label="Apri il menu" aria-controls="mobileSidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="d-none d-lg-block" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="panoramica.html">Panoramica</a></li>
+            <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link" href="crm.html">CRM</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="risultati.html">Risultati</a></li>
+            <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
+            <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Contattami</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
 
-<body>
-
-    <!-- NAVBAR -->
-    <div class="nav-wrapper">
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-floating">
-            <div class="container-fluid px-4">
-                <a class="navbar-brand" href="index.html"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
-                        style="height: 30px; width: auto;"></a>
-                <button class="custom-hamburger d-lg-none" id="mobileMenuBtn">
-                    <span></span><span></span><span></span>
-                </button>
-                <div class="d-none d-lg-block" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
-                        <li class="nav-item"><a class="nav-link" href="panoramica.html">Panoramica</a></li>
-                        <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
-                        <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="risultati.html">Risultati</a></li>
-                        <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
-                        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Scarica
-                                CV</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+  <div class="mobile-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" aria-hidden="true" inert>
+    <div class="msb-header">
+      <a class="msb-brand" href="index.html" aria-label="Alessandro Idà, vai alla home">
+        <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt=""></span>
+        <span class="msb-brand-name">Alessandro Idà</span>
+      </a>
+      <button class="msb-close" id="mobileMenuClose" type="button" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
-
-    <!-- Mobile Sidebar Menu -->
-    <div class="mobile-sidebar-backdrop" id="sidebarBackdrop"></div>
-    <div class="mobile-sidebar" id="mobileSidebar">
-        <div class="msb-header">
-            <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
-                    style="height: 30px; width: auto;"></span>
-            <button class="msb-close" id="mobileMenuClose"><i class="bi bi-x-lg"></i></button>
-        </div>
-        <nav class="msb-nav">
-            <a href="panoramica.html" class="msb-link">Panoramica</a>
-            <a href="skills.html" class="msb-link">Skills</a>
-            <a href="progetti.html" class="msb-link">Progetti</a>
-            <a href="risultati.html" class="msb-link active">Risultati</a>
-            <a href="recensioni.html" class="msb-link">Recensioni</a>
-            <a href="index.html#contatti" class="msb-link cta">Scarica CV</a>
-        </nav>
+    <div class="msb-scroll">
+      <h2 class="msb-title" id="mobileMenuTitle">Navigazione</h2>
+      <nav class="msb-nav" aria-label="Navigazione mobile">
+      <a href="panoramica.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Panoramica</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="skills.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="progetti.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span>Progetti</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="crm.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>CRM</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="risultati.html" class="msb-link active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg><span>Risultati</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="recensioni.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8m-8 3h5"/></svg><span>Recensioni</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
     </div>
+    <div class="msb-footer">
+      <a class="msb-contact" href="index.html#contatti"><span>Contattami</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </aside>
 
-    <!-- HERO SECTION -->
-    <section class="page-hero">
-        <div class="container" style="position: relative; z-index: 2;">
-            <div class="row align-items-center g-5">
-                <!-- Left: Text content -->
-                <div class="col-lg-6" data-aos="fade-right">
-                    <div class="kicker mb-3"><i class="bi bi-graph-up-arrow"></i> Performance Commerciali</div>
-                    <h1 class="hero-title">I miei <span
-                            style="color: var(--second); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--second) 40%, transparent); text-decoration-thickness: 6px; text-underline-offset: 2px;">risultati</span>
-                    </h1>
-                    <p class="hero-lead mt-4" style="font-size: 1.15rem; color: var(--text-muted); max-width: 550px;">
-                        Risultati trasparenti, scalabili e misurabili. Una panoramica approfondita sulle performance di
-                        vendita, l'evoluzione dei contratti e l'impatto aziendale degli ultimi anni.
-                    </p>
-                    <div class="mt-5 d-flex gap-3">
-                        <a href="#dashboard" class="btn-cta">Esplora i dati <i
-                                class="bi bi-arrow-down-circle ms-2"></i></a>
-                    </div>
-                </div>
 
-                <!-- Right: Analytics Dashboard UI -->
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-                    <div style="position:relative;">
-                        <div class="haw-glow"></div>
-                        <div class="hero-analytics-widget">
-                            <div class="haw-header">
-                                <div>
-                                    <div class="haw-title">Fatturato Generato</div>
-                                    <div class="haw-value">€ 1.3M+</div>
-                                </div>
-                                <div class="haw-badge"><i class="bi bi-graph-up-arrow"></i> +28%</div>
-                            </div>
 
-                            <div class="haw-chart-title"
-                                style="font-size:0.75rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:-5px; margin-top:10px;">
-                                <i class="bi bi-bar-chart-fill" style="color:var(--second);"></i> Crescita Cumulata
-                            </div>
-                            <div class="haw-chart" style="margin-top:5px;">
-                                <div class="haw-bar-wrapper">
-                                    <div class="haw-bar" style="height: 100%;">
-                                        <div class="haw-bar-fill" style="height: 25%;"></div>
-                                    </div>
-                                </div>
-                                <div class="haw-bar-wrapper">
-                                    <div class="haw-bar" style="height: 100%;">
-                                        <div class="haw-bar-fill" style="height: 50%;"></div>
-                                    </div>
-                                </div>
-                                <div class="haw-bar-wrapper">
-                                    <div class="haw-bar" style="height: 100%;">
-                                        <div class="haw-bar-fill" style="height: 75%;"></div>
-                                    </div>
-                                </div>
-                                <div class="haw-bar-wrapper">
-                                    <div class="haw-bar" style="height: 100%;">
-                                        <div class="haw-bar-fill" style="height: 100%;"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="haw-stats">
-                                <div class="haw-stat-card">
-                                    <div class="haw-stat-label">Contratti Chiusi</div>
-                                    <div class="haw-stat-val">+300</div>
-                                </div>
-                                <div class="haw-stat-card">
-                                    <div class="haw-stat-label" style="font-size:0.75rem; letter-spacing:0;">Clienti
-                                        gestiti / anno</div>
-                                    <div class="haw-stat-val">68</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <main>
+    <section class="rp-hero" aria-labelledby="rp-title">
+      <div class="rp-shell">
+        <div class="rp-hero-grid">
+          <div class="rp-hero-copy">
+            <p class="rp-eyebrow rp-eyebrow-dark"><i class="bi bi-graph-up" aria-hidden="true"></i> Risultati commerciali</p>
+            <h1 id="rp-title">I miei <span>risultati</span></h1>
+            <p>Il mio percorso commerciale attraverso il fatturato generato, i clienti seguiti e i contratti conclusi.</p>
+            <a class="rp-action" href="#dashboard">Esplora i dati <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="rp-hero-panel">
+            <div class="rp-panel-top"><span>Fatturato individuale</span><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
+            <div class="rp-hero-value">438.332,12 <span>€</span></div>
+            <p class="rp-panel-note">Consuntivo 2026 · +167,8% vs 2025</p>
+            <div class="rp-mini-bars" role="img" aria-label="Fatturato dal 2022 al 2026: 215.000, 351.000, 259.000, 163.697 e 438.332,12 euro.">
+              <div><span style="--bar:49.1%"></span><small>2022</small></div>
+              <div><span style="--bar:80.1%"></span><small>2023</small></div>
+              <div><span style="--bar:59.1%"></span><small>2024</small></div>
+              <div><span style="--bar:37.4%"></span><small>2025</small></div>
+              <div class="rp-latest-bar"><span style="--bar:100%"></span><small>2026</small></div>
             </div>
+          </div>
         </div>
+        <nav class="rp-jump" aria-label="Sezioni dei risultati">
+          <a href="#dashboard"><small>01</small><strong>Fatturato</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#clienti-contratti"><small>02</small><strong>Clienti e contratti</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#valore"><small>03</small><strong>Valore commerciale</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#servizi-incassi"><small>04</small><strong>Servizi e incassi</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+        </nav>
+      </div>
     </section>
-
-    <!-- DASHBOARD CONTENT -->
-    <section id="dashboard" class="cv-section white">
-        <div class="container">
-
-            <!-- ROW 1: Fatturato -->
-            <div class="row mb-4" data-aos="fade-up" data-aos-delay="50">
-                <div class="col-12">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-graph-up"></i> Fatturato Individuale Generato
-                        </div>
-                        <p class="chart-desc">Andamento del fatturato generato (2022 - Previsione 2026). I dati mostrano
-                            la resilienza e la capacità di scalare, raggiungendo picchi notevoli.</p>
-                        <div class="chart-container" style="height: 350px;">
-                            <canvas id="fatturatoChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ROW 2: Clienti Gestiti, Contratti Chiusi, Recensioni -->
-            <div class="row g-4 mb-4">
-                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-people-fill"></i> Clienti Gestiti</div>
-                        <p class="chart-desc">Andamento del numero di clienti gestiti attivamente nel corso degli anni.
-                        </p>
-                        <div class="chart-container" style="height: 250px;">
-                            <canvas id="clientiChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="150">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-file-earmark-check-fill"></i> Contratti Chiusi
-                        </div>
-                        <p class="chart-desc">Trattative andate a buon fine anno su anno, con un solido trend positivo.
-                        </p>
-                        <div class="chart-container" style="height: 250px;">
-                            <canvas id="contrattiChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="chart-card" style="justify-content: space-between;">
-                        <div class="chart-card-title"><i class="bi bi-chat-quote-fill"></i> Voice of Customer</div>
-
-                        <div
-                            style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px 0;">
-                            <div
-                                style="display: flex; gap: 4px; color: #f59e0b; font-size: 1.5rem; margin-bottom: 12px;">
-                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
-                                    class="bi bi-star-fill"></i>
-                            </div>
-                            <h2
-                                style="font-size: 3.5rem; font-weight: 900; line-height: 1; margin-bottom: 5px; color: var(--main);">
-                                41</h2>
-                            <h4
-                                style="color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">
-                                Recensioni Positive</h4>
-                        </div>
-
-                        <div
-                            style="background: rgba(34, 197, 94, 0.1); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(34, 197, 94, 0.2);">
-                            <div
-                                style="font-size: 0.85rem; font-weight: 700; color: var(--main); text-transform: uppercase;">
-                                Tasso di Soddisfazione</div>
-                            <strong style="color: #22c55e; font-size: 1.4rem; font-weight: 800;">> 97%</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ROW 3: Ticket Medio e Incidenza -->
-            <div class="row g-4 mb-4">
-                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-pie-chart-fill"></i> Incidenza sul Fatturato</div>
-                        <p class="chart-desc">Percentuale di incidenza del mio fatturato individuale rispetto al totale
-                            aziendale.</p>
-                        <div class="chart-container" style="height: 280px;">
-                            <canvas id="incidenzaChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-cash-stack"></i> Evoluzione Ticket Medio</div>
-                        <p class="chart-desc">L'aumento costante del valore del singolo contratto (High-Ticket Sales),
-                            segno di una maturazione nelle trattative e di un miglior posizionamento.</p>
-                        <div class="chart-container" style="height: 280px;">
-                            <canvas id="ticketChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ROW 4: Servizi e Pagamenti -->
-            <div class="row g-4">
-                <!-- Servizi Venduti -->
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="350">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-ui-checks-grid"></i> Breakdown Servizi Venduti
-                        </div>
-                        <p class="chart-desc">Suddivisione percentuale delle tipologie di servizi collocati sul mercato,
-                            evidenziando le competenze trasversali.</p>
-                        <ul class="progress-list mt-4 flex-grow-1 justify-content-center">
-                            <li class="progress-item">
-                                <div class="pi-head"><span>Servizi marketing</span> <span>33%</span></div>
-                                <div class="pi-track">
-                                    <div class="pi-fill" style="width: 33%; background: var(--main);"></div>
-                                </div>
-                            </li>
-                            <li class="progress-item">
-                                <div class="pi-head"><span>Integrazioni tecniche</span> <span>29%</span></div>
-                                <div class="pi-track">
-                                    <div class="pi-fill" style="width: 29%; background: var(--second);"></div>
-                                </div>
-                            </li>
-                            <li class="progress-item">
-                                <div class="pi-head"><span>Nuovi contratti</span> <span>18%</span></div>
-                                <div class="pi-track">
-                                    <div class="pi-fill"
-                                        style="width: 18%; background: color-mix(in srgb, var(--main) 60%, white);">
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="progress-item">
-                                <div class="pi-head"><span>Convenzioni</span> <span>15%</span></div>
-                                <div class="pi-track">
-                                    <div class="pi-fill"
-                                        style="width: 15%; background: color-mix(in srgb, var(--second) 60%, white);">
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="progress-item">
-                                <div class="pi-head"><span>Rinnovi triennali</span> <span>3%</span></div>
-                                <div class="pi-track">
-                                    <div class="pi-fill" style="width: 3%; background: #22c55e;"></div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Pagamenti -->
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-                    <div class="chart-card">
-                        <div class="chart-card-title"><i class="bi bi-wallet2"></i> Metodologie di Incasso</div>
-                        <p class="chart-desc">Distribuzione dei termini di pagamento accordati. Una forte percentuale
-                            "Alla firma" garantisce solidità nei flussi di cassa.</p>
-                        <div class="chart-container" style="height: 250px;">
-                            <canvas id="pagamentiChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Disclaimer in fondo -->
-            <div class="row mt-5">
-                <div class="col-12 text-center" data-aos="fade-up">
-                    <p class="text-muted"
-                        style="font-size: 0.8rem; max-width: 900px; margin: 0 auto; line-height: 1.5;">
-                        *Tutti i dati riportati sono stime semplificate relative alla mia attività, a mero scopo
-                        illustrativo. I numeri sono indicativi, arrotondati, non rappresentano comunicazioni ufficiali
-                        dell'azienda e non costituiscono garanzia di risultati futuri.
-                    </p>
-                </div>
-            </div>
-
-        </div>
+    <section class="rp-section rp-white" id="dashboard" aria-labelledby="rp-revenue-title">
+      <div class="rp-shell">
+        <header class="rp-section-head">
+          <p class="rp-eyebrow"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Andamento economico</p>
+          <h2 id="rp-revenue-title">Fatturato generato</h2>
+          <p>Andamento annuale del fatturato individuale, con il consuntivo 2026 a confronto con il 2025.</p>
+        </header>
+        <article class="rp-card rp-feature">
+          <div class="rp-card-head">
+            <div><h3>Fatturato per anno</h3><p>Valori in euro, dal 2022 al 2026.</p></div>
+            <div class="rp-legend"><span><i class="rp-key"></i> Consuntivo</span></div>
+          </div>
+          <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +167,8% <span>vs 2025</span></p>
+          <div class="rp-chart rp-chart-wide"><canvas id="fatturatoChart" role="img" aria-label="Grafico del fatturato annuale. Dati disponibili con il pulsante Dettagli."></canvas></div>
+          <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="fatturatoChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Fatturato per anno"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+        </article>
+      </div>
     </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="mb-0">
-                <script>document.write(new Date().getFullYear())</script> — Sviluppato da Alessandro Idà
-            </p>
+    <section class="rp-section rp-soft" id="clienti-contratti" aria-labelledby="rp-rel-title">
+      <div class="rp-shell">
+        <header class="rp-section-head">
+          <p class="rp-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> Attività commerciale</p>
+          <h2 id="rp-rel-title">Clienti e contratti</h2>
+          <p>Il portafoglio seguito, le trattative concluse e il riscontro dei clienti.</p>
+        </header>
+        <div class="rp-grid rp-three">
+          <article class="rp-card">
+            <div class="rp-card-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+            <div class="rp-card-head"><div><h3>Clienti gestiti</h3><p>Portafoglio attivo per anno.</p></div></div>
+            <p class="rp-yoy rp-yoy-down"><i class="bi bi-arrow-down-right" aria-hidden="true"></i> −27,9% <span>vs 2025</span></p>
+          <div class="rp-chart"><canvas id="clientiChart" role="img" aria-label="Grafico dei clienti gestiti per anno."></canvas></div>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="clientiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Clienti gestiti"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="rp-card">
+            <div class="rp-card-icon"><i class="bi bi-file-earmark-check" aria-hidden="true"></i></div>
+            <div class="rp-card-head"><div><h3>Contratti chiusi</h3><p>Trattative concluse per anno.</p></div></div>
+            <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +94,7% <span>vs 2025</span></p>
+          <div class="rp-chart"><canvas id="contrattiChart" role="img" aria-label="Grafico dei contratti chiusi per anno."></canvas></div>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="contrattiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Contratti chiusi"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="rp-card rp-review">
+            <div class="rp-card-icon"><i class="bi bi-chat-quote" aria-hidden="true"></i></div>
+            <div class="rp-card-head"><div><h3>Riscontro dei clienti</h3><p>Recensioni positive e soddisfazione.</p></div></div>
+            <div class="rp-review-value">45</div><p class="rp-review-label">Recensioni positive</p>
+            <div class="rp-review-score"><span>Tasso di soddisfazione</span><strong>&gt; 97%</strong></div>
+          </article>
         </div>
-    </footer>
-
-    <!-- SCROLL TO TOP -->
-    <a href="#" class="scroll-top-btn" id="scrollTopBtn"><i class="bi bi-arrow-up"></i></a>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js"></script>
-
-    <!-- Chart.js Logic -->
-    <script>
-        // Colori principali
-        const colorMain = '#003f5b';
-        const colorSecond = '#d47151';
-        const colorLightBlue = '#38bdf8';
-        const colorGreen = '#22c55e';
-        const colorYellow = '#eab308';
-
-        const labelsYears = ['2022', '2023', '2024', '2025', '2026 (Prev)'];
-
-        // 1. Fatturato Line Chart
-        const ctxFatturato = document.getElementById('fatturatoChart').getContext('2d');
-        new Chart(ctxFatturato, {
-            type: 'line',
-            data: {
-                labels: labelsYears,
-                datasets: [{
-                    label: 'Fatturato (€)',
-                    data: [215000, 351000, 259000, 163697, 354000],
-                    borderColor: colorMain,
-                    backgroundColor: 'rgba(0, 63, 91, 0.08)',
-                    borderWidth: 3,
-                    pointBackgroundColor: [colorMain, colorMain, colorMain, colorMain, colorGreen],
-                    pointRadius: 6,
-                    pointHoverRadius: 8,
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function (context) {
-                                return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(context.parsed.y);
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { callback: function (value) { return '€' + (value / 1000) + 'k'; } }
-                    }
-                }
-            }
-        });
-
-        // 2. Clienti Gestiti
-        const ctxClienti = document.getElementById('clientiChart').getContext('2d');
-        new Chart(ctxClienti, {
-            type: 'line',
-            data: {
-                labels: labelsYears,
-                datasets: [{
-                    label: 'Clienti Gestiti',
-                    data: [77, 73, 67, 61, 65],
-                    borderColor: colorSecond,
-                    borderWidth: 3,
-                    pointBackgroundColor: colorSecond,
-                    fill: false,
-                    tension: 0.2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: false, min: 40 } }
-            }
-        });
-
-        // 3. Contratti Chiusi
-        const ctxContratti = document.getElementById('contrattiChart').getContext('2d');
-        new Chart(ctxContratti, {
-            type: 'bar',
-            data: {
-                labels: labelsYears,
-                datasets: [{
-                    label: 'Contratti Chiusi',
-                    data: [80, 75, 69, 38, 49],
-                    backgroundColor: colorMain,
-                    borderRadius: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, max: 100 } }
-            }
-        });
-
-        // 4. Incidenza (Radar Chart)
-        const ctxIncidenza = document.getElementById('incidenzaChart').getContext('2d');
-        new Chart(ctxIncidenza, {
-            type: 'polarArea',
-            data: {
-                labels: ['2022', '2023', '2024', '2025', '2026'],
-                datasets: [{
-                    data: [21, 27, 23, 20, 25],
-                    backgroundColor: [
-                        'rgba(0, 63, 91, 0.7)',
-                        'rgba(212, 113, 81, 0.7)',
-                        'rgba(56, 189, 248, 0.7)',
-                        'rgba(203, 213, 225, 0.7)',
-                        'rgba(34, 197, 94, 0.7)'
-                    ],
-                    borderWidth: 2,
-                    borderColor: '#fff'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { position: 'right' },
-                    tooltip: { callbacks: { label: function (c) { return ' Incidenza: ' + c.parsed.r + '%'; } } }
-                }
-            }
-        });
-
-        // 5. Ticket Medio (Step Line Chart)
-        const ctxTicket = document.getElementById('ticketChart').getContext('2d');
-        new Chart(ctxTicket, {
-            type: 'line',
-            data: {
-                labels: labelsYears,
-                datasets: [{
-                    label: 'Ticket Medio (€)',
-                    data: [5100, 4700, 3800, 4300, 7200],
-                    borderColor: colorLightBlue,
-                    backgroundColor: 'rgba(56, 189, 248, 0.2)',
-                    borderWidth: 3,
-                    stepped: true,
-                    pointBackgroundColor: colorMain,
-                    pointRadius: 5,
-                    fill: true
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function (context) {
-                                return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(context.parsed.y);
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: { beginAtZero: false, min: 3000 }
-                }
-            }
-        });
-
-        // 6. Pagamenti Doughnut Chart
-        const ctxPagamenti = document.getElementById('pagamentiChart').getContext('2d');
-        new Chart(ctxPagamenti, {
-            type: 'doughnut',
-            data: {
-                labels: ['Alla firma', 'A 60 giorni', 'A 30 giorni', 'A 90 giorni', 'Altro'],
-                datasets: [{
-                    data: [63, 23, 10, 2, 2],
-                    backgroundColor: [colorMain, colorYellow, colorGreen, '#ec4899', '#14b8a6'],
-                    borderWidth: 2,
-                    borderColor: '#ffffff'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: '60%',
-                plugins: {
-                    legend: { position: 'right', labels: { usePointStyle: true, padding: 15 } },
-                    tooltip: { callbacks: { label: function (c) { return ' ' + c.label + ': ' + c.parsed + '%'; } } }
-                }
-            }
-        });
-
-    </script>
+      </div>
+    </section>
+    <section class="rp-section rp-white" id="valore" aria-labelledby="rp-value-title">
+      <div class="rp-shell">
+        <header class="rp-section-head">
+          <p class="rp-eyebrow"><i class="bi bi-cash-stack" aria-hidden="true"></i> Valore delle vendite</p>
+          <h2 id="rp-value-title">Incidenza e ticket medio</h2>
+          <p>Il contributo al fatturato aziendale e il valore medio dei contratti nel tempo.</p>
+        </header>
+        <div class="rp-grid rp-value-grid">
+          <article class="rp-card">
+            <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale.</p></div></div>
+            <div class="rp-incidence-latest"><span>2026 · <b>32%</b></span><span class="forecast-info"><button type="button" class="forecast-info-trigger" aria-label="Informazioni sull’incidenza 2026" aria-expanded="false" aria-describedby="incidenza-2026-info">i</button><span class="forecast-info-tooltip" id="incidenza-2026-info" role="tooltip">Il dato del 2026 è previsionale.</span></span></div>
+            <div class="rp-chart rp-chart-tall"><canvas id="incidenzaChart" role="img" aria-label="Grafico dell'incidenza percentuale per anno."></canvas></div>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="incidenzaChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Incidenza sul fatturato"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="rp-card">
+            <div class="rp-card-head"><div><h3>Evoluzione del ticket medio</h3><p>Valore medio del singolo contratto in euro.</p></div></div>
+            <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +37,2% <span>vs 2025</span></p>
+          <div class="rp-chart rp-chart-tall"><canvas id="ticketChart" role="img" aria-label="Grafico del ticket medio per anno."></canvas></div>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="ticketChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Ticket medio"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="rp-section rp-soft" id="servizi-incassi" aria-labelledby="rp-services-title">
+      <div class="rp-shell">
+        <header class="rp-section-head">
+          <p class="rp-eyebrow"><i class="bi bi-sliders2" aria-hidden="true"></i> Distribuzione</p>
+          <h2 id="rp-services-title">Servizi e incassi</h2>
+          <p>Come si distribuiscono i servizi venduti e i termini di pagamento concordati.</p>
+        </header>
+        <div class="rp-grid rp-two">
+          <article class="rp-card">
+            <div class="rp-card-head"><div><h3>Servizi venduti</h3><p>Ripartizione percentuale per tipologia.</p></div></div>
+            <ul class="rp-bars">
+              <li><div><span>Servizi marketing</span><strong>33%</strong></div><b style="--bar:33%"></b></li>
+              <li><div><span>Integrazioni tecniche</span><strong>29%</strong></div><b style="--bar:29%"></b></li>
+              <li><div><span>Nuovi contratti</span><strong>18%</strong></div><b style="--bar:18%"></b></li>
+              <li><div><span>Convenzioni</span><strong>15%</strong></div><b style="--bar:15%"></b></li>
+              <li><div><span>Rinnovi triennali</span><strong>3%</strong></div><b style="--bar:3%"></b></li>
+            </ul>
+          </article>
+          <article class="rp-card">
+            <div class="rp-card-head"><div><h3>Modalità di incasso</h3><p>Distribuzione dei termini di pagamento.</p></div></div>
+            <div class="rp-chart rp-chart-tall"><canvas id="pagamentiChart" role="img" aria-label="Grafico della distribuzione dei termini di pagamento."></canvas></div>
+            <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="pagamentiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Modalità di incasso"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
+          </article>
+        </div>
+        <p class="rp-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> Le variazioni 2026 sono calcolate sui valori storici del 2025 riportati nei grafici. I dati precedenti al 2026 sono indicativi e arrotondati.</p>
+      </div>
+    </section>
+  </main>
+  <dialog class="rp-dialog" id="rpDataDialog" aria-labelledby="rp-dialog-title" aria-describedby="rp-dialog-description">
+    <div class="rp-dialog-inner">
+      <header class="rp-dialog-header">
+        <div>
+          <p class="rp-dialog-label"><i class="bi bi-table" aria-hidden="true"></i> Dati del grafico</p>
+          <h2 id="rp-dialog-title"></h2>
+          <p id="rp-dialog-description"></p>
+        </div>
+        <button type="button" class="rp-dialog-close" aria-label="Chiudi i dettagli" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+      </header>
+      <div class="rp-dialog-body">
+        <table class="rp-dialog-table">
+          <thead><tr><th scope="col" id="rp-dialog-label">Periodo</th><th scope="col" id="rp-dialog-unit">Valore</th></tr></thead>
+          <tbody id="rp-dialog-rows"></tbody>
+        </table>
+      </div>
+      <p class="rp-dialog-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Valori indicativi e arrotondati.</p>
+    </div>
+  </dialog>
+  <footer class="rp-footer"><div class="rp-shell"><p><span id="currentYear"></span> — Sviluppato da Alessandro Idà</p></div></footer>
+  <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+  <script src="main.js?v=back-top-1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="risultati.js?v=incidence-2026-1"></script>
+  <script src="forecast-info.js?v=1"></script>
 </body>
-
 </html>
+
+
+

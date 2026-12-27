@@ -16,10 +16,17 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="style.css?v=signature-10" rel="stylesheet">
+    <link href="style.css?v=results-2026-1" rel="stylesheet">
+  <link href="mobile-nav.css?v=brand-home-1" rel="stylesheet">
+  <link href="back-to-top.css?v=1" rel="stylesheet">
+  <link href="panoramica-hero.css?v=portrait-16" rel="stylesheet">
+  <link href="panoramica-layout.css?v=2" rel="stylesheet">
+  <link href="site-refinements.css?v=5" rel="stylesheet">
+  <link href="startup-video.css?v=1" rel="stylesheet">
+  <link href="forecast-info.css?v=1" rel="stylesheet">
 </head>
 
-<body class="home-page">
+<body class="home-page" id="top">
 
     <!-- ═══════════════════════════════════════════════════════════════
      NAVBAR — Floating Glassmorphism Pill
@@ -29,17 +36,18 @@
             <div class="container-fluid px-4">
                 <a class="navbar-brand" href="#home"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
                         style="height: 30px; width: auto;"></a>
-                <button class="custom-hamburger d-lg-none" id="mobileMenuBtn">
+                <button class="custom-hamburger d-lg-none" id="mobileMenuBtn" type="button" aria-label="Apri il menu" aria-controls="mobileSidebar" aria-expanded="false">
                     <span></span><span></span><span></span>
                 </button>
                 <div class="d-none d-lg-block" id="navbarNav">
                     <ul class="navbar-nav ms-auto align-items-center">
-                        <li class="nav-item"><a class="nav-link active" href="panoramica.html">Panoramica</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="panoramica.html" aria-current="page">Panoramica</a></li>
                         <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
                         <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link" href="crm.html">CRM</a></li>
                         <li class="nav-item"><a class="nav-link" href="risultati.html">Risultati</a></li>
                         <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
-                        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="#contatti">Scarica CV</a>
+                        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Contattami</a>
                         </li>
                     </ul>
                 </div>
@@ -48,64 +56,64 @@
     </div>
 
     <!-- Mobile Sidebar Menu 3/4 -->
-    <div class="mobile-sidebar-backdrop" id="sidebarBackdrop"></div>
-    <div class="mobile-sidebar" id="mobileSidebar">
-        <div class="msb-header">
-            <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
-                    style="height: 30px; width: auto;"></span>
-            <button class="msb-close" id="mobileMenuClose"><i class="bi bi-x-lg"></i></button>
-        </div>
-        <nav class="msb-nav">
-            <a href="panoramica.html" class="msb-link active">Panoramica</a>
-            <a href="skills.html" class="msb-link">Skills</a>
-            <a href="progetti.html" class="msb-link">Progetti</a>
-            <a href="risultati.html" class="msb-link">Risultati</a>
-            <a href="recensioni.html" class="msb-link">Recensioni</a>
-            <a href="#contatti" class="msb-link cta">Scarica CV</a>
-        </nav>
+    <div class="mobile-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" aria-hidden="true" inert>
+    <div class="msb-header">
+      <a class="msb-brand" href="index.html" aria-label="Alessandro Idà, vai alla home">
+        <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt=""></span>
+        <span class="msb-brand-name">Alessandro Idà</span>
+      </a>
+      <button class="msb-close" id="mobileMenuClose" type="button" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
+    <div class="msb-scroll">
+      <h2 class="msb-title" id="mobileMenuTitle">Navigazione</h2>
+      <nav class="msb-nav" aria-label="Navigazione mobile">
+      <a href="index.html" class="msb-link active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Panoramica</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="skills.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="progetti.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span>Progetti</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="crm.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>CRM</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="risultati.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg><span>Risultati</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="recensioni.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8m-8 3h5"/></svg><span>Recensioni</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+    <div class="msb-footer">
+      <a class="msb-contact" href="#contatti"><span>Contattami</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </aside>
 
 
     <!-- ═══════════════════════════════════════════════════════════════
      HERO — Bento Grid Layout (Ultra Modern)
      ═══════════════════════════════════════════════════════════════ -->
-    <section id="home" class="signature-hero" aria-labelledby="signature-title">
-        <div class="container">
-            <div class="signature-stage">
-                <div class="signature-photo"><img src="images/Foto profilo.jpeg" alt="Foto di Alessandro Idà" fetchpriority="high"></div>
-                <div class="signature-lines" aria-hidden="true">
-                    <svg viewBox="0 0 760 240" preserveAspectRatio="none" fill="none">
-                        <path d="M-40 220 C140 220 165 65 330 110 S570 210 800 10"/>
-                        <path d="M-40 235 C140 235 175 80 340 125 S575 225 800 25"/>
-                        <path d="M-40 250 C140 250 185 95 350 140 S580 240 800 40"/>
-                    </svg>
-                </div>
-                <div class="signature-copy">
-                    <p class="signature-kicker">IL BACKSTAGE DELLA MIA CRESCITA</p>
-                    <h1 id="signature-title">Dietro le <em>quinte</em></h1>
-                    <p class="signature-intro">Sono Alessandro Idà, Senior Business Manager. Mi occupo di sviluppo commerciale, gestione clienti e progetti digitali.</p>
-                    <div class="signature-actions">
-                        <a class="signature-primary" href="#page-index">Scopri il percorso <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
-                        <a class="signature-secondary" href="#contatti">Contattami <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    <section id="home" class="overview-hero" aria-labelledby="overview-title">
+        <div class="overview-shell">
+            <div class="overview-hero-grid">
+                <div class="overview-copy">
+                    <p class="overview-badge">Il backstage della mia crescita</p>
+                    <h1 id="overview-title">Dietro le <span>quinte</span></h1>
+                    <p class="overview-lead">Sono Alessandro Idà, Senior Business Manager. Mi occupo di sviluppo commerciale, gestione clienti a 360, marketing e progetti digitali.</p>
+                    <div class="overview-actions">
+                        <a class="overview-primary" href="#page-index">Scopri il percorso <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+
                     </div>
                 </div>
-                <div class="signature-caption"><strong>Alessandro Idà</strong><span>Senior Business Manager</span></div>
+                <figure class="overview-portrait">
+                    <div class="overview-photo"><img src="images/Foto profilo.jpeg" alt="Alessandro Idà" fetchpriority="high" width="2736" height="3648"></div>
+                    <figcaption><strong>Alessandro Idà</strong><span>Senior Business Manager</span></figcaption>
+                </figure>
             </div>
-            <div class="signature-stats" aria-label="Risultati in sintesi">
-                <div class="signature-metric metric-experience">
-                    <div class="metric-icon" aria-hidden="true"><i class="bi bi-briefcase"></i></div>
-                    <div class="metric-value"><strong data-count="5" aria-hidden="true">5</strong><span>+</span><span class="visually-hidden">5 o più anni</span></div>
-                    <small>Anni di esperienza</small>
+            <div class="overview-metrics" aria-label="Risultati in sintesi">
+                <div class="signature-metric overview-metric">
+                    <i class="bi bi-briefcase" aria-hidden="true"></i>
+                    <div><p class="overview-value"><strong data-count="5" aria-hidden="true">5</strong><span aria-hidden="true">+</span><span class="visually-hidden">5 o più</span></p><p class="overview-label">Anni di esperienza</p></div>
                 </div>
-                <div class="signature-metric metric-revenue">
-                    <div class="metric-icon" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></div>
-                    <div class="metric-value"><strong data-count="1.3" aria-hidden="true">1,3</strong><span>mln €</span><span class="visually-hidden">1,3 milioni di euro</span></div>
-                    <small>Fatturato generato</small>
+                <div class="signature-metric overview-metric">
+                    <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                    <div><p class="overview-value"><strong data-count="1.3" aria-hidden="true">1,3</strong><span aria-hidden="true">mln €</span><span class="visually-hidden">1,3 milioni di euro</span></p><p class="overview-label">Fatturato generato</p></div>
                 </div>
-                <div class="signature-metric metric-projects">
-                    <div class="metric-icon" aria-hidden="true"><i class="bi bi-kanban"></i></div>
-                    <div class="metric-value"><strong data-count="50" aria-hidden="true">50</strong><span>+</span><span class="visually-hidden">50 o più progetti</span></div>
-                    <small>Progetti in autonomia</small>
+                <div class="signature-metric overview-metric">
+                    <i class="bi bi-kanban" aria-hidden="true"></i>
+                    <div><p class="overview-value"><strong data-count="50" aria-hidden="true">50</strong><span aria-hidden="true">+</span><span class="visually-hidden">50 o più</span></p><p class="overview-label">Progetti gestiti</p></div>
                 </div>
             </div>
         </div>
@@ -117,49 +125,49 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="page-index" class="cv-section white timeline-section page-explorer" aria-labelledby="explorer-title">
         <div class="container">
-            <div class="explorer-header">
+            <div class="explorer-header" data-reveal>
                 <div>
                     <p class="explorer-kicker">Esplora</p>
                     <h2 id="explorer-title">In questa pagina troverai</h2>
                 </div>
             </div>
             <nav class="explorer-grid" aria-label="Sezioni della pagina">
-                <a class="explorer-link" href="#chi-sono" data-reveal>
+                <a class="explorer-link" data-reveal href="#chi-sono" data-reveal>
                     <span class="explorer-number" aria-hidden="true">01</span>
                     <span class="explorer-label">Chi sono</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#task" data-reveal>
+                <a class="explorer-link" data-reveal href="#task" data-reveal>
                     <span class="explorer-number" aria-hidden="true">02</span>
                     <span class="explorer-label">Le mie competenze</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#progetti" data-reveal>
+                <a class="explorer-link" data-reveal href="#progetti" data-reveal>
                     <span class="explorer-number" aria-hidden="true">03</span>
-                    <span class="explorer-label">I miei progetti</span>
+                    <span class="explorer-label">Gli ultimi progetti</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#startup" data-reveal>
+                <a class="explorer-link" data-reveal href="#startup" data-reveal>
                     <span class="explorer-number" aria-hidden="true">04</span>
-                    <span class="explorer-label">Progetto per freelance</span>
+                    <span class="explorer-label">Progetto freelance</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#obiettivi" data-reveal>
+                <a class="explorer-link" data-reveal href="#obiettivi" data-reveal>
                     <span class="explorer-number" aria-hidden="true">05</span>
                     <span class="explorer-label">La mia evoluzione</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#risultati" data-reveal>
+                <a class="explorer-link" data-reveal href="#risultati" data-reveal>
                     <span class="explorer-number" aria-hidden="true">06</span>
                     <span class="explorer-label">Risultati</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#reasons" data-reveal>
+                <a class="explorer-link" data-reveal href="#reasons" data-reveal>
                     <span class="explorer-number" aria-hidden="true">07</span>
                     <span class="explorer-label">Perché scegliermi</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                 </a>
-                <a class="explorer-link" href="#contatti" data-reveal>
+                <a class="explorer-link" data-reveal href="#contatti" data-reveal>
                     <span class="explorer-number" aria-hidden="true">08</span>
                     <span class="explorer-label">Contatti</span>
                     <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
@@ -173,22 +181,22 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="chi-sono" class="cv-section about-refined">
         <div class="container">
-            <div class="refined-header">
+            <div class="refined-header" data-reveal>
                 <div><p class="refined-kicker">Chi sono</p><h2>Oltre al semplice curriculum</h2></div>
-                <p>Sono un Senior Business Manager. Unisco sviluppo commerciale, gestione delle relazioni e competenze digitali per portare i progetti dalla strategia alla realizzazione.</p>
+                <p>Utilizzo la mia creatività per presentarmi ai miei interlocutori e fare la differenza.</p>
             </div>
             <div class="about-grid">
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-compass" aria-hidden="true"></i><span>01</span></div>
                     <h3>La mission</h3>
-                    <p>Creare valore trasformando idee, problemi e opportunità in progetti concreti, con un approccio pragmatico e orientato al risultato.</p>
+                    <p>Creare valore trasformando idee, problemi e opportunità in progetti concreti, con un approccio pragmatico.</p>
                 </article>
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-binoculars" aria-hidden="true"></i><span>02</span></div>
                     <h3>La vision</h3>
                     <p>Essere un professionista capace di fare la differenza, costruendo relazioni solide e migliorando il modo in cui si lavora.</p>
                 </article>
-                <article class="about-panel">
+                <article class="about-panel" data-reveal>
                     <div class="about-panel-top"><i class="bi bi-buildings" aria-hidden="true"></i><span>03</span></div>
                     <h3>Contesto ideale</h3>
                     <p>Realtà in cui marketing, vendita e tecnologia collaborano, con spazio per iniziativa, responsabilità e crescita.</p>
@@ -293,8 +301,7 @@
                             <div class="tp-item-grid">
                                 <div class="tp-item"><i class="bi bi-check2-circle"></i><span>Risolvendo problemi</span>
                                 </div>
-                                <div class="tp-item"><i class="bi bi-check2-circle"></i><span>Intervenendo
-                                        rapidamente</span></div>
+                                <div class="tp-item"><i class="bi bi-check2-circle"></i><span>Facendo consulenza marketing</span></div>
                                 <div class="tp-item"><i class="bi bi-check2-circle"></i><span>Analizzando
                                         esigenze</span></div>
                                 <div class="tp-item"><i class="bi bi-check2-circle"></i><span>Gestendo gli
@@ -388,9 +395,8 @@
 
                 </div>
             </div>
-        </div>
 
-        <div class="text-center mt-5" data-reveal>
+            <div class="text-center mt-5" data-reveal>
             <a href="skills.html" class="btn-cta">Vedi le mie skills e competenze <i class="bi bi-arrow-right"></i></a>
         </div>
         </div>
@@ -412,14 +418,14 @@
         <div class="container">
             <div class="section-header" data-reveal>
                 <div class="kicker"><i class="bi bi-folder2-open"></i> Portfolio</div>
-                <h2>I miei progetti</h2>
+                <h2>Gli ultimi progetti</h2>
                 <p>Ho potuto mettere in campo la mia creatività, ideando, progettando e realizzando progetti in modo
                     proattivo e autonomo.</p>
             </div>
 
-            <div class="projects-bento-grid" data-reveal>
+            <div class="projects-bento-grid">
                 <!-- Box 1 (Largo) -->
-                <div class="pb-card pb-wide" data-reveal>
+                <div class="pb-card pb-wide">
                     <span class="pb-num">01</span>
                     <div class="pb-content">
                         <h4>Algoritmo strategico</h4>
@@ -429,17 +435,18 @@
                 </div>
 
                 <!-- Box 2 (Alto) -->
-                <div class="pb-card pb-tall" data-reveal>
+                <div class="pb-card pb-tall">
                     <span class="pb-num">02</span>
                     <div class="pb-content">
                         <h4>CRM Custom</h4>
                         <p>Creato un CRM custom costruito da zero, completo di automazioni, workflow personalizzati e
                             integrazioni API con servizi esterni.</p>
                     </div>
+                    <a class="pb-detail-link" href="crm.html">Vedi dettagli <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> su CRM</span></a>
                 </div>
 
                 <!-- Box 3 (Normale) -->
-                <div class="pb-card" data-reveal>
+                <div class="pb-card">
                     <span class="pb-num">03</span>
                     <div class="pb-content">
                         <h4>Lanci di successo</h4>
@@ -449,17 +456,17 @@
                 </div>
 
                 <!-- Box 4 (Normale) -->
-                <div class="pb-card" data-reveal>
+                <div class="pb-card">
                     <span class="pb-num">04</span>
                     <div class="pb-content">
-                        <h4>Smart Tracking</h4>
+                        <h4>Smart tracking</h4>
                         <p>Creato uno strumento con 12 macro per il monitoraggio in tempo reale degli obiettivi, con
                             video tutorial dedicato.</p>
                     </div>
                 </div>
 
                 <!-- Box 5 (Normale) -->
-                <div class="pb-card" data-reveal>
+                <div class="pb-card">
                     <span class="pb-num">05</span>
                     <div class="pb-content">
                         <h4>Piani di crescita</h4>
@@ -469,7 +476,7 @@
                 </div>
 
                 <!-- Box 6 (Largo/Messo in Evidenza) -->
-                <div class="pb-card pb-highlight" data-reveal>
+                <div class="pb-card pb-highlight">
                     <span class="pb-num">06</span>
                     <div class="pb-content">
                         <h4>Dall'idea all'impresa</h4>
@@ -478,9 +485,8 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="text-center mt-5" data-reveal>
+            <div class="text-center mt-5" data-reveal>
             <a href="progetti.html" class="btn-cta">Vedi i dettagli dei progetti <i class="bi bi-arrow-right"></i></a>
         </div>
         </div>
@@ -579,6 +585,20 @@
                     </div>
                 </div>
             </div>
+            <figure class="startup-video" data-reveal>
+                <figcaption class="startup-video-copy">
+                    <span class="kicker"><i class="bi bi-play-btn" aria-hidden="true"></i> Il progetto</span>
+                    <h3>Vocalspace</h3>
+                    <p>Il sito web realizzato per il progetto freelance, con una presentazione dei percorsi di canto.</p>
+                    <a href="videos/vocalspace.mp4" class="startup-video-link">Apri il video <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </figcaption>
+                <div class="startup-video-player">
+                    <video controls playsinline preload="none" poster="images/projects/dall-idea-all-impresa.webp" aria-label="Video del sito Vocalspace">
+                        <source src="videos/vocalspace.mp4" type="video/mp4">
+                        Il browser non supporta il video. <a href="videos/vocalspace.mp4">Apri il video Vocalspace</a>.
+                    </video>
+                </div>
+            </figure>
         </div>
     </section>
 
@@ -649,12 +669,14 @@
                 <div class="evo-stage">
                     <div>
                         <div class="evo-stage-header">
+                            <button type="button" class="evo-mobile-arrow" data-evo-prev aria-label="Voce precedente"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
                             <div class="evo-stage-title-wrap">
                                 <div>
                                     <div class="evo-stage-kicker" id="evoStageKicker">Pilastro 01 / 06</div>
-                                    <h3 class="evo-stage-title" id="evoStageTitle">Area Commerciale</h3>
+                                    <h3 class="evo-stage-title" id="evoStageTitle" aria-live="off">Area Commerciale</h3>
                                 </div>
                             </div>
+                            <button type="button" class="evo-mobile-arrow" data-evo-next aria-label="Voce successiva"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
                         </div>
 
                         <div class="evo-comparison" id="evoComparison">
@@ -684,6 +706,7 @@
                             <button type="button" class="evo-dot" aria-label="Pilastro 6"></button>
                         </div>
                         <div class="evo-arrows">
+                            <button type="button" class="evo-arrow-btn evo-pause-btn" id="evoPauseBtn" aria-label="Metti in pausa lo scorrimento automatico" aria-pressed="false"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
                             <button type="button" class="evo-arrow-btn" id="evoPrevBtn" aria-label="Precedente">
                                 <i class="bi bi-arrow-left"></i>
                             </button>
@@ -705,47 +728,48 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="risultati" class="cv-section white results-refined">
         <div class="container">
-            <div class="refined-header">
+            <div class="refined-header" data-reveal>
                 <div><p class="refined-kicker">Numeri</p><h2>I risultati</h2></div>
-                <p>Una sintesi dei risultati commerciali del mio percorso, con lo storico annuale e le previsioni per il 2026.*</p>
+                <p>Una sintesi dei risultati commerciali del mio percorso, con il consuntivo 2026 e il confronto con gli anni precedenti.</p>
             </div>
-            <div class="results-current" data-reveal>
-                <div class="results-current-main"><span class="results-period">Previsione 2026</span><strong>354.000 €</strong><small>Fatturato già consolidato</small></div>
+            <div class="results-current" data-reveal data-reveal>
+                <div class="results-current-main"><span class="results-period">Consuntivo 2026</span><strong>438.332,12 €</strong><small>Fatturato · +167,8% vs 2025</small>
+                    <div class="results-incidence"><span>Incidenza sul fatturato <b>32%</b></span><span class="forecast-info"><button type="button" class="forecast-info-trigger" aria-label="Informazioni sull’incidenza 2026" aria-expanded="false" aria-describedby="incidenza-2026-info">i</button><span class="forecast-info-tooltip" id="incidenza-2026-info" role="tooltip">Il dato del 2026 è previsionale.</span></span></div></div>
                 <div class="results-current-metrics">
-                    <div><span>Clienti gestiti</span><strong>65</strong><small>+15% a fine anno</small></div>
-                    <div><span>Ticket medio</span><strong>7.200 €</strong><small>+25% a fine anno</small></div>
-                    <div><span>Contratti chiusi</span><strong>49</strong><small>+18% a fine anno</small></div>
+                    <div><span>Clienti gestiti</span><strong>44</strong></div>
+                    <div><span>Ticket medio</span><strong>5.900 €</strong><small>+37,2% vs 2025</small></div>
+                    <div><span>Contratti chiusi</span><strong>74</strong><small>+94,7% vs 2025</small></div>
                 </div>
-                <div class="results-estimate"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +21% stima a fine anno</div>
+                
             </div>
             <h3 class="results-history-title">Storico annuale</h3>
             <div class="results-history">
-                <article class="history-panel"><h4>2022</h4><strong class="history-value">215.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2022</h4><strong class="history-value">215.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>21%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>77</dd></div>
                     <div><dt>Ticket medio</dt><dd>5.100 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>80</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2023</h4><strong class="history-value">351.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2023</h4><strong class="history-value">351.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>27%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>73</dd></div>
                     <div><dt>Ticket medio</dt><dd>4.700 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>75</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2024</h4><strong class="history-value">259.000 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2024</h4><strong class="history-value">259.000 €</strong><small>Fatturato</small><dl>
                     <div><dt>Incidenza sul fatturato</dt><dd>23%</dd></div>
                     <div><dt>Clienti gestiti</dt><dd>67</dd></div>
                     <div><dt>Ticket medio</dt><dd>3.800 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>69</dd></div>
                 </dl></article>
-                <article class="history-panel"><h4>2025</h4><strong class="history-value">163.697 €</strong><small>Fatturato</small><dl>
+                <article class="history-panel" data-reveal><h4>2025</h4><strong class="history-value">163.697 €</strong><small>Fatturato</small><dl>
                     <div><dt>Clienti gestiti</dt><dd>61</dd></div>
                     <div><dt>Ticket medio</dt><dd>4.300 €</dd></div>
                     <div><dt>Contratti chiusi</dt><dd>38</dd></div>
                 </dl></article>
             </div>
-            <p class="results-note">* I dati sono stime semplificate e indicative relative alla mia attività, a mero scopo illustrativo. Non rappresentano comunicazioni ufficiali dell’azienda e non costituiscono garanzia di risultati futuri.</p>
-            <a href="risultati.html" class="refined-action">Scopri tutti i dettagli <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <p class="results-note">Le variazioni sono calcolate sui valori storici del 2025 riportati nello storico. I dati precedenti al 2026 sono indicativi e arrotondati.</p>
+            <a href="risultati.html" class="refined-action">Approfondisci i risultati <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
     </section>
 
@@ -809,15 +833,15 @@
      ═══════════════════════════════════════════════════════════════ -->
     <section id="contatti" class="contact-section contacts-refined">
         <div class="container">
-            <div class="contact-refined-panel" data-reveal>
+            <div class="contact-refined-panel" data-reveal data-reveal>
                 <div class="contact-refined-copy">
                     <p class="refined-kicker">Contatti</p>
                     <h2>Restiamo in contatto.</h2>
                     <p>Per opportunità professionali, collaborazioni o per conoscere meglio il mio percorso, puoi scrivermi direttamente.</p>
                     <div class="contact-refined-actions">
-                        <a href="mailto:ida.alessandro@outlook.it" class="refined-action">Scrivimi una mail <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-                        <a href="tel:+393342689942" class="refined-action-secondary">Chiama ora <i class="bi bi-telephone" aria-hidden="true"></i></a>
+                        <button type="button" class="refined-action cv-placeholder" disabled title="PDF in preparazione" aria-describedby="cv-status">Scarica CV <i class="bi bi-download" aria-hidden="true"></i></button>
                     </div>
+                    <p class="cv-status" id="cv-status">PDF in preparazione</p>
                 </div>
                 <nav class="contact-refined-links" aria-label="Canali di contatto">
                     <a href="tel:+393342689942" >
@@ -850,14 +874,18 @@
     <!-- ═══════════════════════════════════════════════════════════════
      SCROLL TO TOP
      ═══════════════════════════════════════════════════════════════ -->
-    <a href="#" class="scroll-top-btn" id="scrollTopBtn"><i class="bi bi-arrow-up"></i></a>
+    <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js?v=signature-9"></script>
+    <script src="main.js?v=home-interactions-2"></script>
 
     
 
+  <script src="forecast-info.js?v=1"></script>
 </body>
 
 </html>
+
+
+

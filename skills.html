@@ -1,353 +1,241 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Idà Alessandro | Skills</title>
-    <meta name="description" content="Le mie skills e competenze professionali.">
-    <meta name="theme-color" content="#003f5b">
-    <link rel="icon" type="image/png" href="images/Logo Idà Alessandro.png">
-    <link rel="apple-touch-icon" href="images/Logo Idà Alessandro.png">
-    <link href="https://fonts.googleapis.com" rel="preconnect">
-    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="style.css?v=signature-8" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competenze professionali | Alessandro Idà</title>
+  <meta name="description" content="Le competenze commerciali, relazionali e digitali di Alessandro Idà, Senior Business Manager.">
+  <meta name="theme-color" content="#003f5b">
+  <link rel="icon" type="image/png" href="images/Logo Idà Alessandro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="style.css?v=footer-center-2" rel="stylesheet">
+  <link href="skills.css?v=hero-motion-10" rel="stylesheet">
+  <link href="mobile-nav.css?v=brand-home-1" rel="stylesheet">
+  <link href="back-to-top.css?v=1" rel="stylesheet">
+  <link href="site-refinements.css?v=4" rel="stylesheet">
 </head>
+<body class="skills-editorial" id="top">
+  <div class="nav-wrapper">
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-floating" aria-label="Navigazione principale">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html" aria-label="Alessandro Idà, home"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo" style="height:30px;width:auto"></a>
+        <button class="custom-hamburger d-lg-none" id="mobileMenuBtn" type="button" aria-label="Apri il menu" aria-controls="mobileSidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="d-none d-lg-block" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="panoramica.html">Panoramica</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="skills.html">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link" href="crm.html">CRM</a></li>
+            <li class="nav-item"><a class="nav-link" href="risultati.html">Risultati</a></li>
+            <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
+            <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Contattami</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
 
-<body>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-     NAVBAR — Floating Glassmorphism Pill
-     ═══════════════════════════════════════════════════════════════ -->
-    <div class="nav-wrapper">
-        <nav id="navbar" class="navbar navbar-expand-lg navbar-floating">
-            <div class="container-fluid px-4">
-                <a class="navbar-brand" href="index.html"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
-                        style="height: 30px; width: auto;"></a>
-                <button class="custom-hamburger d-lg-none" id="mobileMenuBtn">
-                    <span></span><span></span><span></span>
-                </button>
-                <div class="d-none d-lg-block" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
-                        <li class="nav-item"><a class="nav-link" href="panoramica.html">Panoramica</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="skills.html">Skills</a></li>
-                        <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
-                        <li class="nav-item"><a class="nav-link" href="risultati.html">Risultati</a></li>
-                        <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
-                        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Scarica
-                                CV</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+  <div class="mobile-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" aria-hidden="true" inert>
+    <div class="msb-header">
+      <a class="msb-brand" href="index.html" aria-label="Alessandro Idà, vai alla home">
+        <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt=""></span>
+        <span class="msb-brand-name">Alessandro Idà</span>
+      </a>
+      <button class="msb-close" id="mobileMenuClose" type="button" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
-
-    <!-- Mobile Sidebar Menu 3/4 -->
-    <div class="mobile-sidebar-backdrop" id="sidebarBackdrop"></div>
-    <div class="mobile-sidebar" id="mobileSidebar">
-        <div class="msb-header">
-            <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo"
-                    style="height: 30px; width: auto;"></span>
-            <button class="msb-close" id="mobileMenuClose"><i class="bi bi-x-lg"></i></button>
-        </div>
-        <nav class="msb-nav">
-            <a href="panoramica.html" class="msb-link">Panoramica</a>
-            <a href="skills.html" class="msb-link active">Skills</a>
-            <a href="progetti.html" class="msb-link">Progetti</a>
-            <a href="risultati.html" class="msb-link">Risultati</a>
-            <a href="recensioni.html" class="msb-link">Recensioni</a>
-            <a href="index.html#contatti" class="msb-link cta">Scarica CV</a>
-        </nav>
+    <div class="msb-scroll">
+      <h2 class="msb-title" id="mobileMenuTitle">Navigazione</h2>
+      <nav class="msb-nav" aria-label="Navigazione mobile">
+      <a href="panoramica.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Panoramica</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="skills.html" class="msb-link active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="progetti.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span>Progetti</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="crm.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>CRM</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="risultati.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg><span>Risultati</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="recensioni.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8m-8 3h5"/></svg><span>Recensioni</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
     </div>
+    <div class="msb-footer">
+      <a class="msb-contact" href="index.html#contatti"><span>Contattami</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </aside>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-     HERO — Page Header
-     ═══════════════════════════════════════════════════════════════ -->
-    <section class="page-hero modern-hero">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <!-- Left: Text content -->
-                <div class="col-lg-6" data-aos="fade-right">
-                    <div class="kicker mb-3"><i class="bi bi-lightning-charge-fill"></i> Le mie armi vincenti</div>
-                    <h1 class="display-3 fw-bold hero-title">Le mie <span
-                            style="color: var(--second); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--second) 40%, transparent); text-decoration-thickness: 6px; text-underline-offset: 2px;">skills</span>
-                    </h1>
-                    <p class="hero-lead mt-4" style="font-size: 1.15rem; color: var(--text-muted); max-width: 550px;">
-                        Un mix bilanciato di hard skills e soft skills, sviluppate e affinate sul campo per portare
-                        risultati concreti in ogni progetto.
-                    </p>
-                    <div class="mt-5 d-flex gap-3">
-                        <a href="#skills" class="btn-cta">Scopri le skills <i
-                                class="bi bi-arrow-down-circle ms-2"></i></a>
-                    </div>
-                </div>
 
-                <!-- Right: Visual Dashboard -->
-                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-                    <div class="skill-bars-wrapper">
-                        <div class="sb-card">
-                            <div class="sb-header">
-                                <h4 class="mb-0"><i class="bi bi-star-fill text-warning me-2"></i> Top Expertise</h4>
-                                <span class="badge-pro">Pro Level</span>
-                            </div>
-                            <div class="sb-body">
-                                <!-- Skill 1 -->
-                                <div class="sb-item-alt">
-                                    <div class="sb-icon-box box-1"><i class="bi bi-graph-up-arrow"></i></div>
-                                    <div class="sb-info-alt">
-                                        <span class="sb-name-alt">Commerciale & vendite</span>
-                                        <span class="sb-desc-alt">Trattative, up/cross selling e fidelizzazione</span>
-                                    </div>
-                                </div>
-                                <!-- Skill 2 -->
-                                <div class="sb-item-alt">
-                                    <div class="sb-icon-box box-2"><i class="bi bi-kanban"></i></div>
-                                    <div class="sb-info-alt">
-                                        <span class="sb-name-alt">Project management</span>
-                                        <span class="sb-desc-alt">Gestione di progetti dall'idea alla
-                                            realizzazione</span>
-                                    </div>
-                                </div>
-                                <!-- Skill 3 -->
-                                <div class="sb-item-alt">
-                                    <div class="sb-icon-box box-3"><i class="bi bi-megaphone"></i></div>
-                                    <div class="sb-info-alt">
-                                        <span class="sb-name-alt">Account management</span>
-                                        <span class="sb-desc-alt">Consulente e punto di riferimento per i clienti</span>
-                                    </div>
-                                </div>
-                                <!-- Skill 4 -->
-                                <div class="sb-item-alt">
-                                    <div class="sb-icon-box box-4"><i class="bi bi-people"></i></div>
-                                    <div class="sb-info-alt">
-                                        <span class="sb-name-alt">Leadership & team building</span>
-                                        <span class="sb-desc-alt">Coordinamento, problem solving e visione
-                                            condivisa</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Decoration -->
-                        <div class="sb-glow"></div>
-                    </div>
-                </div>
-            </div>
+  <main>
+    <section class="sp-hero" aria-labelledby="sp-title">
+      <div class="sp-shell">
+        <div class="sp-hero-layout">
+          <div class="sp-hero-copy">
+            <p class="sp-eyebrow sp-eyebrow-dark"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Skills</p>
+            <h1 id="sp-title">Le mie <span>competenze</span></h1>
+            <p class="sp-hero-lead">Mi occupo di vendite, gestione clienti e sviluppo di progetti. Realizzo anche strumenti digitali e automazioni per semplificare il lavoro del team.</p>
+            <a class="sp-button sp-button-primary" href="#competenze-trasversali">Esplora le competenze <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="sp-map" aria-hidden="true">
+            <div class="sp-map-label">Ambiti di lavoro</div>
+            <svg viewBox="0 0 440 282" role="presentation" focusable="false">
+              <defs>
+                <pattern id="sp-grid-pattern" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#a9dce6" stroke-opacity=".12" stroke-width="1"/></pattern>
+              </defs>
+              <g class="sp-map-connectors" fill="none" stroke="#70b1c2" stroke-opacity=".65">
+                <path d="M2 84 L42 99 M332 84 L372 99 M42 175 L82 190 M372 175 L412 190"/>
+              </g>
+              <g class="sp-map-layer" transform="translate(2 8)">
+                <rect class="sp-layer-shadow" x="0" y="4" width="330" height="76"/>
+                <rect class="sp-layer-one" width="330" height="76"/>
+                <rect width="330" height="76" fill="url(#sp-grid-pattern)"/>
+                <text class="sp-layer-index" x="15" y="19">01</text>
+                <text class="sp-layer-title" x="15" y="42">Commerciale</text>
+                <text class="sp-layer-desc" x="15" y="61">Vendite e relazioni</text>
+                <g class="sp-layer-icon" transform="translate(257 18)"><path d="M0 39H50 M3 32L18 23 30 28 47 6 M37 6H47V16"/></g>
+              </g>
+              <g class="sp-map-layer sp-map-layer-two" transform="translate(42 99)">
+                <rect class="sp-layer-shadow" x="0" y="4" width="330" height="76"/>
+                <rect class="sp-layer-two" width="330" height="76"/>
+                <rect width="330" height="76" fill="url(#sp-grid-pattern)"/>
+                <text class="sp-layer-index" x="15" y="19">02</text>
+                <text class="sp-layer-title" x="15" y="42">Progetti</text>
+                <text class="sp-layer-desc" x="15" y="61">Pianificazione e gestione</text>
+                <g class="sp-layer-icon" transform="translate(257 17)"><path d="M0 38H50 M3 26H16V15H29V4H46V38 M3 26V38 M16 15V38 M29 4V38"/></g>
+              </g>
+              <g class="sp-map-layer sp-map-layer-three" transform="translate(82 190)">
+                <rect class="sp-layer-shadow" x="0" y="4" width="330" height="76"/>
+                <rect class="sp-layer-three" width="330" height="76"/>
+                <rect width="330" height="76" fill="url(#sp-grid-pattern)"/>
+                <text class="sp-layer-index" x="15" y="19">03</text>
+                <text class="sp-layer-title" x="15" y="42">Marketing</text>
+                <text class="sp-layer-desc" x="15" y="61">Campagne e analisi</text>
+                <g class="sp-layer-icon" transform="translate(257 17)"><path d="M3 19H15L39 7V39L15 27H3Z M15 27L19 40H26L22 30 M44 16L49 13 M44 30L49 33"/></g>
+              </g>
+            </svg>
+          </div>
         </div>
+        <nav class="sp-jump-nav" aria-label="Sezioni della pagina">
+          <a href="#competenze-trasversali"><span>01</span><strong>Relazioni</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#direzione-commerciale"><span>02</span><strong>Commerciale</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#sviluppo-business"><span>03</span><strong>Progetti</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#strumenti-operativi"><span>04</span><strong>Digitale</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          <a href="#key-account"><span>05</span><strong>Key Account</strong><i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+        </nav>
+      </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════
-     SKILLS — Stacked orbit layout
-     ═══════════════════════════════════════════════════════════════ -->
-    <section id="skills" class="cv-section white" style="padding-top: 2rem;">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <div class="kicker"><i class="bi bi-person-hearts"></i> Soft Skills</div>
-                <h2>Le mie abilità trasversali</h2>
-                <p>Attento alle dinamiche di gruppo e alle esigenze del cliente. Cerco di unire intelligenza emotiva e
-                    pragmatismo per gestire al meglio le relazioni e i progetti condivisi.</p>
-            </div>
-            <div class="skills-hub-wrapper" data-aos="fade-up" data-aos-delay="80">
-                <!-- LEFT COLUMN -->
-                <div class="sh-col sh-left">
-                    <div class="sh-item">
-                        <div class="sh-text">
-                            <h4>Agilità mentale</h4>
-                            <p>Apprendo rapidamente con curiosità, specialmente in contesti innovativi e smart.</p>
-                        </div>
-                        <div class="sh-icon"><i class="bi bi-puzzle-fill"></i></div>
-                    </div>
-                    <div class="sh-item">
-                        <div class="sh-text">
-                            <h4>Apertura al feedback</h4>
-                            <p>Vedo il feedback come opportunità di crescita; accolgo le critiche costruttive con
-                                positività.</p>
-                        </div>
-                        <div class="sh-icon"><i class="bi bi-chat-dots-fill"></i></div>
-                    </div>
-                    <div class="sh-item">
-                        <div class="sh-text">
-                            <h4>Pensiero critico</h4>
-                            <p>Valuto con spirito critico le informazioni e formulo giudizi consapevoli per ogni
-                                decisione.</p>
-                        </div>
-                        <div class="sh-icon"><i class="bi bi-lightbulb-fill"></i></div>
-                    </div>
-                </div>
-
-                <!-- CENTER CORE -->
-                <div class="sh-center d-none d-lg-flex">
-                    <div class="sh-core">
-                        <div class="core-inner">
-                            <i class="bi bi-star-fill"></i>
-                            <span>Le Mie<br>Skills</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RIGHT COLUMN -->
-                <div class="sh-col sh-right">
-                    <div class="sh-item">
-                        <div class="sh-icon"><i class="bi bi-briefcase-fill"></i></div>
-                        <div class="sh-text">
-                            <h4>Attitudine commerciale</h4>
-                            <p>Competenze avanzate nella vendita e nella comunicazione verbale e paraverbale efficace.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="sh-item">
-                        <div class="sh-icon"><i class="bi bi-people-fill"></i></div>
-                        <div class="sh-text">
-                            <h4>Leadership coinvolgente</h4>
-                            <p>Guido il team con entusiasmo, coordinando le attività per raggiungere obiettivi
-                                condivisi.</p>
-                        </div>
-                    </div>
-                    <div class="sh-item">
-                        <div class="sh-icon"><i class="bi bi-person-lines-fill"></i></div>
-                        <div class="sh-text">
-                            <h4>Portafoglio clienti</h4>
-                            <p>Gestisco e sviluppo portafogli clienti, mantenendo sempre alta la soddisfazione a 360°.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="sp-soft sp-section" id="competenze-trasversali" aria-labelledby="sp-soft-title">
+      <div class="sp-shell">
+        <header class="sp-section-heading" data-sp-reveal>
+          <p class="sp-eyebrow"><i class="bi bi-people" aria-hidden="true"></i> Competenze trasversali</p>
+          <h2 id="sp-soft-title">Il mio modo di collaborare</h2>
+          <p>Nel lavoro con clienti e colleghi ascolto le esigenze, condivido le priorità e adatto il mio approccio alle diverse situazioni.</p>
+        </header>
+        <div class="sp-soft-layout" id="sp-soft-explorer" data-sp-reveal>
+          <nav class="sp-soft-nav" aria-label="Competenze trasversali"><button type="button" class="sp-soft-tab" id="tab-agilita-mentale" data-panel="agilita-mentale" aria-controls="agilita-mentale"><span class="sp-tab-number">01</span><span>Agilità mentale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+<button type="button" class="sp-soft-tab" id="tab-apertura-feedback" data-panel="apertura-feedback" aria-controls="apertura-feedback"><span class="sp-tab-number">02</span><span>Apertura al feedback</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+<button type="button" class="sp-soft-tab" id="tab-pensiero-critico" data-panel="pensiero-critico" aria-controls="pensiero-critico"><span class="sp-tab-number">03</span><span>Pensiero critico</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+<button type="button" class="sp-soft-tab" id="tab-attitudine-commerciale" data-panel="attitudine-commerciale" aria-controls="attitudine-commerciale"><span class="sp-tab-number">04</span><span>Attitudine commerciale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+<button type="button" class="sp-soft-tab" id="tab-leadership" data-panel="leadership" aria-controls="leadership"><span class="sp-tab-number">05</span><span>Leadership e collaborazione</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+<button type="button" class="sp-soft-tab" id="tab-competenze-relazionali" data-panel="competenze-relazionali" aria-controls="competenze-relazionali"><span class="sp-tab-number">06</span><span>Gestione dei clienti</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button></nav>
+          <div class="sp-soft-panels"><article class="sp-soft-panel" id="agilita-mentale" aria-labelledby="heading-agilita-mentale">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><span>Competenza 01</span></div>
+  <h3 id="heading-agilita-mentale">Agilità mentale</h3><p>Mi adatto rapidamente quando cambiano le priorità o il contesto di lavoro.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Mi aggiorno su nuovi strumenti e procedure per continuare a seguire le attività del team.</p></div>
+</article>
+<article class="sp-soft-panel" id="apertura-feedback" aria-labelledby="heading-apertura-feedback">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-chat-square-text" aria-hidden="true"></i></span><span>Competenza 02</span></div>
+  <h3 id="heading-apertura-feedback">Apertura al feedback</h3><p>Ascolto le osservazioni di clienti e colleghi e le considero quando rivedo il lavoro.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Durante il confronto chiarisco cosa va modificato e concordo i passaggi successivi.</p></div>
+</article>
+<article class="sp-soft-panel" id="pensiero-critico" aria-labelledby="heading-pensiero-critico">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></span><span>Competenza 03</span></div>
+  <h3 id="heading-pensiero-critico">Pensiero critico</h3><p>Prima di decidere confronto i dati disponibili e valuto le alternative.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Nei risultati di vendita cerco gli scostamenti rispetto agli obiettivi e individuo le attività da rivedere.</p></div>
+</article>
+<article class="sp-soft-panel" id="attitudine-commerciale" aria-labelledby="heading-attitudine-commerciale">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span><span>Competenza 04</span></div>
+  <h3 id="heading-attitudine-commerciale">Attitudine commerciale</h3><p>Mi concentro sulle esigenze del cliente e seguo la trattativa fino alla definizione dell’offerta.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Raccolgo le richieste, presento le proposte e gestisco le successive interlocuzioni.</p></div>
+</article>
+<article class="sp-soft-panel" id="leadership" aria-labelledby="heading-leadership">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><span>Competenza 05</span></div>
+  <h3 id="heading-leadership">Leadership e collaborazione</h3><p>Coordino le attività e condivido con il team obiettivi e responsabilità.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Definisco le priorità con i colleghi e seguo l’avanzamento delle attività.</p></div>
+</article>
+<article class="sp-soft-panel" id="competenze-relazionali" aria-labelledby="heading-competenze-relazionali">
+  <div class="sp-panel-meta"><span class="sp-panel-icon"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></span><span>Competenza 06</span></div>
+  <h3 id="heading-competenze-relazionali">Gestione dei clienti</h3><p>Seguo il portafoglio clienti e mi occupo delle richieste durante la collaborazione.</p>
+  <div class="sp-practice"><h4>Nel lavoro</h4><p>Mantengo il contatto con i clienti e verifico che le attività concordate procedano.</p></div>
+</article></div>
         </div>
+      </div>
     </section>
 
-
-    <!-- ═══════════════════════════════════════════════════════════════
-     HARD SKILLS — Bento Grid
-     ═══════════════════════════════════════════════════════════════ -->
-    <section id="hard-skills" class="cv-section soft">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <div class="kicker"><i class="bi bi-tools"></i> Hard Skills</div>
-                <h2>Strumenti e Competenze Tecniche</h2>
-                <p>Il mio arsenale tecnico: un connubio tra competenze commerciali, sviluppo web e automazione
-                    intelligente.</p>
-            </div>
-
-            <div class="hs-bento-grid">
-
-                <!-- Card 1: Direzione Commerciale -->
-                <div class="hs-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="hs-header">
-                        <div class="hs-icon"
-                            style="background: color-mix(in srgb, var(--second) 12%, white); color: var(--second)"><i
-                                class="bi bi-briefcase-fill"></i></div>
-                        <h3>Direzione Commerciale</h3>
-                    </div>
-                    <p class="hs-desc">Gestione strategica delle vendite e del portafoglio clienti, coordinando i
-                        processi dalla lead generation fino alla chiusura contrattuale.</p>
-                    <div class="hs-tags">
-                        <span>Negoziazione B2B/B2C</span>
-                        <span>Gestione Portafoglio</span>
-                        <span>Sales Forecasting</span>
-                        <span>Contrattualistica</span>
-                        <span>Fidelizzazione</span>
-                        <span>Pipeline</span>
-                        <span>Key Account</span>
-                        <span>Strategia commerciale</span>
-                        <span>Closing</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Sviluppo del Business -->
-                <div class="hs-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="hs-header">
-                        <div class="hs-icon"
-                            style="background: color-mix(in srgb, var(--main) 12%, white); color: var(--main)"><i
-                                class="bi bi-rocket-takeoff-fill"></i></div>
-                        <h3>Sviluppo del Business</h3>
-                    </div>
-                    <p class="hs-desc">Ideazione e messa a terra di nuovi progetti aziendali: dall'analisi della
-                        fattibilità fino al lancio operativo sul mercato.</p>
-                    <div class="hs-tags">
-                        <span>Project Management</span>
-                        <span>Analisi di Mercato</span>
-                        <span>Business Plan</span>
-                        <span>Creazione Offerte</span>
-                        <span>Scalabilità</span>
-                        <span>Go-to-Market</span>
-                        <span>Analisi della concorrenza</span>
-                        <span>Risk Management</span>
-                        <span>Consulenza</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Strumenti Operativi -->
-                <div class="hs-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="hs-header">
-                        <div class="hs-icon"
-                            style="background: color-mix(in srgb, var(--cta) 12%, white); color: var(--cta)"><i
-                                class="bi bi-gear-fill"></i></div>
-                        <h3>Strumenti Operativi</h3>
-                    </div>
-                    <p class="hs-desc">Ottimizzazione del lavoro tramite lo sviluppo di macro, script e automazioni per
-                        abbattere i tempi operativi e scalare i risultati.</p>
-                    <div class="hs-tags">
-                        <span>CRM Custom</span>
-                        <span>Google Apps Script</span>
-                        <span>Macro Excel</span>
-                        <span>Automazione Workflow</span>
-                        <span>Integrazioni API</span>
-                        <span>JavaScript</span>
-                        <span>GitHub</span>
-                        <span>Webhooks</span>
-                        <span>Strumenti AI</span>
-                        <span>Canva</span>
-                        <span>Creazione siti web</span>
-                        <span>Brevo</span>
-                    </div>
-                </div>
-
-                <!-- Card 4: Digital Operations -->
-                <div class="hs-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="hs-header">
-                        <div class="hs-icon" style="background: color-mix(in srgb, #22c55e 12%, white); color: #16a34a">
-                            <i class="bi bi-diagram-3-fill"></i></div>
-                        <h3>Digital Operations</h3>
-                    </div>
-                    <p class="hs-desc" style="flex-grow: 0;">Progettazione, integrazione e gestione dell'infrastruttura
-                        tecnologica e dei processi dati per ottimizzare l'efficienza aziendale.</p>
-                    <div class="hs-tags" style="margin-bottom: auto;">
-                        <span>Automazione Processi</span>
-                        <span>Data Analytics</span>
-                        <span>Data Reporting</span>
-                        <span>Gestione KPI</span>
-                        <span>CMS & E-commerce</span>
-                        <span>Standardizzazione processi</span>
-                        <span>Marketing Automation</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <section class="sp-technical sp-section" id="competenze-operative" aria-labelledby="sp-tech-title">
+      <div class="sp-shell">
+        <header class="sp-section-heading" data-sp-reveal>
+          <p class="sp-eyebrow"><i class="bi bi-sliders" aria-hidden="true"></i> Competenze operative</p>
+          <h2 id="sp-tech-title">Le mie competenze</h2>
+          <p>Seguo le attività commerciali e i progetti, sviluppo strumenti interni e organizzo i dati per monitorare il lavoro.</p>
+        </header>
+        <div class="sp-cap-grid">
+<article class="sp-cap-card" id="direzione-commerciale" data-sp-reveal>
+  <div class="sp-cap-top"><span class="sp-cap-icon"><i class="bi bi-briefcase" aria-hidden="true"></i></span><span class="sp-cap-number">01</span></div>
+  <h3>Direzione commerciale</h3><p>Seguo le vendite e il portafoglio clienti, dalla ricerca di nuove opportunità alla negoziazione e alla chiusura.</p>
+  <div class="sp-cap-tags" aria-label="Competenze specifiche"><span>Negoziazione B2B e B2C</span><span>Gestione portafoglio</span><span>Sales forecasting</span><span>Contrattualistica</span><span>Fidelizzazione</span><span>Pipeline</span><span>Key account</span><span>Strategia commerciale</span><span>Closing</span></div>
+</article>
+<article class="sp-cap-card" id="sviluppo-business" data-sp-reveal>
+  <div class="sp-cap-top"><span class="sp-cap-icon"><i class="bi bi-kanban" aria-hidden="true"></i></span><span class="sp-cap-number">02</span></div>
+  <h3>Sviluppo di nuovi progetti</h3><p>Valuto la fattibilità delle nuove iniziative, preparo le offerte e seguo il progetto fino al lancio.</p>
+  <div class="sp-cap-tags" aria-label="Competenze specifiche"><span>Project management</span><span>Analisi di mercato</span><span>Business plan</span><span>Creazione offerte</span><span>Scalabilità</span><span>Go-to-market</span><span>Analisi della concorrenza</span><span>Risk management</span><span>Consulenza</span></div>
+</article>
+<article class="sp-cap-card" id="strumenti-operativi" data-sp-reveal>
+  <div class="sp-cap-top"><span class="sp-cap-icon"><i class="bi bi-code-square" aria-hidden="true"></i></span><span class="sp-cap-number">03</span></div>
+  <h3>Strumenti e automazioni</h3><p>Sviluppo CRM e strumenti interni, collego servizi tramite API e automatizzo attività ripetitive con script e macro.</p>
+  <div class="sp-cap-tags" aria-label="Competenze specifiche"><span>CRM custom</span><span>JavaScript</span><span>Google Apps Script</span><span>Macro Excel</span><span>Sviluppo siti web</span><span>API</span><span>Webhook</span><span>Brevo</span><span>GitHub</span><span>Agenti AI</span><span>Firestore</span><span>Python</span><span>Canva</span></div>
+</article>
+<article class="sp-cap-card" id="digital-operations" data-sp-reveal>
+  <div class="sp-cap-top"><span class="sp-cap-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span><span class="sp-cap-number">04</span></div>
+  <h3>Dati e processi digitali</h3><p>Organizzo dati e processi, preparo report sui KPI e lavoro all’automazione delle attività operative.</p>
+  <div class="sp-cap-tags" aria-label="Competenze specifiche"><span>Analisi dei dati</span><span>Data reporting</span><span>Gestione KPI</span><span>Automazione processi</span><span>Standardizzazione processi</span><span>CMS ed e-commerce</span><span>Marketing automation</span></div>
+</article>
+<article class="sp-cap-card sp-cap-feature" id="key-account" data-sp-reveal>
+  <div class="sp-cap-top"><span class="sp-cap-icon"><i class="bi bi-person-vcard" aria-hidden="true"></i></span><span class="sp-cap-number">05</span></div>
+  <h3>Key Account</h3>
+  <p>Seguo i clienti strategici, definisco piani di crescita e strategie per gli e-commerce. Analizzo i risultati delle campagne e dei comparatori di prezzo per individuare opportunità di miglioramento.</p>
+  <div class="sp-cap-tags" aria-label="Competenze Key Account"><span>Gestione clienti strategici</span><span>Piani di crescita</span><span>Strategia e-commerce</span><span>Report e KPI</span><span>Analisi Ads</span><span>Comparatori di prezzo</span><span>Consulenza marketing</span></div>
+</article>
+</div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="mb-0">
-                <script>document.write(new Date().getFullYear())</script> — Sviluppato da Alessandro Idà
-            </p>
+    <section class="sp-contact sp-section" id="profilo-linkedin" aria-labelledby="sp-contact-title">
+      <div class="sp-shell">
+        <div class="sp-contact-layout" data-sp-reveal>
+          <div class="sp-contact-copy">
+            <p class="sp-eyebrow sp-eyebrow-dark"><i class="bi bi-person-lines-fill" aria-hidden="true"></i> Contatti</p>
+            <h2 id="sp-contact-title">Approfondisci il mio profilo</h2>
+            <p>Per conoscere meglio il mio percorso professionale o contattarmi, trovi il mio profilo su LinkedIn.</p>
+          </div>
+          <nav class="sp-contact-links" aria-label="Contatto professionale">
+            <a class="sp-linkedin" href="https://www.linkedin.com/in/alessandro-id%C3%A0/" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+              <span><small>LinkedIn</small><strong>Profilo di Alessandro Idà</strong></span>
+              <i class="bi bi-arrow-up-right sp-contact-arrow" aria-hidden="true"></i>
+              <span class="visually-hidden">Si apre in una nuova scheda</span>
+            </a>
+          </nav>
         </div>
-    </footer>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-     SCROLL TO TOP
-     ═══════════════════════════════════════════════════════════════ -->
-    <a href="#" class="scroll-top-btn" id="scrollTopBtn"><i class="bi bi-arrow-up"></i></a>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js"></script>
-
+      </div>
+    </section>
+  </main>
+  <footer class="sp-footer"><div class="sp-shell"><p><span id="currentYear"></span> — Sviluppato da Alessandro Idà</p></div></footer>
+  <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+  <script src="main.js?v=back-top-1"></script>
+  <script src="skills.js?v=2"></script>
 </body>
-
 </html>

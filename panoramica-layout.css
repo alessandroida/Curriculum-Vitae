@@ -1,0 +1,155 @@
+/* Panoramica: consistent gutters across mobile, tablet and desktop views. */
+.home-page {
+    --home-gutter: clamp(16px, 3vw, 48px);
+}
+.home-page .cv-section > .container,
+.home-page .contact-section > .container {
+    width: min(1200px, calc(100% - var(--home-gutter) - var(--home-gutter)));
+    max-width: 1200px;
+    padding-inline: 0;
+    margin-inline: auto;
+}
+.home-page .overview-shell {
+    width: min(1200px, calc(100% - var(--home-gutter) - var(--home-gutter)));
+}
+.home-page .cv-section .container > * { min-width: 0; }
+.home-page .task-explorer,
+.home-page .evo-hub,
+.home-page .projects-bento-grid,
+.home-page .about-grid,
+.home-page .results-history { min-width: 0; }
+.home-page .task-tab > div:not(.task-tab-icon) { min-width: 0; }
+.home-page .task-tab strong, .home-page .evo-tab-title { overflow-wrap: anywhere; }
+
+/* At intermediate widths, give the controls their own row. */
+@media (min-width: 768px) and (max-width: 1100px) {
+    .home-page .task-explorer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .home-page .task-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
+        padding: 10px;
+        gap: 8px;
+    }
+    .home-page .task-tab { padding: 10px 8px; gap: 8px; }
+    .home-page .task-tab-icon { width: 32px; height: 32px; font-size: 1rem; }
+    .home-page .task-tab strong { font-size: .88rem; }
+    .home-page .task-tab span { display: block; font-size: .75rem; }
+    .home-page .task-tab-arrow { display: none; }
+    .home-page .task-detail { min-height: 0; padding: 24px; }
+    .home-page .tp-item-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .home-page .projects-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        gap: 14px;
+    }
+    .home-page .pb-wide, .home-page .pb-highlight { grid-column: span 2; }
+    .home-page .pb-tall { grid-row: auto; }
+    .home-page .pb-card { min-height: 0; }
+    .home-page .evo-hub { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .home-page .evo-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        height: auto;
+        gap: 8px;
+        padding: 0;
+        overflow: visible;
+    }
+    .home-page .evo-tab { width: 100%; padding: 10px; gap: 8px; }
+    .home-page .evo-tab-icon { width: 34px; height: 34px; border-radius: 7px; }
+    .home-page .evo-tab-title { font-size: .88rem; white-space: normal; }
+    .home-page .evo-tab-num { display: block; }
+    .home-page .evo-tab-arrow { display: none; }
+    .home-page .evo-stage { padding: 24px; }
+    .home-page .results-history { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+    .home-page .task-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-page .task-tab strong { font-size: .88rem; }
+    .home-page .about-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .home-page .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Scroll reveals remain visible when scripts or motion are disabled. */
+.home-page.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+.home-page.reveal-ready [data-reveal].is-revealed,
+.home-page.reveal-ready [data-reveal]:focus-within {
+    opacity: 1;
+    transform: none;
+}
+.home-page .explorer-grid .explorer-link:nth-child(4n + 2),
+.home-page .about-grid .about-panel:nth-child(2) { --reveal-delay: 60ms; }
+.home-page .explorer-grid .explorer-link:nth-child(4n + 3),
+.home-page .about-grid .about-panel:nth-child(3) { --reveal-delay: 120ms; }
+.home-page .explorer-grid .explorer-link:nth-child(4n + 4) { --reveal-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+    .home-page.reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Evolution controls and the comparison between earlier and current work. */
+.home-page .evo-mobile-arrow { display: none; }
+.home-page .evo-arrow-btn,
+.home-page .evo-divider-pill { border-radius: 8px; }
+.home-page .evo-card-before {
+    background: #fff6f5;
+    border: 1px solid #efdedb;
+}
+.home-page .evo-card-before .evo-card-label {
+    background: #f9dedb;
+    color: #84362f;
+    border-color: #efc8c3;
+}
+.home-page .evo-card-after {
+    background: #f2f8f0;
+    border: 1px solid #d5e5d1;
+}
+.home-page .evo-card-after p { color: #304d36; }
+.home-page .evo-card-after .evo-card-label {
+    background: #dcefd7;
+    color: #315d36;
+    border-color: #c4dfbe;
+}
+@media (max-width: 767.98px), (hover: none) and (pointer: coarse) and (max-width: 1100px) {
+    .home-page .evo-hub.evo-ready .evo-nav,
+    .home-page .evo-hub.evo-ready .evo-stage-footer { display: none; }
+    .home-page .evo-hub.evo-ready .evo-stage-header {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 16px;
+    }
+    .home-page .evo-hub.evo-ready .evo-mobile-arrow {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border-light);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--main);
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+    .home-page .evo-mobile-arrow:hover,
+    .home-page .evo-mobile-arrow:active { background: var(--main); color: #fff; }
+    .home-page .evo-stage-title-wrap { min-width: 0; justify-content: center; text-align: center; }
+    .home-page .evo-stage-title { font-size: clamp(1.05rem, 4.5vw, 1.5rem); overflow-wrap: anywhere; }
+    .home-page .evo-stage-kicker { font-size: .68rem; }
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM | Alessandro Idà</title>
+  <meta name="description" content="Il CRM sviluppato da Alessandro Idà per clienti, trattative, Task, progetti e analisi commerciali.">
+  <meta name="theme-color" content="#003f5b">
+  <link rel="icon" type="image/png" href="images/Logo Idà Alessandro.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="style.css?v=footer-center-2" rel="stylesheet">
+  <link href="mobile-nav.css?v=brand-home-1" rel="stylesheet">
+  <link href="back-to-top.css?v=1" rel="stylesheet">
+  <link href="crm.css?v=hero-motion-11" rel="stylesheet">
+
+  <link href="site-refinements.css?v=4" rel="stylesheet">
+</head>
+<body class="crm-page" id="top">
+  <div class="nav-wrapper">
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-floating" aria-label="Navigazione principale">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html" aria-label="Alessandro Idà, home"><img src="images/Logo Idà Alessandro.png" alt="IDÀ Logo" style="height:30px;width:auto"></a>
+        <button class="custom-hamburger d-lg-none" id="mobileMenuBtn" type="button" aria-label="Apri il menu" aria-controls="mobileSidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="d-none d-lg-block" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="panoramica.html">Panoramica</a></li>
+            <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="progetti.html">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="crm.html">CRM</a></li>
+            <li class="nav-item"><a class="nav-link" href="risultati.html">Risultati</a></li>
+            <li class="nav-item"><a class="nav-link" href="recensioni.html">Recensioni</a></li>
+            <li class="nav-item ms-lg-3"><a class="nav-link nav-cta-btn" href="index.html#contatti">Contattami</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="mobile-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle" aria-hidden="true" inert>
+    <div class="msb-header">
+      <a class="msb-brand" href="index.html" aria-label="Alessandro Idà, vai alla home">
+        <span class="msb-logo"><img src="images/Logo Idà Alessandro.png" alt=""></span>
+        <span class="msb-brand-name">Alessandro Idà</span>
+      </a>
+      <button class="msb-close" id="mobileMenuClose" type="button" aria-label="Chiudi il menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="msb-scroll">
+      <h2 class="msb-title" id="mobileMenuTitle">Navigazione</h2>
+      <nav class="msb-nav" aria-label="Navigazione mobile">
+      <a href="panoramica.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Panoramica</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="skills.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="progetti.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span>Progetti</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="crm.html" class="msb-link active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>CRM</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="risultati.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg><span>Risultati</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a href="recensioni.html" class="msb-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3.5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8m-8 3h5"/></svg><span>Recensioni</span><svg class="msb-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
+      </nav>
+    </div>
+    <div class="msb-footer">
+      <a class="msb-contact" href="index.html#contatti"><span>Contattami</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="cx-hero" aria-labelledby="cx-title">
+      <div class="cx-wrap cx-hero-layout">
+        <div class="cx-hero-copy">
+          <p class="cx-badge"><i class="bi bi-code-square" aria-hidden="true"></i> Progetto digitale</p>
+          <h1 id="cx-title">CRM <span>su misura</span></h1>
+          <p class="cx-intro">Ho sviluppato da zero un CRM per collegare clienti, trattative, Task e progetti in un unico ambiente di lavoro.</p>
+          <div class="cx-actions">
+            <a class="cx-primary" href="#funzionalita">Esplora le funzionalità <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="cx-metrics" aria-label="Il CRM in numeri">
+          <div class="cx-metrics-head"><span>Il CRM in numeri</span><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></div>
+          <div class="cx-metric-grid">
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-sliders2" aria-hidden="true"></i><strong><span data-cx-count="200" data-suffix="+" aria-hidden="true">200+</span><span class="visually-hidden">Oltre 200</span></strong><span>Funzioni presenti</span></div>
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-grid" aria-hidden="true"></i><strong><span data-cx-count="18" aria-hidden="true">18</span><span class="visually-hidden">18</span></strong><span>Sezioni</span></div>
+            <div class="cx-metric" data-cx-reveal><i class="bi bi-diagram-3" aria-hidden="true"></i><strong><span data-cx-count="400" data-suffix="+" aria-hidden="true">400+</span><span class="visually-hidden">Oltre 400</span></strong><span>Voci nella guida</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cx-section cx-white" id="contesto">
+      <div class="cx-wrap">
+        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-signpost-split" aria-hidden="true"></i> Il contesto</p><h2>Perché partire da zero</h2><p>Il CRM TeamSystem era il punto di partenza. Tre limiti rendevano difficile adattarlo al lavoro quotidiano.</p></header>
+        <div class="cx-problems">
+          <article class="cx-problem" data-cx-reveal><div class="cx-problem-top"><span><i class="bi bi-sliders" aria-hidden="true"></i></span><small>01</small></div><h3>Personalizzazione limitata</h3><p>I processi del team richiedevano campi e flussi più flessibili.</p></article><article class="cx-problem" data-cx-reveal><div class="cx-problem-top"><span><i class="bi bi-speedometer2" aria-hidden="true"></i></span><small>02</small></div><h3>Lentezza</h3><p>La consultazione e le operazioni quotidiane risultavano poco snelle.</p></article><article class="cx-problem" data-cx-reveal><div class="cx-problem-top"><span><i class="bi bi-receipt" aria-hidden="true"></i></span><small>03</small></div><h3>Costi elevati</h3><p>Il costo della piattaforma pesava sulla valutazione delle alternative.</p></article>
+        </div>
+        <div class="cx-decision" data-cx-reveal><span class="cx-decision-icon"><i class="bi bi-person-gear" aria-hidden="true"></i></span><div><h3>La mia proposta</h3><p>Progettare e sviluppare un CRM interno, con funzioni costruite intorno alle esigenze commerciali e operative del team.</p></div></div>
+      </div>
+    </section>
+    <section class="cx-section cx-soft" id="funzionalita">
+      <div class="cx-wrap">
+        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-grid" aria-hidden="true"></i> Funzionalità</p><h2>Un ambiente, molte attività</h2><p>Dalla prima relazione al controllo dei risultati. Esplora le aree principali del CRM.</p></header>
+        <!-- Per ogni scheda inserisci il percorso in data-image e una descrizione in data-image-alt.
+             Esempio: data-image="images/crm/clienti.webp". Il riquadro mantiene le stesse dimensioni. -->
+        <div class="cx-workspace" data-cx-library>
+  <nav class="cx-library" aria-label="Aree e sezioni del CRM">
+    <div class="cx-library-heading"><span><i class="bi bi-grid" aria-hidden="true"></i></span><div><h3>Esplora il CRM</h3><p>Apri un’area per vedere le sue sezioni.</p></div></div>
+    <div class="cx-library-groups"><div class="cx-library-group">
+  <button type="button" class="cx-library-area" data-library-area="0" aria-expanded="true" aria-controls="cx-library-group-0">
+    <i class="bi bi-briefcase" aria-hidden="true"></i><span>Commerciale</span><i class="bi bi-chevron-down cx-library-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="cx-library-items" id="cx-library-group-0" >
+    <button type="button" data-library-section="aziende" aria-controls="cx-view-aziende" aria-current="true"><span>Aziende</span></button>
+    <button type="button" data-library-section="lead" aria-controls="cx-view-lead" aria-current="false"><span>Lead</span></button>
+    <button type="button" data-library-section="opportunita" aria-controls="cx-view-opportunita" aria-current="false"><span>Opportunità</span></button>
+  </div>
+</div>
+<div class="cx-library-group">
+  <button type="button" class="cx-library-area" data-library-area="1" aria-expanded="false" aria-controls="cx-library-group-1">
+    <i class="bi bi-list-check" aria-hidden="true"></i><span>Operatività</span><i class="bi bi-chevron-down cx-library-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="cx-library-items" id="cx-library-group-1" hidden>
+    <button type="button" data-library-section="attivita" aria-controls="cx-view-attivita" aria-current="false"><span>Attività</span></button>
+    <button type="button" data-library-section="progetti" aria-controls="cx-view-progetti" aria-current="false"><span>Progetti</span></button>
+    <button type="button" data-library-section="task" aria-controls="cx-view-task" aria-current="false"><span>Task</span></button>
+    <button type="button" data-library-section="strategie" aria-controls="cx-view-strategie" aria-current="false"><span>Strategie</span></button>
+    <button type="button" data-library-section="ricorrenti" aria-controls="cx-view-ricorrenti" aria-current="false"><span>Task ricorrenti</span></button>
+    <button type="button" data-library-section="note" aria-controls="cx-view-note" aria-current="false"><span>Note</span></button>
+  </div>
+</div>
+<div class="cx-library-group">
+  <button type="button" class="cx-library-area" data-library-area="2" aria-expanded="false" aria-controls="cx-library-group-2">
+    <i class="bi bi-sliders" aria-hidden="true"></i><span>Servizi e gestione</span><i class="bi bi-chevron-down cx-library-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="cx-library-items" id="cx-library-group-2" hidden>
+    <button type="button" data-library-section="hub" aria-controls="cx-view-hub" aria-current="false"><span>Hub</span></button>
+    <button type="button" data-library-section="supporto" aria-controls="cx-view-supporto" aria-current="false"><span>Supporto</span></button>
+    <button type="button" data-library-section="guide" aria-controls="cx-view-guide" aria-current="false"><span>Guide</span></button>
+    <button type="button" data-library-section="changelog" aria-controls="cx-view-changelog" aria-current="false"><span>Changelog</span></button>
+    <button type="button" data-library-section="utenti" aria-controls="cx-view-utenti" aria-current="false"><span>Utenti</span></button>
+    <button type="button" data-library-section="archivi" aria-controls="cx-view-archivi" aria-current="false"><span>Archivi</span></button>
+  </div>
+</div>
+<div class="cx-library-group">
+  <button type="button" class="cx-library-area" data-library-area="3" aria-expanded="false" aria-controls="cx-library-group-3">
+    <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Panoramica e controllo</span><i class="bi bi-chevron-down cx-library-chevron" aria-hidden="true"></i>
+  </button>
+  <div class="cx-library-items" id="cx-library-group-3" hidden>
+    <button type="button" data-library-section="dashboard" aria-controls="cx-view-dashboard" aria-current="false"><span>Dashboard</span></button>
+    <button type="button" data-library-section="statistiche" aria-controls="cx-view-statistiche" aria-current="false"><span>Statistiche</span></button>
+    <button type="button" data-library-section="consumi" aria-controls="cx-view-consumi" aria-current="false"><span>Consumi</span></button>
+  </div>
+</div></div>
+  </nav>
+  <div class="cx-mobile-picker">
+    <label for="cx-mobile-area">Area del CRM</label><select id="cx-mobile-area" data-library-area-select><option value="0">Commerciale</option><option value="1">Operatività</option><option value="2">Servizi e gestione</option><option value="3">Panoramica e controllo</option></select>
+    <label for="cx-mobile-section">Sezione</label><select id="cx-mobile-section" data-library-section-select><option value="aziende">Aziende</option><option value="lead">Lead</option><option value="opportunita">Opportunità</option></select>
+  </div>
+  <div class="cx-showcase" aria-label="Dettaglio della sezione">
+    <section class="cx-view" id="cx-view-aziende" data-library-view="aziende" aria-label="Aziende" >
+   <header class="cx-view-header"><p class="cx-view-kicker">Commerciale · Aziende</p><h3>Clienti e contratti</h3><p>Le schede aziendali raccolgono recapiti, contratti, servizi, strategie e storico delle interazioni con i clienti.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Aziende</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Aziende">
+       <img src="images/crm/aziende.webp" alt="Schermata CRM – Aziende" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Anagrafica e recapiti</strong><span>Consulta dati aziendali, sedi e riferimenti di contatto.</span></li><li><strong>Contratti e servizi</strong><span>Verifica servizi attivi, condizioni e scadenze contrattuali.</span></li><li><strong>Customer Health</strong><span>Legge i segnali sullo stato del cliente e le aree da verificare.</span></li><li><strong>Roadmap del cliente</strong><span>Collega obiettivi commerciali, Task e opportunità.</span></li><li><strong>Attività e contatti</strong><span>Ritrova interazioni, referenti e trattative nella scheda.</span></li><li><strong>Analisi del portafoglio</strong><span>Esplora distribuzioni per settore, servizi e rinnovi, secondo il ruolo.</span></li><li><strong>Filtri ed esportazione</strong><span>Personalizza le colonne e prepara gli elenchi da esportare.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-lead" data-library-view="lead" aria-label="Lead" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Commerciale · Lead</p><h3>Potenziali clienti</h3><p>Le schede lead raccolgono contatti, appuntamenti, prossime azioni e punteggio per organizzare il lavoro commerciale.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Lead</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Lead">
+       <img src="images/crm/lead.webp" alt="Schermata CRM – Lead" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Centrale commerciale</strong><span>Individua contatti da gestire oggi e situazioni da verificare.</span></li><li><strong>Lead Score</strong><span>Consulta il punteggio per orientare le priorità commerciali.</span></li><li><strong>Prossima azione</strong><span>Pianifica il richiamo e il passo successivo per ogni lead.</span></li><li><strong>Agenda appuntamenti</strong><span>Segue appuntamenti e riprogrammazioni collegati al contatto.</span></li><li><strong>Email e Brevo</strong><span>Consulta le comunicazioni e gli automatismi disponibili.</span></li><li><strong>Offerte e opportunità</strong><span>Collega proposte e trattative al potenziale cliente.</span></li><li><strong>Ricerca e filtri</strong><span>Seleziona i lead per criteri commerciali e personalizza le colonne.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-opportunita" data-library-view="opportunita" aria-label="Opportunità" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Commerciale · Opportunità</p><h3>Trattative commerciali</h3><p>La pipeline permette di seguire stato, valore e prossimi passi delle opportunità fino all’esito della trattativa.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Opportunità</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Opportunità">
+       <img src="images/crm/opportunita.webp" alt="Schermata CRM – Opportunità" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Pipeline</strong><span>Segue le trattative nelle diverse fasi commerciali.</span></li><li><strong>Elenco e Kanban</strong><span>Passa dalla lista alla vista per stato della trattativa.</span></li><li><strong>Valore e risultati</strong><span>Consulta valore aperto, esiti e distribuzione della pipeline.</span></li><li><strong>Prossimi passi</strong><span>Controlla follow-up e scadenze delle offerte.</span></li><li><strong>Analisi</strong><span>Esamina qualità e concentrazione delle trattative.</span></li><li><strong>Collegamenti</strong><span>Raggiunge la scheda azienda o lead associata.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-attivita" data-library-view="attivita" aria-label="Attività" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Attività</p><h3>Registro delle attività</h3><p>Telefonate, email e riunioni vengono registrate e consultate attraverso viste cronologiche del lavoro svolto.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Attività</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Attività">
+       <img src="images/crm/attivita.webp" alt="Schermata CRM – Attività" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Registro</strong><span>Consulta le interazioni registrate per cliente e tipologia.</span></li><li><strong>Timeline</strong><span>Ricostruisce la sequenza del lavoro svolto.</span></li><li><strong>Vista Ritmo</strong><span>Osserva la distribuzione delle attività nella giornata.</span></li><li><strong>Nuova attività</strong><span>Registra oggetto, durata e descrizione del lavoro.</span></li><li><strong>Ricerca e filtri</strong><span>Restringe lo storico alle attività pertinenti.</span></li><li><strong>Dettatura</strong><span>Inserisce la descrizione con la voce, dove disponibile.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-progetti" data-library-view="progetti" aria-label="Progetti" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Progetti</p><h3>Gestione dei progetti</h3><p>Fasi, responsabili, scadenze e Task aiutano a seguire l’avanzamento dei progetti e il lavoro del team.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Progetti</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Progetti">
+       <img src="images/crm/progetti.webp" alt="Schermata CRM – Progetti" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Portfolio</strong><span>Consulta progetti e filtra quelli di interesse.</span></li><li><strong>Panoramica</strong><span>Segue avanzamento, scadenze e indicatori del progetto.</span></li><li><strong>Piano operativo</strong><span>Organizza le attività del progetto e i relativi Task.</span></li><li><strong>Template</strong><span>Utilizza modelli per impostare nuovi progetti.</span></li><li><strong>Conversazioni</strong><span>Ritrova messaggi e collegamenti del progetto.</span></li><li><strong>Cronologia</strong><span>Consulta gli eventi registrati nel percorso del progetto.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-task" data-library-view="task" aria-label="Task" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Task</p><h3>Attività da completare</h3><p>I Task personali o assegnati al team raccolgono priorità, scadenze e microtask per organizzare il lavoro operativo.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Task</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Task">
+       <img src="images/crm/task.webp" alt="Schermata CRM – Task" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Assegnazioni</strong><span>Distingue i propri Task da quelli assegnati ad altri.</span></li><li><strong>Elenco e Kanban</strong><span>Sceglie tra lista e bacheca per seguire il lavoro.</span></li><li><strong>Priorità e scadenze</strong><span>Filtra i Task da fare, completati o in ritardo.</span></li><li><strong>Microtask</strong><span>Suddivide un incarico in passaggi più piccoli.</span></li><li><strong>Conversazioni</strong><span>Scambia messaggi e richieste nel contesto del Task.</span></li><li><strong>Completamento</strong><span>Segna il lavoro svolto e collega la registrazione dell’attività.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-strategie" data-library-view="strategie" aria-label="Strategie" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Strategie</p><h3>Piani per i clienti</h3><p>Le strategie approvate collegano obiettivi, investimenti e attività programmate ai controlli periodici dei clienti.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Strategie</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Strategie">
+       <img src="images/crm/strategie.webp" alt="Schermata CRM – Strategie" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Strategie approvate</strong><span>Consulta i piani già approvati e i relativi dettagli.</span></li><li><strong>Obiettivi</strong><span>Collega il piano alle esigenze commerciali del cliente.</span></li><li><strong>Task programmati</strong><span>Pianifica interventi da eseguire nel tempo.</span></li><li><strong>Ricorrenze</strong><span>Imposta ripetizioni e Microtask per i lavori pianificati.</span></li><li><strong>Monitoraggio</strong><span>Segue stato e avanzamento delle attività programmate.</span></li><li><strong>Filtri</strong><span>Ricerca strategie e pianificazioni per criteri operativi.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-ricorrenti" data-library-view="ricorrenti" aria-label="Task ricorrenti" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Task ricorrenti</p><h3>Attività periodiche</h3><p>Le pianificazioni generano Task ripetuti e permettono di controllare le prossime esecuzioni.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Task ricorrenti</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Task ricorrenti">
+       <img src="images/crm/ricorrenti.webp" alt="Schermata CRM – Task ricorrenti" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Modello del Task</strong><span>Definisce contenuto e collegamento del lavoro ripetuto.</span></li><li><strong>Assegnatario</strong><span>Indica chi dovrà occuparsi delle prossime esecuzioni.</span></li><li><strong>Calendario</strong><span>Imposta frequenza e regole di ricorrenza.</span></li><li><strong>Classificazione</strong><span>Organizza i Task per categoria e priorità.</span></li><li><strong>Prossime esecuzioni</strong><span>Controlla quando verranno generati i Task.</span></li><li><strong>Ricerca</strong><span>Filtra le pianificazioni per oggetto, cliente o persona.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-note" data-library-view="note" aria-label="Note" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Operatività · Note</p><h3>Appunti di lavoro</h3><p>Le note raccolgono informazioni utili da conservare e consultare durante le attività quotidiane.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Note</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Note">
+       <img src="images/crm/note.webp" alt="Schermata CRM – Note" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Archivio personale</strong><span>Conserva appunti consultabili nella propria raccolta.</span></li><li><strong>Editor</strong><span>Apre e modifica il contenuto della nota.</span></li><li><strong>Tag</strong><span>Classifica gli appunti con etichette selezionabili.</span></li><li><strong>Ricerca</strong><span>Cerca nel titolo, nel contenuto e nei tag.</span></li><li><strong>Viste</strong><span>Alterna elenco e riquadri, ordinando le note.</span></li><li><strong>Cestino</strong><span>Separa le note attive da quelle spostate nel cestino.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-hub" data-library-view="hub" aria-label="Hub" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Hub</p><h3>Servizi dei clienti</h3><p>L’Hub raccoglie informazioni su campagne, convenzioni, servizi e controlli delle strategie dei clienti.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Hub</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Hub">
+       <img src="images/crm/hub.webp" alt="Schermata CRM – Hub" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Google Ads</strong><span>Consulta le campagne Google associate ai clienti.</span></li><li><strong>ChatGPT Ads</strong><span>Raccoglie le informazioni sulle campagne dedicate.</span></li><li><strong>Strategie</strong><span>Monitora i controlli periodici e gli scostamenti.</span></li><li><strong>Migliorshop Pay</strong><span>Consulta le convenzioni e le condizioni registrate.</span></li><li><strong>BRT</strong><span>Segue le convenzioni di spedizione collegate.</span></li><li><strong>Ricerca e statistiche</strong><span>Esplora gli elementi dell’area e i riepiloghi disponibili.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-supporto" data-library-view="supporto" aria-label="Supporto" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Supporto</p><h3>Assistenza interna</h3><p>Le richieste di supporto permettono di segnalare problemi o necessità, allegando documenti e immagini quando servono.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Supporto</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Supporto">
+       <img src="images/crm/supporto.webp" alt="Schermata CRM – Supporto" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Segnalazione bug</strong><span>Prepara una richiesta per un comportamento inatteso.</span></li><li><strong>Assistenza</strong><span>Seleziona la categoria per un dubbio operativo.</span></li><li><strong>Miglioramenti</strong><span>Propone idee per evolvere il CRM.</span></li><li><strong>Descrizione</strong><span>Documenta passaggi e risultato osservato.</span></li><li><strong>Allegati</strong><span>Aggiunge immagini o documenti utili alla richiesta.</span></li><li><strong>Invio</strong><span>Trasmette la richiesta al team e riceve conferma.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-guide" data-library-view="guide" aria-label="Guide" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Guide</p><h3>Formazione degli utenti</h3><p>Manuali, esempi e percorsi guidati aiutano a conoscere le sezioni e utilizzare le funzioni del CRM.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Guide</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Guide">
+       <img src="images/crm/guide.webp" alt="Schermata CRM – Guide" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Libreria</strong><span>Consulta le guide disponibili per argomento.</span></li><li><strong>Riprendi la lettura</strong><span>Riapre i contenuti già iniziati.</span></li><li><strong>Preferiti</strong><span>Salva le guide da ritrovare rapidamente.</span></li><li><strong>Ricerca e filtri</strong><span>Seleziona guide per stato o argomento.</span></li><li><strong>Indice dei capitoli</strong><span>Raggiunge una parte specifica del manuale.</span></li><li><strong>Avanzamento</strong><span>Consulta la percentuale di lettura della guida.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-changelog" data-library-view="changelog" aria-label="Changelog" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Changelog</p><h3>Novità delle versioni</h3><p>L’archivio delle versioni documenta aggiornamenti, correzioni e miglioramenti introdotti nel CRM.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Changelog</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Changelog">
+       <img src="images/crm/changelog.webp" alt="Schermata CRM – Changelog" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Ultimo aggiornamento</strong><span>Legge il riepilogo della versione più recente.</span></li><li><strong>Archivio versioni</strong><span>Apre le schede delle release precedenti.</span></li><li><strong>Miglioramenti</strong><span>Filtra le novità introdotte nelle versioni.</span></li><li><strong>Correzioni</strong><span>Consulta gli interventi di risoluzione dei problemi.</span></li><li><strong>Ricerca</strong><span>Trova aggiornamenti per testo e visibilità.</span></li><li><strong>Segnala un problema</strong><span>Apre la pagina di supporto per una nuova richiesta.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-utenti" data-library-view="utenti" aria-label="Utenti" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Utenti</p><h3>Ruoli e accessi</h3><p>La gestione degli utenti organizza ruoli e autorizzazioni per le diverse attività e viste del CRM.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Utenti</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Utenti">
+       <img src="images/crm/utenti.webp" alt="Schermata CRM – Utenti" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Directory</strong><span>Consulta gli account registrati nel CRM.</span></li><li><strong>Stato degli account</strong><span>Distingue utenti attivi e account da verificare.</span></li><li><strong>Ruoli</strong><span>Esamina la distribuzione dei profili e delle autorizzazioni.</span></li><li><strong>Ricerca</strong><span>Filtra per nome, ruolo, stato o organizzazione.</span></li><li><strong>Nuovo utente</strong><span>Apre il modulo per aggiungere un account.</span></li><li><strong>Aggiornamento</strong><span>Ricarica la directory e i riepiloghi.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-archivi" data-library-view="archivi" aria-label="Archivi" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Servizi e gestione · Archivi</p><h3>Consultazione degli archivi</h3><p>Gli strumenti di archivio aiutano a consultare e gestire le informazioni conservate, secondo le autorizzazioni disponibili.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Archivi</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Archivi">
+       <img src="images/crm/archivi.webp" alt="Schermata CRM – Archivi" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Risorse indicizzate</strong><span>Consulta le risorse disponibili nell’archivio SQLite.</span></li><li><strong>Stato degli indici</strong><span>Verifica disponibilità e popolamento delle risorse.</span></li><li><strong>Sincronizzazione</strong><span>Segue gli aggiornamenti degli indici.</span></li><li><strong>Azioni sulle risorse</strong><span>Gestisce le operazioni disponibili agli amministratori.</span></li><li><strong>Esportazione JSON</strong><span>Consulta le opzioni di esportazione dei dati indicizzati.</span></li><li><strong>Monitoraggio</strong><span>Controlla gli esiti delle operazioni di popolamento.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-dashboard" data-library-view="dashboard" aria-label="Dashboard" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Panoramica e controllo · Dashboard</p><h3>La vista d’insieme</h3><p>Riunisce priorità, Task, prossimi contatti e indicatori del portafoglio per orientarsi nel lavoro quotidiano.</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Dashboard</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Dashboard">
+       <img src="images/crm/dashboard.webp" alt="Schermata CRM – Dashboard" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Priorità del giorno</strong><span>Riepiloga Task da fare, in scadenza e in ritardo.</span></li><li><strong>Prossimi contatti</strong><span>Evidenzia i contatti previsti e quelli arretrati.</span></li><li><strong>Portafoglio</strong><span>Mostra la distribuzione tra aziende e lead.</span></li><li><strong>Opportunità</strong><span>Riepiloga trattative, valori e tasso di chiusura.</span></li><li><strong>Attività di oggi</strong><span>Mostra conteggi e distribuzione per fascia oraria.</span></li><li><strong>Note e aggiornamenti</strong><span>Rende accessibili note recenti e novità del CRM.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-statistiche" data-library-view="statistiche" aria-label="Statistiche" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Panoramica e controllo · Statistiche</p><h3>Dati e andamento</h3><p>Le viste statistiche aiutano a leggere attività, andamento commerciale e indicatori del team secondo i permessi disponibili.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Statistiche</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Statistiche">
+       <img src="images/crm/statistiche.webp" alt="Schermata CRM – Statistiche" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Periodo e operatori</strong><span>Seleziona intervalli e persone da confrontare.</span></li><li><strong>Attività e ore</strong><span>Riepiloga conteggi, tempo registrato e media giornaliera.</span></li><li><strong>Distribuzioni</strong><span>Analizza attività per tipo, giorno e fascia oraria.</span></li><li><strong>Copertura clienti</strong><span>Individua clienti contattati e senza attività.</span></li><li><strong>Appuntamenti</strong><span>Consulta esiti, riprogrammazioni e mancate presenze.</span></li><li><strong>Puntualità</strong><span>Confronta attività puntuali e in ritardo.</span></li></ul></div>
+ </section>
+<section class="cx-view" id="cx-view-consumi" data-library-view="consumi" aria-label="Consumi" hidden>
+   <header class="cx-view-header"><p class="cx-view-kicker">Panoramica e controllo · Consumi</p><h3>Operazioni sul database</h3><p>Il monitoraggio Firestore distingue letture, scritture ed eliminazioni e aiuta a individuare le operazioni più frequenti.</p><p class="cx-role-note"><i class="bi bi-shield-lock" aria-hidden="true"></i> Vista riservata agli amministratori</p></header>
+   <figure class="cx-screen">
+     <figcaption><span><i class="bi bi-window" aria-hidden="true"></i> Schermata · Consumi</span><span class="cx-screen-hint">Seleziona per ingrandire</span></figcaption>
+     <button type="button" class="cx-screen-image" data-cx-zoom aria-label="Ingrandisci schermata Consumi">
+       <img src="images/crm/consumi.webp" alt="Schermata CRM – Consumi" loading="lazy" decoding="async">
+       <span aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+     </button>
+   </figure>
+   <div class="cx-view-features"><h4>Funzionalità principali</h4><ul class="cx-feature-list"><li><strong>Letture</strong><span>Consulta il volume delle letture Firestore.</span></li><li><strong>Scritture</strong><span>Monitora le operazioni di scrittura.</span></li><li><strong>Eliminazioni</strong><span>Distingue le operazioni di eliminazione.</span></li><li><strong>Sessione</strong><span>Osserva i consumi accumulati nella sessione.</span></li><li><strong>Pagina</strong><span>Confronta le operazioni della pagina corrente.</span></li><li><strong>Ultimi 60 secondi</strong><span>Segue il traffico recente del database.</span></li></ul></div>
+ </section>
+  </div>
+  <noscript><style>.cx-library,.cx-mobile-picker{display:none!important}.cx-view[hidden]{display:block!important}.cx-view{margin-bottom:20px}</style></noscript>
+</div>
+      </div>
+    </section>
+    <section class="cx-section cx-white" id="connessioni">
+      <div class="cx-wrap">
+        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-diagram-3" aria-hidden="true"></i> Connessioni</p><h2>Dati e servizi collegati</h2><p>Il CRM unisce strumenti commerciali, comunicazioni e infrastruttura per mantenere il lavoro consultabile.</p></header>
+        <div class="cx-connections" data-cx-reveal>
+          <div class="cx-connection-core"><i class="bi bi-layers" aria-hidden="true"></i><strong>CRM</strong><small>Clienti e processi</small></div>
+          <div class="cx-connection-list">
+            <article><i class="bi bi-envelope" aria-hidden="true"></i><div><h3>Brevo</h3><p>Email e automatismi legati agli eventi commerciali.</p></div></article>
+            <article><i class="bi bi-megaphone" aria-hidden="true"></i><div><h3>Google Fogli</h3><p>Dati e report commerciali consultabili nei fogli di lavoro.</p></div></article>
+            <article><i class="bi bi-stars" aria-hidden="true"></i><div><h3>AI con skill di ChatGPT</h3><p>Skill dedicate per affiancare le attività di analisi e preparazione dei contenuti.</p></div></article>
+            <article><i class="bi bi-database" aria-hidden="true"></i><div><h3>Firestore</h3><p>Archiviazione dei dati e monitoraggio tecnico delle operazioni.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Video opzionale. Carica il file nel repository e imposta data-video-src, per esempio media/crm-demo.mp4.
+         Puoi anche impostare data-video-poster con il percorso di un'immagine di copertina. -->
+    <section class="cx-section cx-soft cx-demo-section" id="demo">
+      <div class="cx-wrap cx-demo-layout">
+        <header class="cx-heading" data-cx-reveal><p class="cx-badge"><i class="bi bi-play-btn" aria-hidden="true"></i> Demo</p><h2>Il CRM in azione</h2><p>Una visita alla piattaforma, dalle schede commerciali agli strumenti di monitoraggio.</p></header>
+        <div class="cx-video" data-cx-video data-video-src="" data-video-poster="" data-cx-reveal>
+          <div class="cx-video-placeholder"><span class="cx-video-icon"><i class="bi bi-film" aria-hidden="true"></i></span><div><strong>Video dimostrativo</strong><p>La demo sarà disponibile qui.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="cx-section cx-white" id="sviluppo">
+      <div class="cx-wrap">
+        <header class="cx-heading" data-cx-reveal>
+          <p class="cx-badge"><i class="bi bi-code-slash" aria-hidden="true"></i> Il mio contributo</p>
+          <h2>Progettazione e sviluppo</h2>
+          <p>Ho proposto il CRM e ne ho seguito la realizzazione, dall’analisi dei processi alla scrittura del codice e all’evoluzione delle funzionalità.</p>
+        </header>
+        <div class="cx-dev-layout">
+          <aside class="cx-dev-feature" data-cx-reveal>
+            <div class="cx-dev-feature-top"><i class="bi bi-code-slash" aria-hidden="true"></i><span>Sviluppo del CRM</span></div>
+            <h3>Dal processo al codice</h3>
+            <p>Un lavoro che unisce conoscenza dei processi commerciali, progettazione dell’interfaccia e sviluppo applicativo.</p>
+            <div class="cx-dev-stack">
+              <h4>Tecnologie utilizzate</h4>
+              <dl>
+                <div><dt>Interfaccia</dt><dd>HTML, CSS, JavaScript</dd></div>
+                <div><dt>Logica e integrazioni</dt><dd>Python, API</dd></div>
+                <div><dt>Dati</dt><dd>Firebase, Firestore</dd></div>
+              </dl>
+            </div>
+          </aside>
+          <ol class="cx-dev-timeline">
+            <li data-cx-reveal><span>01</span><div><h3>Analisi dei processi</h3><p>Individuazione dei limiti del sistema precedente e raccolta delle esigenze commerciali e operative.</p></div></li>
+            <li data-cx-reveal><span>02</span><div><h3>Progettazione</h3><p>Organizzazione di schede, flussi, ruoli e permessi in base alle attività del team.</p></div></li>
+            <li data-cx-reveal><span>03</span><div><h3>Sviluppo</h3><p>Realizzazione dell’interfaccia, della logica applicativa e dei collegamenti ai dati e ai servizi.</p></div></li>
+            <li data-cx-reveal><span>04</span><div><h3>Evoluzione</h3><p>Affinamento delle funzionalità e monitoraggio delle operazioni durante l’utilizzo quotidiano.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="cx-section cx-white cx-related" aria-labelledby="cx-related-title">
+      <div class="cx-wrap">
+        <div class="cx-related-layout" data-cx-reveal>
+          <div><p class="cx-related-kicker"><i class="bi bi-folder2-open" aria-hidden="true"></i> Portfolio</p><h2 id="cx-related-title">Altri progetti</h2><p>Scopri le altre iniziative che ho ideato e seguito, dalla strategia alla realizzazione.</p></div>
+          <a class="cx-related-action" href="progetti.html"><span>Esplora i progetti</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="cx-zoom-dialog" aria-label="Schermata CRM ingrandita">
+    <div class="cx-zoom-header"><strong data-cx-zoom-title>Schermata CRM</strong><button type="button" data-cx-zoom-close aria-label="Chiudi anteprima"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+    <div class="cx-zoom-body"><img data-cx-zoom-image alt=""></div>
+  </dialog>
+  <footer><div class="container"><p class="mb-0"><span id="crm-year">2026</span> — Sviluppato da Alessandro Idà</p></div></footer>
+  <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+  <script src="main.js?v=project-reveal-1"></script>
+  <script src="crm.js?v=10"></script>
+</body>
+</html>
