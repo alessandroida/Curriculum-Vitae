@@ -16,7 +16,7 @@
   <link href="mobile-nav.css?v=menu-motion-2" rel="stylesheet">
   <link href="recensioni.css?v=review-regular-4" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
-  <link href="site-refinements.css?v=2" rel="stylesheet">
+  <link href="site-refinements.css?v=3" rel="stylesheet">
 </head>
 <body class="reviews-page" id="top">
     <div class="nav-wrapper">
@@ -81,8 +81,8 @@
               <span class="rv-quote-stars">★★★★★</span>
             </div>
             <div class="rv-visual-metrics">
-              <div><strong>45</strong><span>Recensioni ricevute</span></div>
-              <div><strong>&gt;97%</strong><span>Tasso soddisfazione</span></div>
+              <div><strong><span class="rv-count-value" aria-hidden="true" data-count-to="45">45</span><span class="rv-count-accessible">45</span></strong><span>Recensioni ricevute</span></div>
+              <div><strong><span class="rv-count-value" aria-hidden="true" data-count-to="97" data-count-prefix="&gt;" data-count-suffix="%">&gt;97%</span><span class="rv-count-accessible">oltre 97%</span></strong><span>Tasso soddisfazione</span></div>
             </div>
           </div>
         </div>
@@ -213,6 +213,6 @@
   <a href="#top" class="scroll-top-btn" id="scrollTopBtn" aria-label="Torna all’inizio"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=back-top-1"></script>
-  <script src="recensioni.js?v=4"></script>
+  <script src="recensioni.js?v=5"></script>
 </body>
 </html>

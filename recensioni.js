@@ -7,6 +7,46 @@
   const behavior = () => reduced.matches ? 'auto' : 'smooth';
   const format = number => String(number).padStart(2, '0');
 
+  // Keep the final values available without JavaScript and to assistive technology.
+  const metrics = page.querySelector('.rv-visual-metrics');
+  if (metrics && !reduced.matches) {
+    const values = [...metrics.querySelectorAll('[data-count-to]')];
+    let frame = 0, started = false;
+    function finish() {
+      cancelAnimationFrame(frame);
+      values.forEach(el => {
+        el.textContent = (el.dataset.countPrefix || '') + el.dataset.countTo + (el.dataset.countSuffix || '');
+      });
+    }
+    function start() {
+      if (started || reduced.matches) return;
+      started = true;
+      const duration = 1350;
+      let initial;
+      function tick(time) {
+        if (initial === undefined) initial = time;
+        const progress = Math.min((time - initial) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        values.forEach(el => {
+          const number = Math.round(Number(el.dataset.countTo) * eased);
+          el.textContent = (el.dataset.countPrefix || '') + number + (el.dataset.countSuffix || '');
+        });
+        if (progress < 1) frame = requestAnimationFrame(tick);
+        else finish();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    if ('IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        counterObserver.disconnect();
+        start();
+      }, { threshold: .2 });
+      counterObserver.observe(metrics);
+    } else start();
+    reduced.addEventListener('change', () => { if (reduced.matches) finish(); });
+  }
+
   page.querySelectorAll('.rv-mobile-jump a').forEach(link => {
     link.addEventListener('click', () => { link.closest('details').open = false; });
   });
