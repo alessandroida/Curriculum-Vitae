@@ -306,3 +306,28 @@
   .reviews-page .rv-entered { animation: none; }
   .home-page .pb-detail-link i { transition: none; }
 }
+
+/* Progetto in evidenza anche su schermi piccoli */
+@media (max-width: 991px) {
+  .projects-page .pj-feature {
+    display:block; min-width:0; margin-top:18px; padding:16px 18px;
+    border:1px solid rgba(174,217,225,.28); border-radius:9px;
+    background:rgba(255,255,255,.06);
+  }
+  .projects-page .pj-feature-kicker {
+    margin:0 0 9px; color:#b6dce3; font-size:.72rem;
+    font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  }
+  .projects-page .pj-feature-heading { display:flex; align-items:center; gap:10px; }
+  .projects-page .pj-feature-mark {
+    display:grid; place-items:center; flex:0 0 38px; height:38px;
+    background:rgba(142,207,220,.15); color:#a4dce4; border-radius:7px;
+  }
+  .projects-page .pj-feature-heading strong { display:block; color:#fff; font-size:1.15rem; }
+  .projects-page .pj-feature-heading small { display:block; color:#c3dfe5; font-size:.8rem; }
+  .projects-page .pj-feature-flow { display:none; }
+  .projects-page .pj-feature-link {
+    display:inline-flex; align-items:center; gap:8px; margin-top:10px;
+    color:#a6e0e8; font-size:.86rem; font-weight:700; text-decoration:none;
+  }
+}
