@@ -222,16 +222,39 @@
     }
   }
 
+  // Reveal each section and testimonial as it enters the viewport.
   if (!reduced.matches && 'IntersectionObserver' in window) {
-    page.classList.add('rv-motion');
+    const targets = [...page.querySelectorAll(
+      '.rv-section-head, .rv-show, .rv-tab-list, .rv-panel-stack, ' +
+      '.rv-value-quote, .rv-track, .rv-private-quote, .rv-contact-inner'
+    )];
+    const reveal = element => {
+      element.classList.remove('rv-enter-pending');
+      element.classList.add('rv-entered');
+    };
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-revealed');
+        reveal(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { threshold: .12 });
-    page.querySelectorAll('.rv-slide .rv-quote, .rv-value-quote, .rv-private-quote')
-      .forEach(quote => observer.observe(quote));
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
+    page.classList.add('rv-motion');
+    targets.forEach((element, index) => {
+      if (element.matches(':focus-within, :target')) return;
+      element.style.setProperty('--rv-enter-delay', (index % 2) * 55 + 'ms');
+      element.classList.add('rv-enter-pending');
+      observer.observe(element);
+    });
+    page.addEventListener('focusin', event => {
+      const pending = event.target.closest('.rv-enter-pending');
+      if (pending) { reveal(pending); observer.unobserve(pending); }
+    });
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return;
+      page.querySelectorAll('.rv-enter-pending').forEach(reveal);
+      observer.disconnect();
+      page.classList.remove('rv-motion');
+    });
   }
 })();
