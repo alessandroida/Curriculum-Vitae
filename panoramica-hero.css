@@ -213,18 +213,18 @@
   gap: clamp(28px, 4vw, 68px);
 }
 .overview-portrait {
-  width: 100%;
-  max-width: 670px;
+  width: 90%;
+  max-width: 603px;
   justify-self: end;
   margin: 0;
   padding: 0;
 }
 .overview-photo {
-  aspect-ratio: 1.06;
+  aspect-ratio: .954;
   max-height: 630px;
-  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
 }
-.overview-photo img { object-position: 50% 22%; }
+.overview-photo img { object-position: 50% 27%; }
 .overview-portrait figcaption {
   justify-content: flex-end;
   padding: 9px 0 0;
