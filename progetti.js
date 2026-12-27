@@ -214,3 +214,33 @@
   });
 })();
 
+
+/* Animate the project indicators once, keeping the final values available without JavaScript. */
+(() => {
+  const values = [...document.querySelectorAll('.pj-hero-kpis [data-pj-count]')];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!values.length || motion.matches || !('IntersectionObserver' in window)) return;
+  const finish = el => {
+    el.textContent = (el.dataset.prefix || '') + el.dataset.pjCount + (el.dataset.suffix || '');
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+      const target = Number(el.dataset.pjCount);
+      let start;
+      const tick = time => {
+        if (motion.matches) { finish(el); return; }
+        if (start === undefined) start = time;
+        const progress = Math.min((time - start) / 850, 1);
+        const value = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+        el.textContent = (el.dataset.prefix || '') + value + (el.dataset.suffix || '');
+        if (progress < 1) window.requestAnimationFrame(tick);
+        else finish(el);
+      };
+      window.requestAnimationFrame(tick);
+    });
+  }, { threshold: .35 });
+  values.forEach(el => observer.observe(el));
+})();
