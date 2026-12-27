@@ -17,6 +17,8 @@
     const showArea = index => {
       areas.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       groups.forEach((group, i) => { group.hidden = i !== index; });
+      const heading = explorer.querySelector('#cx-current-area');
+      if (heading) heading.textContent = 'Sezioni · ' + areas[index].querySelector('strong').textContent;
     };
     const activate = (index, focus = false) => {
       tabs.forEach((tab, i) => {
@@ -67,20 +69,26 @@
   }
 
 
-  // Anteprime configurabili in crm.html. In caso di errore rimane il segnaposto.
-  page.querySelectorAll('.cx-panel[data-image]').forEach(panel => {
-    const src = panel.dataset.image.trim();
-    const visual = panel.querySelector('.cx-panel-visual');
-    if (!src || !visual) return;
-    const image = new Image();
-    image.alt = panel.dataset.imageAlt || 'Schermata del CRM';
-    image.addEventListener('load', () => {
-      visual.replaceChildren(image);
-      visual.classList.add('has-image');
-      visual.removeAttribute('aria-hidden');
-    }, { once: true });
-    image.src = src;
-  });
+  const zoom = page.querySelector('.cx-zoom-dialog');
+  if (zoom && typeof zoom.showModal === 'function') {
+    const zoomImage = zoom.querySelector('[data-cx-zoom-image]');
+    const zoomTitle = zoom.querySelector('[data-cx-zoom-title]');
+    let trigger = null;
+    page.querySelectorAll('[data-cx-zoom]').forEach(button => button.addEventListener('click', () => {
+      const image = button.querySelector('img');
+      trigger = button;
+      zoomImage.src = image.currentSrc || image.src;
+      zoomImage.alt = image.alt;
+      zoomTitle.textContent = image.alt;
+      zoom.showModal();
+    }));
+    zoom.querySelector('[data-cx-zoom-close]').addEventListener('click', () => zoom.close());
+    zoom.addEventListener('click', event => { if (event.target === zoom) zoom.close(); });
+    zoom.addEventListener('close', () => {
+      zoomImage.removeAttribute('src');
+      if (trigger) trigger.focus({ preventScroll: true });
+    });
+  }
 
   const videoFrame = page.querySelector('[data-cx-video]');
   if (videoFrame && videoFrame.dataset.videoSrc.trim()) {
