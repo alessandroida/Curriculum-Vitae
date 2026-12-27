@@ -10,6 +10,7 @@
   if (explorer) {
     const tabs = [...explorer.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const select = explorer.querySelector('[data-cx-select]');
     const activate = (index, focus = false) => {
       tabs.forEach((tab, i) => {
         const selected = i === index;
@@ -22,15 +23,7 @@
       });
       if (panels[index]) panels[index].classList.add('is-entering');
       const tab = tabs[index];
-      const strip = tab.parentElement;
-      if (strip && strip.scrollWidth > strip.clientWidth) {
-        const tabRect = tab.getBoundingClientRect();
-        const stripRect = strip.getBoundingClientRect();
-        if (tabRect.left < stripRect.left || tabRect.right > stripRect.right) {
-          strip.scrollTo({ left: strip.scrollLeft + tabRect.left - stripRect.left - 4,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-        }
-      }
+      if (select) select.value = tab.getAttribute('aria-controls').replace('cx-panel-', '');
       if (focus) tab.focus({ preventScroll: true });
     };
     tabs.forEach((tab, index) => {
@@ -45,6 +38,10 @@
         event.preventDefault();
         activate(next, true);
       });
+    });
+    if (select) select.addEventListener('change', () => {
+      const index = tabs.findIndex(tab => tab.getAttribute('aria-controls') === 'cx-panel-' + select.value);
+      if (index >= 0) activate(index);
     });
     activate(0);
   }
