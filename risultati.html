@@ -13,7 +13,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link href="style.css?v=footer-center-2" rel="stylesheet">
-  <link href="risultati.css?v=2" rel="stylesheet">
+  <link href="risultati.css?v=results-2026-1" rel="stylesheet">
   <link href="mobile-nav.css?v=menu-motion-2" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
   <link href="site-refinements.css?v=4" rel="stylesheet">
@@ -80,14 +80,14 @@
           </div>
           <div class="rp-hero-panel">
             <div class="rp-panel-top"><span>Fatturato individuale</span><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
-            <div class="rp-hero-value">354.000 <span>€</span></div>
-            <p class="rp-panel-note">Previsione 2026</p>
-            <div class="rp-mini-bars" role="img" aria-label="Fatturato dal 2022 al 2026: 215.000, 351.000, 259.000, 163.697 e 354.000 euro previsti.">
-              <div><span style="--bar:60.7%"></span><small>2022</small></div>
-              <div><span style="--bar:99.2%"></span><small>2023</small></div>
-              <div><span style="--bar:73.2%"></span><small>2024</small></div>
-              <div><span style="--bar:46.2%"></span><small>2025</small></div>
-              <div class="rp-forecast-bar"><span style="--bar:100%"></span><small>2026*</small></div>
+            <div class="rp-hero-value">438.332,12 <span>€</span></div>
+            <p class="rp-panel-note">Consuntivo 2026 · +167,8% vs 2025</p>
+            <div class="rp-mini-bars" role="img" aria-label="Fatturato dal 2022 al 2026: 215.000, 351.000, 259.000, 163.697 e 438.332,12 euro.">
+              <div><span style="--bar:49.1%"></span><small>2022</small></div>
+              <div><span style="--bar:80.1%"></span><small>2023</small></div>
+              <div><span style="--bar:59.1%"></span><small>2024</small></div>
+              <div><span style="--bar:37.4%"></span><small>2025</small></div>
+              <div class="rp-latest-bar"><span style="--bar:100%"></span><small>2026</small></div>
             </div>
           </div>
         </div>
@@ -104,13 +104,14 @@
         <header class="rp-section-head">
           <p class="rp-eyebrow"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Andamento economico</p>
           <h2 id="rp-revenue-title">Fatturato generato</h2>
-          <p>Andamento annuale del fatturato individuale. Il dato del 2026 è una previsione.</p>
+          <p>Andamento annuale del fatturato individuale, con il consuntivo 2026 a confronto con il 2025.</p>
         </header>
         <article class="rp-card rp-feature">
           <div class="rp-card-head">
             <div><h3>Fatturato per anno</h3><p>Valori in euro, dal 2022 al 2026.</p></div>
-            <div class="rp-legend"><span><i class="rp-key"></i> Consuntivo</span><span><i class="rp-key rp-key-forecast"></i> Previsione</span></div>
+            <div class="rp-legend"><span><i class="rp-key"></i> Consuntivo</span></div>
           </div>
+          <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +167,8% <span>vs 2025</span></p>
           <div class="rp-chart rp-chart-wide"><canvas id="fatturatoChart" role="img" aria-label="Grafico del fatturato annuale. Dati disponibili con il pulsante Dettagli."></canvas></div>
           <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="fatturatoChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Fatturato per anno"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
         </article>
@@ -127,13 +128,15 @@
           <article class="rp-card">
             <div class="rp-card-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Clienti gestiti</h3><p>Portafoglio attivo per anno.</p></div></div>
-            <div class="rp-chart"><canvas id="clientiChart" role="img" aria-label="Grafico dei clienti gestiti per anno."></canvas></div>
+            <p class="rp-yoy rp-yoy-down"><i class="bi bi-arrow-down-right" aria-hidden="true"></i> −27,9% <span>vs 2025</span></p>
+          <div class="rp-chart"><canvas id="clientiChart" role="img" aria-label="Grafico dei clienti gestiti per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="clientiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Clienti gestiti"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card">
             <div class="rp-card-icon"><i class="bi bi-file-earmark-check" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Contratti chiusi</h3><p>Trattative concluse per anno.</p></div></div>
-            <div class="rp-chart"><canvas id="contrattiChart" role="img" aria-label="Grafico dei contratti chiusi per anno."></canvas></div>
+            <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +94,7% <span>vs 2025</span></p>
+          <div class="rp-chart"><canvas id="contrattiChart" role="img" aria-label="Grafico dei contratti chiusi per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="contrattiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Contratti chiusi"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card rp-review">
@@ -154,13 +157,14 @@
         </header>
         <div class="rp-grid rp-value-grid">
           <article class="rp-card">
-            <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale.</p></div></div>
+            <div class="rp-card-head"><div><h3>Incidenza sul fatturato</h3><p>Quota individuale sul totale aziendale. Il dato 2026 non è disponibile.</p></div></div>
             <div class="rp-chart rp-chart-tall"><canvas id="incidenzaChart" role="img" aria-label="Grafico dell'incidenza percentuale per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="incidenzaChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Incidenza sul fatturato"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
           <article class="rp-card">
             <div class="rp-card-head"><div><h3>Evoluzione del ticket medio</h3><p>Valore medio del singolo contratto in euro.</p></div></div>
-            <div class="rp-chart rp-chart-tall"><canvas id="ticketChart" role="img" aria-label="Grafico del ticket medio per anno."></canvas></div>
+            <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +37,2% <span>vs 2025</span></p>
+          <div class="rp-chart rp-chart-tall"><canvas id="ticketChart" role="img" aria-label="Grafico del ticket medio per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="ticketChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Ticket medio"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
         </div>
@@ -190,7 +194,7 @@
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="pagamentiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Modalità di incasso"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
         </div>
-        <p class="rp-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> I dati sono stime semplificate e arrotondate, riportate a scopo illustrativo. Non costituiscono comunicazioni ufficiali dell’azienda né garanzia di risultati futuri.</p>
+        <p class="rp-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> Le variazioni 2026 sono calcolate sui valori storici del 2025 riportati nei grafici. I dati precedenti al 2026 sono indicativi e arrotondati.</p>
       </div>
     </section>
   </main>
@@ -218,7 +222,8 @@
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=back-top-1"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="risultati.js?v=2"></script>
+  <script src="risultati.js?v=results-2026-1"></script>
 </body>
 </html>
+
 
