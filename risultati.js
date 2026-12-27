@@ -1,24 +1,26 @@
 (() => {
   'use strict';
-  const years = ['2022', '2023', '2024', '2025', '2026 (prev.)'];
+  const years = ['2022', '2023', '2024', '2025', '2026'];
   const palette = ['#003f5b', '#1895b2', '#71b9c9', '#d47151', '#9baeba'];
   const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const number = new Intl.NumberFormat('it-IT');
+  const decimalNumber = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const exactEuro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const metrics = {
-    fatturatoChart: { labels: years, values: [215000, 351000, 259000, 163697, 354000], unit: '€', format: v => euro.format(v) },
-    clientiChart: { labels: years, values: [77, 73, 67, 61, 65], unit: 'Clienti', format: v => number.format(v) },
-    contrattiChart: { labels: years, values: [80, 75, 69, 38, 49], unit: 'Contratti', format: v => number.format(v) },
-    incidenzaChart: { labels: ['2022', '2023', '2024', '2025', '2026'], values: [21, 27, 23, 20, 25], unit: 'Incidenza', format: v => v + '%' },
-    ticketChart: { labels: years, values: [5100, 4700, 3800, 4300, 7200], unit: '€', format: v => euro.format(v) },
+    fatturatoChart: { labels: years, values: [215000, 351000, 259000, 163697, 438332.12], unit: '€', format: v => exactEuro.format(v) },
+    clientiChart: { labels: years, values: [77, 73, 67, 61, 44], unit: 'Clienti', format: v => number.format(v) },
+    contrattiChart: { labels: years, values: [80, 75, 69, 38, 74], unit: 'Contratti', format: v => number.format(v) },
+    incidenzaChart: { labels: ['2022', '2023', '2024', '2025'], values: [21, 27, 23, 20], unit: 'Incidenza', format: v => v + '%' },
+    ticketChart: { labels: years, values: [5100, 4700, 3800, 4300, 5900], unit: '€', format: v => euro.format(v) },
     pagamentiChart: { labels: ['Alla firma', 'A 60 giorni', 'A 30 giorni', 'A 90 giorni', 'Altro'], values: [63, 23, 10, 2, 2], unit: 'Quota', format: v => v + '%' }
   };
 
   const descriptions = {
-    fatturatoChart: ['Fatturato per anno', 'Importi individuali in euro. Il 2026 è una previsione.'],
-    clientiChart: ['Clienti gestiti', 'Clienti attivi per anno. Il 2026 è una previsione.'],
-    contrattiChart: ['Contratti chiusi', 'Contratti conclusi per anno. Il 2026 è una previsione.'],
+    fatturatoChart: ['Fatturato per anno', 'Importi individuali in euro.'],
+    clientiChart: ['Clienti gestiti', 'Clienti attivi per anno.'],
+    contrattiChart: ['Contratti chiusi', 'Contratti conclusi per anno.'],
     incidenzaChart: ['Incidenza sul fatturato', 'Quota individuale sul fatturato aziendale, per anno.'],
-    ticketChart: ['Ticket medio', 'Valore medio del contratto in euro. Il 2026 è una previsione.'],
+    ticketChart: ['Ticket medio', 'Valore medio del contratto in euro.'],
     pagamentiChart: ['Modalità di incasso', 'Distribuzione percentuale dei termini di pagamento.']
   };
   const dialog = document.getElementById('rpDataDialog');
@@ -53,7 +55,6 @@
         track.setAttribute('aria-hidden', 'true');
         const fill = document.createElement('span');
         fill.style.width = (metric.values[index] / max * 100) + '%';
-        if (label.includes('prev.')) fill.className = 'rp-dialog-forecast';
         track.append(fill);
         name.append(text, track);
         const value = document.createElement('td');
@@ -105,14 +106,14 @@
     if (value && value.firstChild && value.firstChild.nodeType === Node.TEXT_NODE) {
       const valueText = value.firstChild;
       value.setAttribute('role', 'img');
-      value.setAttribute('aria-label', '354.000 euro');
+      value.setAttribute('aria-label', '438.332,12 euro');
       const start = performance.now();
       const count = now => {
         const progress = Math.min((now - start) / 850, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        valueText.nodeValue = number.format(Math.round(354000 * eased)) + ' ';
+        valueText.nodeValue = decimalNumber.format(438332.12 * eased) + ' ';
         if (progress < 1 && !motionPreference.matches) requestAnimationFrame(count);
-        else valueText.nodeValue = '354.000 ';
+        else valueText.nodeValue = '438.332,12 ';
       };
       requestAnimationFrame(count);
     }
@@ -191,7 +192,6 @@
       borderColor: color, backgroundColor: fill, borderWidth: 2.5,
       pointBackgroundColor: c => c.dataIndex === 4 ? '#d47151' : color,
       pointRadius: 4, pointHoverRadius: 6, pointBorderColor: '#fff', pointBorderWidth: 1.5,
-      segment: { borderDash: c => c.p1DataIndex === 4 ? [5, 5] : undefined, borderColor: c => c.p1DataIndex === 4 ? '#d47151' : color },
       ...extra
     };
   }
@@ -255,3 +255,4 @@
   distribution('incidenzaChart', 'polarArea', palette);
   distribution('pagamentiChart', 'doughnut', palette);
 })();
+

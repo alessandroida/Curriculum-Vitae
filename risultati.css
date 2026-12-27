@@ -67,7 +67,7 @@
   border-radius: 3px 3px 0 0; background: #65b5c7;
   transform-origin: bottom; animation: rp-grow .8s cubic-bezier(.22,1,.36,1) both;
 }
-.results-page .rp-mini-bars .rp-forecast-bar span { background: var(--cta); }
+.results-page .rp-mini-bars .rp-latest-bar span { background: var(--cta); }
 .results-page .rp-mini-bars small { color: #d3e6ed; font-size: .7rem; text-align: center; padding-bottom: 5px; }
 @keyframes rp-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .results-page .rp-jump { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid rgba(202,235,241,.25); }
@@ -269,3 +269,13 @@ html:has(.results-page) { scrollbar-gutter: stable; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .results-page .rp-card:hover { box-shadow: 0 15px 34px rgba(0,35,50,.09); }
 }
+
+
+.results-page .rp-yoy {
+  display: inline-flex; align-items: center; gap: 5px; margin: -4px 0 16px;
+  padding: 5px 9px; border-radius: 5px; background: #e4f2eb; color: #246548;
+  font-size: .82rem; font-weight: 700;
+}
+.results-page .rp-yoy span { font-weight: 400; }
+.results-page .rp-yoy-down { background: #f9e9e4; color: #93452e; }
+.results-page .rp-hero-value { font-size: clamp(1.8rem, 3.6vw, 3.5rem); }
