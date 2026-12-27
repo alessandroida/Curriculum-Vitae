@@ -162,6 +162,55 @@ document.addEventListener('DOMContentLoaded', () => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const mobilePrev = evoHub.querySelector('[data-evo-prev]');
         const mobileNext = evoHub.querySelector('[data-evo-next]');
+        const pauseBtn = document.getElementById('evoPauseBtn');
+        const autoDelay = 6500;
+        let autoTimer, inView = !('IntersectionObserver' in window);
+        let paused = reducedMotion.matches, keyboardFocus = false;
+
+        function scheduleAuto() {
+            clearTimeout(autoTimer);
+            if (!paused && inView && !document.hidden && !keyboardFocus) {
+                autoTimer = setTimeout(() => renderEvolution(currentIdx + 1), autoDelay);
+            }
+        }
+        function syncPause() {
+            if (!pauseBtn) return;
+            pauseBtn.setAttribute('aria-pressed', String(paused));
+            pauseBtn.setAttribute('aria-label', paused ? 'Riprendi lo scorrimento automatico' : 'Metti in pausa lo scorrimento automatico');
+            const icon = pauseBtn.querySelector('i');
+            if (icon) icon.className = 'bi ' + (paused ? 'bi-play-fill' : 'bi-pause-fill');
+            stageTitle.setAttribute('aria-live', paused ? 'polite' : 'off');
+        }
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', () => {
+                paused = !paused;
+                syncPause();
+                scheduleAuto();
+            });
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    inView = entries[0].isIntersecting;
+                    scheduleAuto();
+                }, { threshold: .12 });
+                observer.observe(evoHub);
+            }
+            document.addEventListener('visibilitychange', scheduleAuto);
+            evoHub.addEventListener('focusin', event => {
+                keyboardFocus = event.target.matches(':focus-visible');
+                scheduleAuto();
+            });
+            evoHub.addEventListener('focusout', event => {
+                keyboardFocus = !!event.relatedTarget && evoHub.contains(event.relatedTarget) && event.relatedTarget.matches(':focus-visible');
+                scheduleAuto();
+            });
+            reducedMotion.addEventListener('change', () => {
+                if (reducedMotion.matches) paused = true;
+                syncPause();
+                scheduleAuto();
+            });
+            syncPause();
+            scheduleAuto();
+        }
 
         function renderEvolution(index) {
             currentIdx = (index + evoData.length) % evoData.length;
@@ -189,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             if (reducedMotion.matches) update();
             else switchTimer = setTimeout(update, 160);
+            scheduleAuto();
         }
 
         tabs.forEach((tab, i) => {
