@@ -75,7 +75,7 @@
 /* La cornice è separata dalla fotografia. Nessuna maschera copre il ritratto. */
 .overview-portrait {
   position: relative;
-  width: min(100%, 470px);
+  width: min(100%, 425px);
   min-width: 0;
   margin: 0 0 0 auto;
   padding: 14px 14px 0 0;
@@ -181,7 +181,7 @@
   .overview-copy h1 span { display: inline; }
   .overview-badge { margin-bottom: 16px; }
   .overview-lead { margin: 16px 0 20px; font-size: 1rem; line-height: 1.55; }
-  .overview-portrait { width: min(100%, 420px); margin-inline: auto; }
+  .overview-portrait { width: min(92%, 380px); margin-inline: auto; }
   .overview-metrics { margin-top: 26px; }
   .overview-metric, .overview-metric:first-child { display: block; padding: 14px 10px; }
   .overview-metric:first-child { padding-left: 0; }
