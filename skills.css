@@ -589,3 +589,21 @@
   .skills-editorial .sp-jump-nav a:nth-child(4) { border-right: 0; }
   .skills-editorial .sp-jump-nav a:last-child { grid-column: 1 / -1; padding-left: 0; }
 }
+
+/* Entrance of the Skills hero */
+@media (prefers-reduced-motion: no-preference) {
+  .skills-editorial .sp-hero-copy > *,
+  .skills-editorial .sp-hero .sp-map,
+  .skills-editorial .sp-hero .sp-jump-nav {
+    animation: sp-hero-enter .7s cubic-bezier(.22,1,.36,1) both;
+  }
+  .skills-editorial .sp-hero-copy > :nth-child(2) { animation-delay: .07s; }
+  .skills-editorial .sp-hero-copy > :nth-child(3) { animation-delay: .14s; }
+  .skills-editorial .sp-hero-copy > :nth-child(4) { animation-delay: .21s; }
+  .skills-editorial .sp-hero .sp-map { animation-delay: .14s; }
+  .skills-editorial .sp-hero .sp-jump-nav { animation-delay: .24s; }
+  @keyframes sp-hero-enter {
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
