@@ -33,9 +33,13 @@ jobs:
           mkdir -p _site/dev
           rsync -a --exclude='.git' --exclude='.github' --exclude='dev' production/ _site/
           rsync -a --exclude='.git' --exclude='.github' preview/ _site/dev/
+          python3 preview/.github/scripts/build-clean-routes.py _site/dev
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/dev/index.html
+          test -f _site/dev/progetti/index.html
+          test -f _site/dev/risultati/index.html
+          test -f _site/dev/crm/index.html
           test -f _site/dev/progetti.html
           test -f _site/dev/videos/vocalspace.mp4
           test -f _site/dev/images/projects/crm-custom.webp

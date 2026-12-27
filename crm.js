@@ -11,6 +11,12 @@
     const tabs = [...explorer.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
     const select = explorer.querySelector('[data-cx-select]');
+    const areas = [...explorer.querySelectorAll('[data-cx-area]')];
+    const groups = [...explorer.querySelectorAll('[data-cx-group]')];
+    const showArea = index => {
+      areas.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      groups.forEach((group, i) => { group.hidden = i !== index; });
+    };
     const activate = (index, focus = false) => {
       tabs.forEach((tab, i) => {
         const selected = i === index;
@@ -23,17 +29,26 @@
       });
       if (panels[index]) panels[index].classList.add('is-entering');
       const tab = tabs[index];
+      const group = tab.closest('[data-cx-group]');
+      if (group) showArea(Number(group.dataset.cxGroup));
       if (select) select.value = tab.getAttribute('aria-controls').replace('cx-panel-', '');
       if (focus) tab.focus({ preventScroll: true });
     };
+    areas.forEach((button, index) => button.addEventListener('click', () => {
+      const firstTab = groups[index]?.querySelector('[role="tab"]');
+      const tabIndex = tabs.indexOf(firstTab);
+      if (tabIndex >= 0) activate(tabIndex);
+    }));
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activate(index));
       tab.addEventListener('keydown', event => {
         let next;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length;
-        else if (event.key === 'Home') next = 0;
-        else if (event.key === 'End') next = tabs.length - 1;
+        const visible = tabs.filter(item => item.closest('[data-cx-group]') === tab.closest('[data-cx-group]'));
+        const position = visible.indexOf(tab);
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs.indexOf(visible[(position + 1) % visible.length]);
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs.indexOf(visible[(position + visible.length - 1) % visible.length]);
+        else if (event.key === 'Home') next = tabs.indexOf(visible[0]);
+        else if (event.key === 'End') next = tabs.indexOf(visible[visible.length - 1]);
         else return;
         event.preventDefault();
         activate(next, true);
