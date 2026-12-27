@@ -234,3 +234,75 @@
     box-shadow: 0 14px 32px rgba(0,45,65,.11);
   }
 }
+
+/* Panoramica: project details and contact actions */
+.home-page .pb-detail-link {
+  position: relative; z-index: 1; align-self: flex-end; margin-top: auto;
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 0 0 8px;
+  color: var(--second-dark); font-size: .88rem; font-weight: 700; text-decoration: none;
+}
+.home-page .pb-detail-link:hover { color: var(--main); text-decoration: underline; }
+.home-page .pb-detail-link i { transition: transform .2s ease; }
+.home-page .pb-detail-link:hover i, .home-page .pb-detail-link:focus-visible i { transform: translate(2px,-2px); }
+.home-page .cv-placeholder:disabled {
+  background: var(--cta); color: #fff; opacity: 1; cursor: not-allowed; transform: none;
+}
+.home-page .contact-refined-copy .cv-status {
+  margin: 8px 0 0; color: var(--text-secondary); font-size: .78rem;
+}
+.home-page .evo-pause-btn { flex: 0 0 auto; }
+
+/* Hover feedback on informational cards and the startup accordion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-page .about-panel, .home-page.reveal-ready .about-panel {
+    transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1),
+      translate .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .home-page .about-panel:hover {
+    translate: 0 -4px; border-color: #9dc5ce; box-shadow: 0 12px 28px rgba(0,45,65,.1);
+  }
+  .home-page .flow-chips span {
+    transition: translate .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .home-page .flow-chips span:hover {
+    translate: 0 -3px; border-color: #9dc5ce; background-color: #f0f8f9;
+  }
+  .home-page .startup-accordion .accordion-button::after {
+    transition: transform .2s ease, translate .2s ease;
+  }
+  .home-page .startup-accordion .accordion-button:hover::after,
+  .home-page .startup-accordion .accordion-button:focus-visible::after { translate: 0 3px; }
+  .home-page .startup-accordion .accordion-button:not(.collapsed):hover::after,
+  .home-page .startup-accordion .accordion-button:not(.collapsed):focus-visible::after { translate: 0 -3px; }
+}
+
+/* The featured project appears with the hero. */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  .projects-page .pj-feature { animation: pj-feature-enter .65s cubic-bezier(.22,1,.36,1) both; }
+  .projects-page .pj-feature-flow { animation: pj-feature-enter .55s .14s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes pj-feature-enter {
+    from { opacity: 0; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+/* Review sections, panels and individual testimonials */
+.reviews-page .rv-entered { animation: rv-section-enter .55s var(--rv-enter-delay,0ms) cubic-bezier(.22,1,.36,1) backwards; }
+.reviews-page .rv-enter-pending { opacity: 0; translate: 0 16px; }
+@keyframes rv-section-enter {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reviews-page :is(.rv-value-quote, .rv-private-quote, .rv-show-quote, .rv-panel .rv-quote) {
+    transition: translate .22s ease, box-shadow .22s ease;
+  }
+  .reviews-page :is(.rv-value-quote, .rv-private-quote, .rv-show-quote, .rv-panel .rv-quote):hover {
+    translate: 0 -3px; box-shadow: 0 12px 28px rgba(0,35,50,.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-page .rv-enter-pending { opacity: 1; translate: none; }
+  .reviews-page .rv-entered { animation: none; }
+  .home-page .pb-detail-link i { transition: none; }
+}
