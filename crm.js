@@ -39,7 +39,67 @@
     activate(0);
   }
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  // Anteprime configurabili in crm.html. In caso di errore rimane lo schema.
+  page.querySelectorAll('.cx-panel[data-image]').forEach(panel => {
+    const src = panel.dataset.image.trim();
+    const visual = panel.querySelector('.cx-panel-visual');
+    if (!src || !visual) return;
+    const image = new Image();
+    image.alt = panel.dataset.imageAlt || 'Schermata del CRM';
+    image.addEventListener('load', () => {
+      visual.replaceChildren(image);
+      visual.classList.add('has-image');
+      visual.removeAttribute('aria-hidden');
+    }, { once: true });
+    image.src = src;
+  });
+
+  const videoFrame = page.querySelector('[data-cx-video]');
+  if (videoFrame && videoFrame.dataset.videoSrc.trim()) {
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.setAttribute('aria-label', 'Video dimostrativo del CRM');
+    if (videoFrame.dataset.videoPoster.trim()) video.poster = videoFrame.dataset.videoPoster.trim();
+    const placeholder = videoFrame.querySelector('.cx-video-placeholder');
+    video.addEventListener('error', () => {
+      video.remove();
+      if (placeholder) {
+        placeholder.querySelector('p').textContent = 'Il video non è al momento disponibile.';
+        videoFrame.append(placeholder);
+      }
+    }, { once: true });
+    if (placeholder) placeholder.remove();
+    video.src = videoFrame.dataset.videoSrc.trim();
+    videoFrame.append(video);
+  }
+
+  const counters = [...page.querySelectorAll('[data-cx-count]')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const countUp = node => {
+    const target = Number(node.dataset.cxCount);
+    const suffix = node.dataset.suffix || '';
+    const start = performance.now();
+    const frame = now => {
+      const t = Math.min(1, (now - start) / 850);
+      node.textContent = Math.round(target * (1 - Math.pow(1 - t, 3))) + suffix;
+      if (t < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+  if (!reduced && 'IntersectionObserver' in window) {
+    const countObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        countUp(entry.target);
+        countObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+    counters.forEach(node => countObserver.observe(node));
+  }
+  if (reduced || !('IntersectionObserver' in window)) return;
   const items = [...page.querySelectorAll('[data-cx-reveal]')];
   const show = item => item.classList.remove('cx-pending');
   const observer = new IntersectionObserver(entries => {
