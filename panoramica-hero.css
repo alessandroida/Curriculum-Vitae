@@ -204,7 +204,7 @@
 }
 .home-page .overview-copy h1 span { display: inline; }
 
-/* Hero compatta: ritratto integrato nel layout. */
+/* Hero Panoramica: ritratto verticale integrato nel layout. */
 .home-page .overview-hero {
   padding: clamp(108px, 8vw, 124px) 0 clamp(26px, 2.8vw, 42px);
 }
@@ -220,11 +220,11 @@
   padding: 0;
 }
 .overview-photo {
-  aspect-ratio: 1.4;
-  max-height: 460px;
+  aspect-ratio: 1.06;
+  max-height: 630px;
   clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
 }
-.overview-photo img { object-position: 50% 10%; }
+.overview-photo img { object-position: 50% 22%; }
 .overview-portrait figcaption {
   justify-content: flex-end;
   padding: 9px 0 0;
