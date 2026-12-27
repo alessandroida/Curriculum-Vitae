@@ -6,68 +6,46 @@
   const year = page.querySelector('#crm-year');
   if (year) year.textContent = new Date().getFullYear();
 
-  const explorer = page.querySelector('[data-cx-explorer]');
-  if (explorer) {
-    const tabs = [...explorer.querySelectorAll('[role="tab"]')];
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    const select = explorer.querySelector('[data-cx-select]');
-    const areas = [...explorer.querySelectorAll('[data-cx-area]')];
-    const groups = [...explorer.querySelectorAll('[data-cx-group]')];
-    const lastByArea = new Map();
+  const library = page.querySelector('[data-cx-library]');
+  if (library) {
+    const areas = [...library.querySelectorAll('[data-library-area]')];
+    const sections = [...library.querySelectorAll('[data-library-section]')];
+    const views = [...library.querySelectorAll('[data-library-view]')];
+    const areaSelect = library.querySelector('[data-library-area-select]');
+    const sectionSelect = library.querySelector('[data-library-section-select]');
+    const lastSection = new Map();
+    const groupSections = index => [...library.querySelector('#cx-library-group-' + index).querySelectorAll('[data-library-section]')];
+    const showSection = (id, area) => {
+      if (!views.some(view => view.dataset.libraryView === id)) return;
+      lastSection.set(area, id);
+      areas.forEach((button, index) => {
+        button.setAttribute('aria-expanded', String(index === area));
+        library.querySelector('#cx-library-group-' + index).hidden = index !== area;
+      });
+      sections.forEach(button => button.setAttribute('aria-current', String(button.dataset.librarySection === id)));
+      views.forEach(view => { view.hidden = view.dataset.libraryView !== id; });
+      areaSelect.value = String(area);
+      sectionSelect.replaceChildren(...groupSections(area).map(button => {
+        const option = document.createElement('option');
+        option.value = button.dataset.librarySection;
+        option.textContent = button.textContent.trim();
+        return option;
+      }));
+      sectionSelect.value = id;
+    };
     const showArea = index => {
-      areas.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      groups.forEach((group, i) => { group.hidden = i !== index; });
-      const heading = explorer.querySelector('#cx-current-area');
-      if (heading) heading.textContent = 'Sezioni · ' + areas[index].querySelector('strong').textContent;
+      const first = groupSections(index)[0];
+      if (first) showSection(lastSection.get(index) || first.dataset.librarySection, index);
     };
-    const activate = (index, focus = false) => {
-      tabs.forEach((tab, i) => {
-        const selected = i === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        if (panels[i]) {
-          panels[i].hidden = !selected;
-          panels[i].classList.remove('is-entering');
-        }
-      });
-      if (panels[index]) panels[index].classList.add('is-entering');
-      const tab = tabs[index];
-      const group = tab.closest('[data-cx-group]');
-      if (group) {
-        const area = Number(group.dataset.cxGroup);
-        lastByArea.set(area, index);
-        showArea(area);
-      }
-      if (select) select.value = tab.getAttribute('aria-controls').replace('cx-panel-', '');
-      if (focus) tab.focus({ preventScroll: true });
-    };
-    areas.forEach((button, index) => button.addEventListener('click', () => {
-      const firstTab = groups[index]?.querySelector('[role="tab"]');
-      const tabIndex = lastByArea.get(index) ?? tabs.indexOf(firstTab);
-      if (tabIndex >= 0) activate(tabIndex);
+    areas.forEach((button, index) => button.addEventListener('click', () => showArea(index)));
+    sections.forEach(button => button.addEventListener('click', () => {
+      const area = Number(button.closest('.cx-library-group').querySelector('[data-library-area]').dataset.libraryArea);
+      showSection(button.dataset.librarySection, area);
     }));
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(index));
-      tab.addEventListener('keydown', event => {
-        let next;
-        const visible = tabs.filter(item => item.closest('[data-cx-group]') === tab.closest('[data-cx-group]'));
-        const position = visible.indexOf(tab);
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs.indexOf(visible[(position + 1) % visible.length]);
-        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs.indexOf(visible[(position + visible.length - 1) % visible.length]);
-        else if (event.key === 'Home') next = tabs.indexOf(visible[0]);
-        else if (event.key === 'End') next = tabs.indexOf(visible[visible.length - 1]);
-        else return;
-        event.preventDefault();
-        activate(next, true);
-      });
-    });
-    if (select) select.addEventListener('change', () => {
-      const index = tabs.findIndex(tab => tab.getAttribute('aria-controls') === 'cx-panel-' + select.value);
-      if (index >= 0) activate(index);
-    });
-    activate(0);
+    areaSelect.addEventListener('change', () => showArea(Number(areaSelect.value)));
+    sectionSelect.addEventListener('change', () => showSection(sectionSelect.value, Number(areaSelect.value)));
+    showArea(0);
   }
-
 
   const zoom = page.querySelector('.cx-zoom-dialog');
   if (zoom && typeof zoom.showModal === 'function') {
