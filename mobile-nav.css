@@ -231,3 +231,12 @@ html.mobile-nav-open { overflow: hidden; }
         to { opacity: 1; }
     }
 }
+
+/* Collegamento alla home nell’intestazione mobile */
+.mobile-sidebar a.msb-brand {
+  color:inherit; text-decoration:none; border-radius:6px;
+}
+.mobile-sidebar a.msb-brand:focus-visible { outline:2px solid #168ba1; outline-offset:4px; }
+@media (hover:hover) {
+  .mobile-sidebar a.msb-brand:hover .msb-brand-name { color:#16778b; }
+}
