@@ -21,7 +21,17 @@
         }
       });
       if (panels[index]) panels[index].classList.add('is-entering');
-      if (focus) tabs[index].focus();
+      const tab = tabs[index];
+      const strip = tab.parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth) {
+        const tabRect = tab.getBoundingClientRect();
+        const stripRect = strip.getBoundingClientRect();
+        if (tabRect.left < stripRect.left || tabRect.right > stripRect.right) {
+          strip.scrollTo({ left: strip.scrollLeft + tabRect.left - stripRect.left - 4,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        }
+      }
+      if (focus) tab.focus({ preventScroll: true });
     };
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activate(index));
@@ -40,7 +50,7 @@
   }
 
 
-  // Anteprime configurabili in crm.html. In caso di errore rimane lo schema.
+  // Anteprime configurabili in crm.html. In caso di errore rimane il segnaposto.
   page.querySelectorAll('.cx-panel[data-image]').forEach(panel => {
     const src = panel.dataset.image.trim();
     const visual = panel.querySelector('.cx-panel-visual');
