@@ -36,6 +36,10 @@ jobs:
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/dev/index.html
+          test -f _site/dev/progetti.html
+          test -f _site/dev/videos/vocalspace.mp4
+          test -f _site/dev/images/projects/crm-custom.webp
+          test -f _site/dev/startup-video.css
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -51,3 +55,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

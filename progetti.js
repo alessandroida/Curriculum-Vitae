@@ -11,6 +11,7 @@
   const parts = dialog?.querySelector('.pj-dialog-parts');
   const crmLink = dialog?.querySelector("#pj-crm-link");
   const placeholder = dialog?.querySelector('.pj-media-placeholder');
+  const imageZoom = dialog?.querySelector('.pj-image-zoom');
   let opener = null;
   let backdropPressed = false;
 
@@ -55,9 +56,25 @@
         image.alt = card.dataset.imageAlt || 'Immagine del progetto ' + title.textContent;
         oldImage.replaceWith(image);
         placeholder.hidden = false;
+        if (imageZoom) {
+          imageZoom.hidden = true;
+          imageZoom.removeAttribute('href');
+        }
         if (card.dataset.image) {
-          image.addEventListener('load', () => { image.hidden = false; placeholder.hidden = true; }, { once: true });
-          image.addEventListener('error', () => { image.hidden = true; placeholder.hidden = false; }, { once: true });
+          image.addEventListener('load', () => {
+            if (!image.isConnected) return;
+            image.hidden = false;
+            placeholder.hidden = true;
+            if (imageZoom) {
+              imageZoom.href = card.dataset.image;
+              imageZoom.hidden = false;
+            }
+          }, { once: true });
+          image.addEventListener('error', () => {
+            if (!image.isConnected) return;
+            image.hidden = true;
+            placeholder.hidden = false;
+          }, { once: true });
           image.src = card.dataset.image;
         }
         try {
@@ -196,3 +213,4 @@
     observer.disconnect();
   });
 })();
+
