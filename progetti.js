@@ -161,3 +161,38 @@
     });
   }
 })();
+
+/* Reveal project sections as they enter the viewport. */
+(() => {
+  'use strict';
+  const page = document.querySelector('.projects-page');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!page || motion.matches || !('IntersectionObserver' in window)) return;
+  const targets = [...page.querySelectorAll('.pj-section-head, .pj-case, .pj-step, .pj-contact-panel')];
+  const reveal = element => {
+    element.classList.remove('pj-reveal-pending');
+    element.classList.add('pj-reveal-visible');
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px 24px 0px' });
+  targets.forEach(element => {
+    if (element.getBoundingClientRect().top < window.innerHeight || element.matches(':target')) return;
+    element.classList.add('pj-reveal-pending');
+    observer.observe(element);
+  });
+  const revealFocused = event => {
+    const pending = event.target.closest('.pj-reveal-pending');
+    if (pending) { reveal(pending); observer.unobserve(pending); }
+  };
+  page.addEventListener('focusin', revealFocused);
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    page.querySelectorAll('.pj-reveal-pending').forEach(reveal);
+    observer.disconnect();
+  });
+})();
