@@ -164,12 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const mobileNext = evoHub.querySelector('[data-evo-next]');
         const pauseBtn = document.getElementById('evoPauseBtn');
         const autoDelay = 6500;
+        const mobileViewport = window.matchMedia('(max-width: 767.98px)');
         let autoTimer, inView = !('IntersectionObserver' in window);
         let paused = reducedMotion.matches, keyboardFocus = false;
 
         function scheduleAuto() {
             clearTimeout(autoTimer);
-            if (!paused && inView && !document.hidden && !keyboardFocus) {
+            if (!mobileViewport.matches && !paused && inView && !document.hidden && !keyboardFocus) {
                 autoTimer = setTimeout(() => renderEvolution(currentIdx + 1), autoDelay);
             }
         }
@@ -195,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.observe(evoHub);
             }
             document.addEventListener('visibilitychange', scheduleAuto);
+            mobileViewport.addEventListener('change', scheduleAuto);
             evoHub.addEventListener('focusin', event => {
                 keyboardFocus = event.target.matches(':focus-visible');
                 scheduleAuto();
