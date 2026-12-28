@@ -536,3 +536,23 @@
 @media (max-width: 575px) {
   .reviews-page .rv-contact-inner { align-items: flex-start; }
 }
+
+
+/* Reveal sections as they enter the viewport. Content remains visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .reviews-page.rv-motion .rv-enter-pending {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  .reviews-page.rv-motion .rv-entered {
+    animation: rv-section-enter .7s cubic-bezier(.22,1,.36,1) var(--rv-enter-delay, 0ms) both;
+  }
+  .reviews-page.rv-motion .rv-enter-pending:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes rv-section-enter {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
