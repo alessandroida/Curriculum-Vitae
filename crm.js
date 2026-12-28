@@ -6,6 +6,39 @@
   const year = page.querySelector('#crm-year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // Fit complete badges to the screenshot, keeping the most important first.
+  let fitFrame = 0;
+  const fitBadges = () => {
+    fitFrame = 0;
+    page.querySelectorAll('.cx-view:not([hidden])').forEach(view => {
+      const screen = view.querySelector('.cx-screen');
+      const chips = view.querySelector('.cx-feature-chips');
+      if (!screen || !chips) return;
+      const badges = [...chips.children];
+      badges.forEach(badge => { badge.hidden = false; });
+      chips.classList.add('is-fitted');
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        badges.forEach((badge, index) => { badge.hidden = index >= 6; });
+        return;
+      }
+      const bottom = screen.getBoundingClientRect().bottom;
+      if (!screen.getBoundingClientRect().height) return;
+      badges.forEach(badge => {
+        if (badge.getBoundingClientRect().bottom > bottom + 1) badge.hidden = true;
+      });
+    });
+  };
+  function scheduleBadgeFit() {
+    if (!fitFrame) fitFrame = requestAnimationFrame(fitBadges);
+  }
+  window.addEventListener('resize', scheduleBadgeFit, { passive: true });
+  page.querySelectorAll('.cx-screen img').forEach(img => img.addEventListener('load', scheduleBadgeFit));
+  if ('ResizeObserver' in window) {
+    const screenObserver = new ResizeObserver(scheduleBadgeFit);
+    page.querySelectorAll('.cx-screen').forEach(screen => screenObserver.observe(screen));
+  }
+  scheduleBadgeFit();
+
   const library = page.querySelector('[data-cx-library]');
   if (library) {
     const areas = [...library.querySelectorAll('[data-library-area]')];
@@ -50,6 +83,7 @@
       const reveal = () => {
         if (currentRevision !== revision) return;
         views.forEach(view => { view.hidden = view !== next; });
+        scheduleBadgeFit();
         if (animate && !reduced.matches && next.animate) {
           viewAnimation = next.animate([
             { opacity: 0, transform: 'translateY(12px)' },
@@ -111,7 +145,7 @@
     const video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.setAttribute('aria-label', 'Video dimostrativo del CRM');
     if (videoFrame.dataset.videoPoster.trim()) video.poster = videoFrame.dataset.videoPoster.trim();
     const placeholder = videoFrame.querySelector('.cx-video-placeholder');
