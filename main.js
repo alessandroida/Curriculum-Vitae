@@ -503,33 +503,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Shared profile PDF panel */
 (() => {
-  const initProfilePanel = () => {
+  const init = () => {
     const key = 'profile-pdf-dismissed';
     try { if (sessionStorage.getItem(key)) return; } catch (_) {}
     if (document.getElementById('profilePdfPanel')) return;
-    const mobile = window.matchMedia('(max-width: 767.98px)');
     const panel = document.createElement('aside');
     panel.id = 'profilePdfPanel';
     panel.className = 'profile-pdf';
-    panel.setAttribute('aria-label', 'Profilo professionale in PDF');
+    panel.setAttribute('aria-label', 'Spin off PDF');
     panel.innerHTML = `
-      <button type="button" class="profile-pdf-toggle" aria-expanded="false" aria-controls="profilePdfContent">
-        <span class="profile-pdf-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
-        <span>Profilo PDF</span><i class="bi bi-chevron-up profile-pdf-chevron" aria-hidden="true"></i>
-      </button>
-      <button type="button" class="profile-pdf-close" aria-label="Chiudi il pannello PDF"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-      <div id="profilePdfContent" class="profile-pdf-content">
-        <div class="profile-pdf-heading">
-          <span class="profile-pdf-art" aria-hidden="true"><i class="bi bi-file-earmark-text"></i><b>PDF</b></span>
-          <div><span class="profile-pdf-eyebrow">Profilo professionale</span><strong>Il mio percorso in PDF</strong></div>
+      <div class="profile-pdf-bar">
+        <button type="button" class="profile-pdf-toggle" aria-expanded="false" aria-controls="profilePdfContent">
+          <span class="profile-pdf-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i><b><i class="bi bi-download"></i></b></span>
+          <span>Spin off PDF</span>
+        </button>
+        <button type="button" class="profile-pdf-close" aria-label="Chiudi il pannello PDF"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </div>
+      <div id="profilePdfContent" class="profile-pdf-content" inert aria-hidden="true">
+        <div class="profile-pdf-inner">
+          <p>Il mio portfolio, in formato PDF</p>
+          <button type="button" class="profile-pdf-action">Scarica lo spin off <i class="bi bi-download" aria-hidden="true"></i></button>
+          <div class="profile-pdf-confirm" hidden>
+            <p>Vuoi scaricare il PDF del percorso professionale?</p>
+            <div><button type="button" class="profile-pdf-accept">Conferma</button><button type="button" class="profile-pdf-cancel">Annulla</button></div>
+          </div>
+          <p class="profile-pdf-status" role="status" hidden></p>
         </div>
-        <p>Una versione da conservare e consultare quando vuoi.</p>
-        <button type="button" class="profile-pdf-action">Scarica lo spin-off <i class="bi bi-arrow-down-right" aria-hidden="true"></i></button>
-        <div class="profile-pdf-confirm" hidden>
-          <p>Vuoi scaricare il PDF del percorso professionale?</p>
-          <div><button type="button" class="profile-pdf-accept">Conferma</button><button type="button" class="profile-pdf-cancel">Annulla</button></div>
-        </div>
-        <p class="profile-pdf-status" role="status" hidden></p>
       </div>`;
     document.body.append(panel);
     const toggle = panel.querySelector('.profile-pdf-toggle');
@@ -537,48 +536,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const action = panel.querySelector('.profile-pdf-action');
     const confirm = panel.querySelector('.profile-pdf-confirm');
     const status = panel.querySelector('.profile-pdf-status');
-    const reset = () => {
-      confirm.hidden = true;
-      status.hidden = true;
-      action.hidden = false;
-    };
+    const reset = () => { confirm.hidden = true; status.hidden = true; action.hidden = false; };
     const expand = open => {
       toggle.setAttribute('aria-expanded', String(open));
-      content.hidden = !open;
+      content.inert = !open;
+      content.setAttribute('aria-hidden', String(!open));
       panel.classList.toggle('is-open', open);
       if (!open) reset();
     };
-    expand(!mobile.matches);
-    toggle.addEventListener('click', () => expand(content.hidden));
-    mobile.addEventListener('change', () => expand(!mobile.matches));
+    toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
     panel.querySelector('.profile-pdf-close').addEventListener('click', () => {
       try { sessionStorage.setItem(key, '1'); } catch (_) {}
-      panel.remove();
+      panel.classList.add('is-dismissed');
+      panel.inert = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) panel.remove();
+      else setTimeout(() => panel.remove(), 220);
     });
     action.addEventListener('click', () => {
-      action.hidden = true;
-      status.hidden = true;
-      confirm.hidden = false;
+      action.hidden = true; status.hidden = true; confirm.hidden = false;
       panel.querySelector('.profile-pdf-accept').focus();
     });
-    panel.querySelector('.profile-pdf-cancel').addEventListener('click', () => {
-      reset();
-      action.focus();
-    });
+    panel.querySelector('.profile-pdf-cancel').addEventListener('click', () => { reset(); action.focus(); });
     panel.querySelector('.profile-pdf-accept').addEventListener('click', () => {
-      confirm.hidden = true;
-      status.textContent = 'Il PDF sarà disponibile prossimamente.';
-      status.hidden = false;
-      action.hidden = false;
-      action.focus();
+      confirm.hidden = true; status.textContent = 'Il PDF sarà disponibile prossimamente.';
+      status.hidden = false; action.hidden = false; action.focus();
     });
     panel.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !content.hidden) {
-        if (!confirm.hidden) { reset(); action.focus(); }
-        else if (mobile.matches) { expand(false); toggle.focus(); }
-      }
+      if (event.key !== 'Escape') return;
+      if (!confirm.hidden) { reset(); action.focus(); }
+      else { expand(false); toggle.focus(); }
     });
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initProfilePanel, { once: true });
-  else initProfilePanel();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();

@@ -11,40 +11,78 @@
     const areas = [...library.querySelectorAll('[data-library-area]')];
     const sections = [...library.querySelectorAll('[data-library-section]')];
     const views = [...library.querySelectorAll('[data-library-view]')];
-    const areaSelect = library.querySelector('[data-library-area-select]');
-    const sectionSelect = library.querySelector('[data-library-section-select]');
+    const groups = areas.map(button => document.getElementById(button.getAttribute('aria-controls')));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const groupAnimations = new Map();
     const lastSection = new Map();
-    const groupSections = index => [...library.querySelector('#cx-library-group-' + index).querySelectorAll('[data-library-section]')];
-    const showSection = (id, area) => {
-      if (!views.some(view => view.dataset.libraryView === id)) return;
+    let openArea = 0, selected = views[0]?.dataset.libraryView, viewAnimation, revision = 0;
+
+    const setGroup = (index, open, animate = true) => {
+      const group = groups[index];
+      const old = groupAnimations.get(index);
+      if (old) { old.cancel(); groupAnimations.delete(index); }
+      areas[index].setAttribute('aria-expanded', String(open));
+      if (!animate || reduced.matches || !group.animate) { group.hidden = !open; return; }
+      const start = group.hidden ? 0 : group.getBoundingClientRect().height;
+      group.hidden = false;
+      const end = open ? group.scrollHeight : 0;
+      const motion = group.animate([
+        { height: start + 'px', opacity: open ? .4 : 1, overflow: 'hidden' },
+        { height: end + 'px', opacity: open ? 1 : 0, overflow: 'hidden' }
+      ], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
+      groupAnimations.set(index, motion);
+      motion.finished.then(() => {
+        if (groupAnimations.get(index) !== motion) return;
+        group.hidden = !open;
+        groupAnimations.delete(index);
+      }).catch(() => {});
+    };
+    const showSection = (id, area, animate = true) => {
+      const next = views.find(view => view.dataset.libraryView === id);
+      if (!next) return;
       lastSection.set(area, id);
-      areas.forEach((button, index) => {
-        button.setAttribute('aria-expanded', String(index === area));
-        library.querySelector('#cx-library-group-' + index).hidden = index !== area;
-      });
       sections.forEach(button => button.setAttribute('aria-current', String(button.dataset.librarySection === id)));
-      views.forEach(view => { view.hidden = view.dataset.libraryView !== id; });
-      areaSelect.value = String(area);
-      sectionSelect.replaceChildren(...groupSections(area).map(button => {
-        const option = document.createElement('option');
-        option.value = button.dataset.librarySection;
-        option.textContent = button.textContent.trim();
-        return option;
-      }));
-      sectionSelect.value = id;
+      if (selected === id && !viewAnimation) return;
+      selected = id;
+      const currentRevision = ++revision;
+      if (viewAnimation) { viewAnimation.cancel(); viewAnimation = null; }
+      const current = views.find(view => !view.hidden);
+      const reveal = () => {
+        if (currentRevision !== revision) return;
+        views.forEach(view => { view.hidden = view !== next; });
+        if (animate && !reduced.matches && next.animate) {
+          viewAnimation = next.animate([
+            { opacity: 0, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+          viewAnimation.finished.then(() => { if (currentRevision === revision) viewAnimation = null; }).catch(() => {});
+        }
+      };
+      if (current && current !== next && animate && !reduced.matches && current.animate) {
+        viewAnimation = current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' });
+        viewAnimation.finished.then(() => {
+          if (currentRevision !== revision) return;
+          viewAnimation.cancel(); viewAnimation = null; reveal();
+        }).catch(() => {});
+      } else reveal();
     };
     const showArea = index => {
-      const first = groupSections(index)[0];
-      if (first) showSection(lastSection.get(index) || first.dataset.librarySection, index);
+      if (openArea === index) {
+        setGroup(index, false); openArea = null; return;
+      }
+      if (openArea !== null) setGroup(openArea, false);
+      openArea = index;
+      setGroup(index, true);
+      const id = lastSection.get(index) || groups[index].querySelector('[data-library-section]')?.dataset.librarySection;
+      if (id) showSection(id, index);
     };
+    groups.forEach((group, index) => setGroup(index, index === 0, false));
+    if (selected) lastSection.set(0, selected);
     areas.forEach((button, index) => button.addEventListener('click', () => showArea(index)));
     sections.forEach(button => button.addEventListener('click', () => {
-      const area = Number(button.closest('.cx-library-group').querySelector('[data-library-area]').dataset.libraryArea);
+      const area = groups.findIndex(group => group.contains(button));
       showSection(button.dataset.librarySection, area);
     }));
-    areaSelect.addEventListener('change', () => showArea(Number(areaSelect.value)));
-    sectionSelect.addEventListener('change', () => showSection(sectionSelect.value, Number(areaSelect.value)));
-    showArea(0);
   }
 
   const zoom = page.querySelector('.cx-zoom-dialog');
