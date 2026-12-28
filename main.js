@@ -511,12 +511,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const panel = document.createElement('aside');
     panel.id = 'profilePdfPanel';
     panel.className = 'profile-pdf';
-    panel.setAttribute('aria-label', 'Spin off PDF');
+    panel.setAttribute('aria-label', 'Spin-off PDF');
     panel.innerHTML = `
       <div class="profile-pdf-bar">
         <button type="button" class="profile-pdf-toggle" aria-expanded="false" aria-controls="profilePdfContent">
           <span class="profile-pdf-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i><b><i class="bi bi-download"></i></b></span>
-          <span>Spin off PDF</span>
+          <span>Spin-off PDF</span>
         </button>
         <button type="button" class="profile-pdf-close" aria-label="Chiudi il pannello PDF"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
       </div>
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="profile-pdf-inner">
           <div class="profile-pdf-step" data-step="intro">
             <p>Il mio portfolio, in formato PDF</p>
-            <button type="button" class="profile-pdf-action">Scarica lo spin off <i class="bi bi-download" aria-hidden="true"></i></button>
+            <button type="button" class="profile-pdf-action">Scarica lo spin-off <i class="bi bi-download" aria-hidden="true"></i></button>
           </div>
           <div class="profile-pdf-step" data-step="confirm" hidden>
             <p>Vuoi scaricare il PDF?</p>

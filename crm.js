@@ -70,12 +70,30 @@
         groupAnimations.delete(index);
       }).catch(() => {});
     };
-    const showSection = (id, area, animate = true) => {
+    const scrollToView = view => {
+      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      requestAnimationFrame(() => {
+        if (view.hidden) return;
+        const navbar = document.querySelector('.navbar');
+        const rect = navbar?.getBoundingClientRect();
+        const header = navbar && getComputedStyle(navbar).position;
+        const offset = rect && (header === 'fixed' || header === 'sticky') && rect.top < 40
+          ? Math.max(0, rect.bottom) + 12 : 18;
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + view.getBoundingClientRect().top - offset),
+          behavior: reduced.matches ? 'auto' : 'smooth'
+        });
+      });
+    };
+    const showSection = (id, area, animate = true, shouldScroll = false) => {
       const next = views.find(view => view.dataset.libraryView === id);
       if (!next) return;
       lastSection.set(area, id);
       sections.forEach(button => button.setAttribute('aria-current', String(button.dataset.librarySection === id)));
-      if (selected === id && !viewAnimation) return;
+      if (selected === id && !viewAnimation) {
+        if (shouldScroll) scrollToView(next);
+        return;
+      }
       selected = id;
       const currentRevision = ++revision;
       if (viewAnimation) { viewAnimation.cancel(); viewAnimation = null; }
@@ -84,6 +102,7 @@
         if (currentRevision !== revision) return;
         views.forEach(view => { view.hidden = view !== next; });
         scheduleBadgeFit();
+        if (shouldScroll) scrollToView(next);
         if (animate && !reduced.matches && next.animate) {
           viewAnimation = next.animate([
             { opacity: 0, transform: 'translateY(12px)' },
@@ -115,7 +134,7 @@
     areas.forEach((button, index) => button.addEventListener('click', () => showArea(index)));
     sections.forEach(button => button.addEventListener('click', () => {
       const area = groups.findIndex(group => group.contains(button));
-      showSection(button.dataset.librarySection, area);
+      showSection(button.dataset.librarySection, area, true, true);
     }));
   }
 
