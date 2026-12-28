@@ -13,10 +13,10 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
   <link href="style.css?v=pdf-steps-3" rel="stylesheet">
-  <link href="risultati.css?v=results-2026-1" rel="stylesheet">
+  <link href="risultati.css?v=results-motion-2" rel="stylesheet">
   <link href="mobile-nav.css?v=brand-home-1" rel="stylesheet">
   <link href="back-to-top.css?v=1" rel="stylesheet">
-  <link href="site-refinements.css?v=4" rel="stylesheet">
+  <link href="site-refinements.css?v=shared-hero-7" rel="stylesheet">
   <link href="forecast-info.css?v=1" rel="stylesheet">
 </head>
 <body class="results-page" id="top">
@@ -80,9 +80,9 @@
             <a class="rp-action" href="#dashboard">Esplora i dati <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
           </div>
           <div class="rp-hero-panel">
-            <div class="rp-panel-top"><span>Fatturato individuale</span><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
-            <div class="rp-hero-value">438.332,12 <span>€</span></div>
-            <p class="rp-panel-note">Consuntivo 2026 · +167,8% vs 2025</p>
+            <div class="rp-panel-top"><span>Fatturato generato</span><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
+            <div class="rp-hero-value">1.427.029,12 <span>€</span></div>
+            <p class="rp-panel-note">Totale 2022–2026</p>
             <div class="rp-mini-bars" role="img" aria-label="Fatturato dal 2022 al 2026: 215.000, 351.000, 259.000, 163.697 e 438.332,12 euro.">
               <div><span style="--bar:49.1%"></span><small>2022</small></div>
               <div><span style="--bar:80.1%"></span><small>2023</small></div>
@@ -110,7 +110,7 @@
         <article class="rp-card rp-feature">
           <div class="rp-card-head">
             <div><h3>Fatturato per anno</h3><p>Valori in euro, dal 2022 al 2026.</p></div>
-            <div class="rp-legend"><span><i class="rp-key"></i> Consuntivo</span></div>
+            
           </div>
           <p class="rp-yoy"><i class="bi bi-arrow-up-right" aria-hidden="true"></i> +167,8% <span>vs 2025</span></p>
           <div class="rp-chart rp-chart-wide"><canvas id="fatturatoChart" role="img" aria-label="Grafico del fatturato annuale. Dati disponibili con il pulsante Dettagli."></canvas></div>
@@ -129,7 +129,7 @@
           <article class="rp-card">
             <div class="rp-card-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Clienti gestiti</h3><p>Portafoglio attivo per anno.</p></div></div>
-            <p class="rp-yoy rp-yoy-down"><i class="bi bi-arrow-down-right" aria-hidden="true"></i> −27,9% <span>vs 2025</span></p>
+            
           <div class="rp-chart"><canvas id="clientiChart" role="img" aria-label="Grafico dei clienti gestiti per anno."></canvas></div>
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="clientiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Clienti gestiti"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
@@ -144,7 +144,7 @@
             <div class="rp-card-icon"><i class="bi bi-chat-quote" aria-hidden="true"></i></div>
             <div class="rp-card-head"><div><h3>Riscontro dei clienti</h3><p>Recensioni positive e soddisfazione.</p></div></div>
             <div class="rp-review-value">45</div><p class="rp-review-label">Recensioni positive</p>
-            <div class="rp-review-score"><span>Tasso di soddisfazione</span><strong>&gt; 97%</strong></div>
+            <ul class="rp-review-history" aria-label="Recensioni positive per anno"><li><div><span>2022</span><strong>11</strong></div><b style="--bar:45.8%" aria-hidden="true"></b></li><li><div><span>2023</span><strong>6</strong></div><b style="--bar:25%" aria-hidden="true"></b></li><li><div><span>2024</span><strong>24</strong></div><b style="--bar:100%" aria-hidden="true"></b></li></ul><p class="rp-review-unassigned">Altre 4 recensioni senza anno indicato.</p><div class="rp-review-score"><span>Tasso di soddisfazione</span><strong>&gt; 97%</strong></div>
           </article>
         </div>
       </div>
@@ -196,9 +196,11 @@
             <div class="rp-card-footer"><button type="button" class="rp-data-trigger" data-chart="pagamentiChart" aria-haspopup="dialog" aria-label="Dettagli del grafico: Modalità di incasso"><i class="bi bi-table" aria-hidden="true"></i><span>Dettagli</span><i class="bi bi-arrow-up-right rp-trigger-arrow" aria-hidden="true"></i></button></div>
           </article>
         </div>
+        
         <p class="rp-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> <em>I dati sono indicativi e arrotondati, a scopo illustrativo e non sono comunicazioni ufficiali dell’azienda. L’incidenza 2026 prevista sul fatturato è previsionale.</em></p>
       </div>
     </section>
+    <div class="rp-shell"><section class="rp-next" aria-labelledby="rp-next-title"><div><h2 id="rp-next-title">Vuoi leggere le recensioni?</h2><p>Scopri le testimonianze dei clienti nella pagina dedicata.</p></div><a class="rp-action" href="recensioni.html">Vai alle recensioni <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></section></div>
   </main>
   <dialog class="rp-dialog" id="rpDataDialog" aria-labelledby="rp-dialog-title" aria-describedby="rp-dialog-description">
     <div class="rp-dialog-inner">
@@ -224,7 +226,7 @@
   <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
   <script src="main.js?v=spin-off-download-2"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="risultati.js?v=incidence-2026-1"></script>
+  <script src="risultati.js?v=results-motion-2"></script>
   <script src="forecast-info.js?v=1"></script>
 </body>
 </html>
