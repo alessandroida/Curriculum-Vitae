@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div><button type="button" class="profile-pdf-accept">Conferma</button><button type="button" class="profile-pdf-cancel">Annulla</button></div>
           </div>
           <div class="profile-pdf-step" data-step="status" hidden>
-            <p role="status">Il PDF sarà disponibile prossimamente.</p>
+            <p role="status">Download avviato.</p>
             <button type="button" class="profile-pdf-cancel">Chiudi avviso</button>
           </div>
         </div>
@@ -591,7 +591,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (reduced.matches) panel.remove(); else setTimeout(() => panel.remove(), 220);
     });
     panel.querySelector('.profile-pdf-action').addEventListener('click', () => changeStep('confirm'));
-    panel.querySelector('.profile-pdf-accept').addEventListener('click', () => changeStep('status'));
+    panel.querySelector('.profile-pdf-accept').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = 'downloads/Dietro-le-quinte-Il-backstage-della-mia-crescita.pdf';
+      link.download = 'Dietro le quinte - Il backstage della mia crescita.pdf';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      changeStep('status');
+    });
     panel.querySelectorAll('.profile-pdf-cancel').forEach(button => button.addEventListener('click', () => changeStep('intro')));
     panel.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
