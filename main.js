@@ -611,3 +611,58 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();
+
+
+/* Animate overview results when each group enters the viewport. */
+(() => {
+  const init = () => {
+    const section = document.querySelector('.home-page #risultati.results-refined');
+    if (!section || !('IntersectionObserver' in window)) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+    const animate = element => {
+      const original = element.textContent;
+      const match = original.match(/[\d.]+(?:,\d+)?/);
+      if (!match) return;
+      const number = match[0];
+      const decimals = (number.split(',')[1] || '').length;
+      const target = Number(number.replace(/\./g, '').replace(',', '.'));
+      if (!Number.isFinite(target)) return;
+      const prefix = original.slice(0, match.index);
+      const suffix = original.slice(match.index + number.length);
+      const format = new Intl.NumberFormat('it-IT', {
+        minimumFractionDigits: decimals, maximumFractionDigits: decimals
+      });
+      const value = document.createElement('span');
+      value.setAttribute('aria-hidden', 'true');
+      const accessible = document.createElement('span');
+      accessible.className = 'visually-hidden';
+      accessible.textContent = original;
+      element.replaceChildren(value, accessible);
+      const start = performance.now();
+      const frame = now => {
+        const progress = Math.min((now - start) / 1350, 1);
+        if (progress === 1 || reduced.matches) {
+          element.textContent = original;
+          return;
+        }
+        const eased = 1 - Math.pow(1 - progress, 3);
+        value.textContent = prefix + format.format(target * eased) + suffix;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.querySelectorAll(
+          '.results-current-main > strong, .results-current-metrics strong, .results-incidence > span:first-child b, .history-value, .history-panel dd'
+        ).forEach(animate);
+      });
+    }, { threshold: 0.12 });
+    section.querySelectorAll('.results-current, .history-panel').forEach(group => observer.observe(group));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
