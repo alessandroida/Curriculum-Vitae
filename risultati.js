@@ -49,7 +49,7 @@
         const name = document.createElement('th');
         name.scope = 'row';
         const text = document.createElement('span');
-        text.textContent = index === metric.forecastIndex ? label + ' (previsionale)' : label;
+        text.textContent = label;
         const track = document.createElement('span');
         track.className = 'rp-dialog-track';
         track.setAttribute('aria-hidden', 'true');
@@ -106,17 +106,34 @@
     if (value && value.firstChild && value.firstChild.nodeType === Node.TEXT_NODE) {
       const valueText = value.firstChild;
       value.setAttribute('role', 'img');
-      value.setAttribute('aria-label', '438.332,12 euro');
+      value.setAttribute('aria-label', '1.427.029,12 euro');
       const start = performance.now();
       const count = now => {
         const progress = Math.min((now - start) / 850, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        valueText.nodeValue = decimalNumber.format(438332.12 * eased) + ' ';
+        valueText.nodeValue = decimalNumber.format(1427029.12 * eased) + ' ';
         if (progress < 1 && !motionPreference.matches) requestAnimationFrame(count);
-        else valueText.nodeValue = '438.332,12 ';
+        else valueText.nodeValue = '1.427.029,12 ';
       };
       requestAnimationFrame(count);
     }
+  }
+
+  // Grow the small bar charts as they enter the viewport.
+  if (!motionPreference.matches && 'IntersectionObserver' in window) {
+    const bars = document.querySelectorAll('.rp-mini-bars, .rp-bars, .rp-review-history');
+    const barObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('rp-graph-pending');
+        entry.target.classList.add('rp-graph-visible');
+        barObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    bars.forEach(bar => {
+      bar.classList.add('rp-graph-pending');
+      barObserver.observe(bar);
+    });
   }
 
   if (typeof Chart === 'undefined') {
@@ -130,7 +147,7 @@
   const grid = 'rgba(0,63,91,.09)';
   const base = {
     responsive: true, maintainAspectRatio: false,
-    animation: reducedMotion ? false : { duration: 650 },
+    animation: reducedMotion ? false : { duration: 1250, easing: 'easeOutQuart', animateRotate: true, animateScale: true },
     interaction: { intersect: false, mode: 'index' },
     plugins: {
       legend: { display: false },
@@ -173,7 +190,7 @@
         }
         chartObserver.unobserve(entry.target);
       });
-    }, { rootMargin: '100px 0px' })
+    }, { threshold: 0.12 })
     : null;
   const pendingCharts = new Map();
   function makeChart(id, config) {
@@ -235,7 +252,7 @@
       key.setAttribute('aria-hidden', 'true');
       const value = document.createElement('strong');
       value.textContent = metric.format(metric.values[index]);
-      item.append(key, document.createTextNode(index === metric.forecastIndex ? label + ' (previsionale)' : label), value);
+      item.append(key, document.createTextNode(label), value);
       legend.append(item);
     });
     canvas.parentElement.after(legend);
@@ -247,7 +264,7 @@
         ...(type === 'doughnut' ? { cutout: '62%' } : { scales: { r: { ticks: { display: false }, grid: { color: grid } } } }),
         plugins: {
           ...base.plugins,
-          tooltip: { ...base.plugins.tooltip, callbacks: { label: c => c.label + (c.dataIndex === metric.forecastIndex ? ' (previsionale)' : '') + ': ' + metric.format(c.raw) } }
+          tooltip: { ...base.plugins.tooltip, callbacks: { label: c => c.label + ': ' + metric.format(c.raw) } }
         }
       }
     });
