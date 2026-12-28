@@ -503,6 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Shared profile PDF panel */
 (() => {
+  const assetBase = new URL('.', document.currentScript?.src || document.baseURI);
   const init = () => {
     const key = 'profile-pdf-dismissed';
     try { if (sessionStorage.getItem(key)) return; } catch (_) {}
@@ -593,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.querySelector('.profile-pdf-action').addEventListener('click', () => changeStep('confirm'));
     panel.querySelector('.profile-pdf-accept').addEventListener('click', () => {
       const link = document.createElement('a');
-      link.href = 'downloads/Dietro-le-quinte-Il-backstage-della-mia-crescita.pdf';
+      link.href = new URL('downloads/Dietro-le-quinte-Il-backstage-della-mia-crescita.pdf', assetBase).href;
       link.download = 'Dietro le quinte - Il backstage della mia crescita.pdf';
       document.body.append(link);
       link.click();
