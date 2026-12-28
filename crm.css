@@ -806,3 +806,13 @@
   .crm-page .cx-context-heading { max-width: none; }
   .crm-page .cx-context-heading > p:last-child { text-wrap: balance; }
 }
+
+/* Preview remains visible until the visitor requests playback. */
+.crm-page .cx-video-launch { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:#001b2a; cursor:pointer; }
+.crm-page .cx-video-launch[hidden], .crm-page .cx-video-status[hidden] { display:none; }
+.crm-page .cx-video-launch img { display:block; width:100%; height:100%; object-fit:contain; }
+.crm-page .cx-video-launch span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid #ffffff80; border-radius:999px; background:#002c41ed; color:white; white-space:nowrap; font-weight:700; box-shadow:0 4px 18px #001b2a55; transition:background .2s,box-shadow .2s; }
+.crm-page .cx-video-launch span i { font-size:1.35em; }
+.crm-page .cx-video-launch:hover span, .crm-page .cx-video-launch:focus-visible span { background:#07536a; box-shadow:0 4px 20px #001b2a88; }
+.crm-page .cx-video-launch:focus-visible { outline:3px solid #73d5e4; outline-offset:-4px; }
+.crm-page .cx-video-status { position:absolute; bottom:8px; left:8px; right:8px; padding:6px; background:#002c41; color:white; text-align:center; }
