@@ -10,7 +10,7 @@
     fatturatoChart: { labels: years, values: [215000, 351000, 259000, 163697, 438332.12], unit: '€', format: v => exactEuro.format(v) },
     clientiChart: { labels: years, values: [77, 73, 67, 61, 44], unit: 'Clienti', format: v => number.format(v) },
     contrattiChart: { labels: years, values: [80, 75, 69, 38, 74], unit: 'Contratti', format: v => number.format(v) },
-    incidenzaChart: { labels: ['2022', '2023', '2024', '2025', '2026'], values: [21, 27, 23, 20, 32], forecastIndex: 4, unit: 'Incidenza', format: v => v + '%' },
+    incidenzaChart: { labels: ['2022', '2023', '2024', '2025', '2026'], values: [21, 27, 23, 16, 32], forecastIndex: 4, unit: 'Incidenza', format: v => v + '%' },
     ticketChart: { labels: years, values: [5100, 4700, 3800, 4300, 5900], unit: '€', format: v => euro.format(v) },
     pagamentiChart: { labels: ['Alla firma', 'A 60 giorni', 'A 30 giorni', 'A 90 giorni', 'Altro'], values: [63, 23, 10, 2, 2], unit: 'Quota', format: v => v + '%' }
   };

@@ -299,3 +299,11 @@ html:has(.results-page) { scrollbar-gutter: stable; }
     transform-origin: left center; animation: rp-fill 1.1s cubic-bezier(.22,1,.36,1) both;
   }
 }
+
+/* Confronto tra le due incidenze più recenti */
+.results-page .rp-incidence-latest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}

@@ -6,9 +6,9 @@ import re
 import sys
 
 SITE = Path(sys.argv[1])
-ROUTES = ("panoramica", "skills", "progetti", "crm", "risultati", "recensioni")
+ROUTES = ("panoramica", "competenze", "progetti", "crm", "risultati", "recensioni")
 PAGES = {"index.html": "./", **{name + ".html": name + "/" for name in ROUTES},
-         "crm-suite.html": "crm/"}
+         "crm-suite.html": "crm/", "skills.html": "competenze/"}
 ATTR = re.compile(r'''(?P<key>\b(?:href|src|poster|data-image|data-video-src|data-video-poster|data-src|data-poster)\s*=\s*)(?P<quote>["'])(?P<url>.*?)(?P=quote)''', re.I)
 
 def clean_link(url):
@@ -53,6 +53,11 @@ for name in ROUTES:
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(rewrite(sources[source], nested=True), encoding="utf-8")
     (SITE / source).write_text(redirect(name + "/"), encoding="utf-8")
+
+# Keep both historical Skills URLs working after the route rename.
+(SITE / "skills.html").write_text(redirect("competenze/"), encoding="utf-8")
+(SITE / "skills").mkdir(exist_ok=True)
+(SITE / "skills" / "index.html").write_text(redirect("../competenze/"), encoding="utf-8")
 
 if "index.html" not in sources:
     raise SystemExit("Pagina iniziale mancante")
