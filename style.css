@@ -3634,28 +3634,3 @@ body:has(dialog[open]) .profile-pdf, body:has(.mobile-menu.open) .profile-pdf { 
   .profile-pdf { width: 174px; }
   .profile-pdf.is-open { width: 270px; }
 }
-
-/* Download del curriculum */
-.home-page .contact-refined-actions a.cv-download {
-    background: #c84724;
-    color: #fff;
-    border: 1px solid transparent;
-    opacity: 1;
-    box-shadow: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background-color .2s ease, transform .2s ease;
-}
-.home-page .contact-refined-actions a.cv-download:hover {
-    background: #a9381b;
-    color: #fff;
-    transform: translateY(-2px);
-}
-.home-page .contact-refined-actions a.cv-download:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-}
-.home-page .contact-refined-actions a.cv-download:active { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) {
-    .home-page .contact-refined-actions a.cv-download { transition: none; }
-}
