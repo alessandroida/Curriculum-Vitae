@@ -579,9 +579,14 @@ document.addEventListener('DOMContentLoaded', () => {
       busy = false;
       (next.querySelector('button') || toggle).focus({ preventScroll: true });
     };
+    const closeOnOutside = event => {
+      if (panel.classList.contains('is-open') && !panel.contains(event.target)) expand(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutside, true);
     toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
     panel.querySelector('.profile-pdf-close').addEventListener('click', () => {
       try { sessionStorage.setItem(key, '1'); } catch (_) {}
+      document.removeEventListener('pointerdown', closeOnOutside, true);
       panel.classList.add('is-dismissed'); panel.inert = true;
       if (reduced.matches) panel.remove(); else setTimeout(() => panel.remove(), 220);
     });
