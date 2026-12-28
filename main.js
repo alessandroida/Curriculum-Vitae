@@ -521,22 +521,33 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div id="profilePdfContent" class="profile-pdf-content" inert aria-hidden="true">
         <div class="profile-pdf-inner">
-          <p>Il mio portfolio, in formato PDF</p>
-          <button type="button" class="profile-pdf-action">Scarica lo spin off <i class="bi bi-download" aria-hidden="true"></i></button>
-          <div class="profile-pdf-confirm" hidden>
-            <p>Vuoi scaricare il PDF del percorso professionale?</p>
+          <div class="profile-pdf-step" data-step="intro">
+            <p>Il mio portfolio, in formato PDF</p>
+            <button type="button" class="profile-pdf-action">Scarica lo spin off <i class="bi bi-download" aria-hidden="true"></i></button>
+          </div>
+          <div class="profile-pdf-step" data-step="confirm" hidden>
+            <p>Vuoi scaricare il PDF?</p>
             <div><button type="button" class="profile-pdf-accept">Conferma</button><button type="button" class="profile-pdf-cancel">Annulla</button></div>
           </div>
-          <p class="profile-pdf-status" role="status" hidden></p>
+          <div class="profile-pdf-step" data-step="status" hidden>
+            <p role="status">Il PDF sarà disponibile prossimamente.</p>
+            <button type="button" class="profile-pdf-cancel">Chiudi avviso</button>
+          </div>
         </div>
       </div>`;
     document.body.append(panel);
     const toggle = panel.querySelector('.profile-pdf-toggle');
     const content = panel.querySelector('.profile-pdf-content');
-    const action = panel.querySelector('.profile-pdf-action');
-    const confirm = panel.querySelector('.profile-pdf-confirm');
-    const status = panel.querySelector('.profile-pdf-status');
-    const reset = () => { confirm.hidden = true; status.hidden = true; action.hidden = false; };
+    const inner = panel.querySelector('.profile-pdf-inner');
+    const steps = [...panel.querySelectorAll('.profile-pdf-step')];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let step = 'intro', generation = 0, busy = false;
+    const reset = () => {
+      generation++; busy = false;
+      inner.getAnimations().forEach(animation => animation.cancel());
+      steps.forEach(node => { node.getAnimations().forEach(animation => animation.cancel()); node.hidden = node.dataset.step !== 'intro'; });
+      step = 'intro';
+    };
     const expand = open => {
       toggle.setAttribute('aria-expanded', String(open));
       content.inert = !open;
@@ -544,26 +555,42 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.classList.toggle('is-open', open);
       if (!open) reset();
     };
+    const changeStep = async target => {
+      if (busy || target === step) return;
+      busy = true;
+      const ticket = ++generation;
+      const old = steps.find(node => node.dataset.step === step);
+      const next = steps.find(node => node.dataset.step === target);
+      const height = inner.getBoundingClientRect().height;
+      if (!reduced.matches && old.animate) {
+        const exit = old.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-5px)' }], { duration: 120, fill: 'forwards', easing: 'ease-in' });
+        try { await exit.finished; } catch (_) { return; }
+        if (ticket !== generation) return;
+        exit.cancel();
+      }
+      old.hidden = true; next.hidden = false; step = target;
+      if (!reduced.matches && next.animate) {
+        const end = inner.getBoundingClientRect().height;
+        inner.animate([{ height: height + 'px', overflow: 'hidden' }, { height: end + 'px', overflow: 'hidden' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+        const enter = next.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+        try { await enter.finished; } catch (_) { return; }
+      }
+      if (ticket !== generation) return;
+      busy = false;
+      (next.querySelector('button') || toggle).focus({ preventScroll: true });
+    };
     toggle.addEventListener('click', () => expand(toggle.getAttribute('aria-expanded') !== 'true'));
     panel.querySelector('.profile-pdf-close').addEventListener('click', () => {
       try { sessionStorage.setItem(key, '1'); } catch (_) {}
-      panel.classList.add('is-dismissed');
-      panel.inert = true;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) panel.remove();
-      else setTimeout(() => panel.remove(), 220);
+      panel.classList.add('is-dismissed'); panel.inert = true;
+      if (reduced.matches) panel.remove(); else setTimeout(() => panel.remove(), 220);
     });
-    action.addEventListener('click', () => {
-      action.hidden = true; status.hidden = true; confirm.hidden = false;
-      panel.querySelector('.profile-pdf-accept').focus();
-    });
-    panel.querySelector('.profile-pdf-cancel').addEventListener('click', () => { reset(); action.focus(); });
-    panel.querySelector('.profile-pdf-accept').addEventListener('click', () => {
-      confirm.hidden = true; status.textContent = 'Il PDF sarà disponibile prossimamente.';
-      status.hidden = false; action.hidden = false; action.focus();
-    });
+    panel.querySelector('.profile-pdf-action').addEventListener('click', () => changeStep('confirm'));
+    panel.querySelector('.profile-pdf-accept').addEventListener('click', () => changeStep('status'));
+    panel.querySelectorAll('.profile-pdf-cancel').forEach(button => button.addEventListener('click', () => changeStep('intro')));
     panel.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (!confirm.hidden) { reset(); action.focus(); }
+      if (step !== 'intro') changeStep('intro');
       else { expand(false); toggle.focus(); }
     });
   };
