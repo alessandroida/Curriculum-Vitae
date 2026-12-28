@@ -791,3 +791,18 @@
 
 .crm-page .cx-video { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
 .crm-page .cx-video video { min-width:0; min-height:0; max-width:100%; max-height:100%; }
+
+
+/* Consistent typography for CRM descriptions */
+.crm-page .cx-view-header > p:not(.cx-view-kicker) {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--cx-muted);
+  font-size: clamp(.92rem, 1.15vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+@media (min-width: 992px) {
+  .crm-page .cx-context-heading { max-width: none; }
+  .crm-page .cx-context-heading > p:last-child { text-wrap: balance; }
+}
