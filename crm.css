@@ -779,3 +779,6 @@
   border-radius:6px; padding:7px 10px; background:#fff;
   border:1px solid var(--border-light); color:var(--text-primary);
 }
+
+/* Titolo delle funzionalità */
+.crm-page .cx-view-features h4 { color: #003f5b; }
