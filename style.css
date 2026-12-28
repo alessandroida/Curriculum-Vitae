@@ -3623,3 +3623,14 @@ body:has(dialog[open]) .profile-pdf, body:has(.mobile-menu.open) .profile-pdf { 
 @media (prefers-reduced-motion: reduce) {
   .profile-pdf, .profile-pdf-content { transition: none; }
 }
+
+/* Keep the compact PDF label on one line */
+.profile-pdf { width: 184px; }
+.profile-pdf-toggle > span:last-child { white-space: nowrap; }
+.profile-pdf-icon { flex-shrink: 0; }
+.profile-pdf-step[hidden] { display: none !important; }
+.profile-pdf-step { min-width: 0; }
+@media (max-width: 767.98px) {
+  .profile-pdf { width: 174px; }
+  .profile-pdf.is-open { width: 270px; }
+}
