@@ -141,24 +141,30 @@
   }
 
   const videoFrame = page.querySelector('[data-cx-video]');
-  if (videoFrame && videoFrame.dataset.videoSrc.trim()) {
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = 'auto';
-    video.setAttribute('aria-label', 'Video dimostrativo del CRM');
-    if (videoFrame.dataset.videoPoster.trim()) video.poster = videoFrame.dataset.videoPoster.trim();
-    const placeholder = videoFrame.querySelector('.cx-video-placeholder');
-    video.addEventListener('error', () => {
-      video.remove();
-      if (placeholder) {
-        placeholder.querySelector('p').textContent = 'Il video non è al momento disponibile.';
-        videoFrame.append(placeholder);
-      }
-    }, { once: true });
-    if (placeholder) placeholder.remove();
-    video.src = videoFrame.dataset.videoSrc.trim();
-    videoFrame.append(video);
+  const launch = videoFrame?.querySelector('.cx-video-launch');
+  const videoStatus = videoFrame?.querySelector('.cx-video-status');
+  if (launch && videoFrame.dataset.videoSrc.trim()) {
+    launch.addEventListener('click', () => {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-label', 'Video dimostrativo del CRM');
+      if (videoFrame.dataset.videoPoster.trim()) video.poster = videoFrame.dataset.videoPoster.trim();
+      if (videoStatus) videoStatus.hidden = true;
+      launch.hidden = true;
+      videoFrame.append(video);
+      video.addEventListener('error', () => {
+        video.remove();
+        launch.hidden = false;
+        if (videoStatus) {
+          videoStatus.textContent = 'Impossibile caricare il video. Riprova.';
+          videoStatus.hidden = false;
+        }
+      }, { once: true });
+      video.src = videoFrame.dataset.videoSrc.trim();
+      video.play().catch(() => { /* The native controls remain available. */ });
+    });
   }
 
   const counters = [...page.querySelectorAll('[data-cx-count]')];
