@@ -726,3 +726,93 @@
     to { opacity: 1; translate: 0 0; }
   }
 }
+
+
+/* Compact CRM explorer */
+.crm-page .cx-mobile-picker { display:none !important; }
+.crm-page .cx-view { min-width:0; }
+.crm-page .cx-library-items { box-sizing:border-box; }
+@media (min-width:761px) {
+  .crm-page .cx-view {
+    display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:16px 20px; align-items:start; padding:clamp(16px,1.8vw,26px);
+  }
+  .crm-page .cx-view-header { grid-column:1 / -1; margin:0; }
+  .crm-page .cx-view-header h3 { font-size:clamp(1.5rem,2.4vw,2.1rem); }
+  .crm-page .cx-view-header > p:last-child { font-size:.92rem; line-height:1.5; }
+  .crm-page .cx-screen { padding:9px; }
+  .crm-page .cx-view-features { margin:0; padding:0; border:0; }
+  .crm-page .cx-view-features .cx-feature-list { grid-template-columns:1fr; gap:7px; }
+  .crm-page .cx-view-features .cx-feature-list li { padding:7px 9px; }
+  .crm-page .cx-view-features .cx-feature-list li span { font-size:.79rem; line-height:1.4; }
+}
+@media (max-width:760px) {
+  .crm-page .cx-library { display:block; position:static; max-height:none; overflow:visible; }
+  .crm-page .cx-library-heading { padding:12px; }
+  .crm-page .cx-library-groups { padding:5px 8px; }
+  .crm-page .cx-library-area { min-height:40px; }
+  .crm-page .cx-library-items button { min-height:36px; }
+  .crm-page .cx-view { padding:14px; }
+}
+
+/* CRM features */
+.crm-page .cx-feature-chips { display:flex; flex-wrap:wrap; align-content:flex-start; gap:9px; }
+.crm-page .cx-feature-chips span {
+  display:inline-flex; align-items:center; gap:6px; padding:7px 13px;
+  border:1px solid color-mix(in srgb, var(--second) 20%, rgba(255,255,255,.7));
+  border-radius:var(--radius-pill); background:rgba(255,255,255,.78);
+  color:var(--text-primary); font-size:.82rem; font-weight:750;
+  transition:background .2s, border-color .2s;
+}
+.crm-page .cx-feature-chips i { color:var(--second); font-size:.88rem; }
+.crm-page .cx-feature-chips span:hover { border-color:var(--second); background:color-mix(in srgb,var(--second) 6%,white); }
+@media (min-width:761px) {
+  .crm-page .cx-workspace { align-items:stretch; }
+  .crm-page .cx-library { position:static; max-height:none; height:100%; }
+  .crm-page .cx-showcase { display:grid; }
+  .crm-page .cx-view { min-height:100%; align-content:start; }
+  .crm-page .cx-view-features { padding:0; border:0; margin:0; }
+  .crm-page .cx-view-features h4 { margin:0 0 12px; }
+}
+
+.crm-page .cx-feature-chips span {
+  border-radius:6px; padding:7px 10px; background:#fff;
+  border:1px solid var(--border-light); color:var(--text-primary);
+}
+
+/* Titolo delle funzionalità */
+.crm-page .cx-view-features h4 { color: #003f5b; }
+
+/* Keep complete feature badges within the screenshot height. */
+.crm-page .cx-feature-chips > span[hidden] { display:none !important; }
+.crm-page .cx-feature-chips:not(.is-fitted) > span:nth-child(n+7) { display:none; }
+.crm-page .cx-video:has(video)::before { display:none; }
+.crm-page .cx-video video { display:block; object-fit:contain; image-rendering:auto; }
+
+.crm-page .cx-video { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.crm-page .cx-video video { min-width:0; min-height:0; max-width:100%; max-height:100%; }
+
+
+/* Consistent typography for CRM descriptions */
+.crm-page .cx-view-header > p:not(.cx-view-kicker) {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--cx-muted);
+  font-size: clamp(.92rem, 1.15vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+@media (min-width: 992px) {
+  .crm-page .cx-context-heading { max-width: none; }
+  .crm-page .cx-context-heading > p:last-child { text-wrap: balance; }
+}
+
+/* Preview remains visible until the visitor requests playback. */
+.crm-page .cx-video-launch { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:#001b2a; cursor:pointer; }
+.crm-page .cx-video-launch[hidden], .crm-page .cx-video-status[hidden] { display:none; }
+.crm-page .cx-video-launch img { display:block; width:100%; height:100%; object-fit:contain; }
+.crm-page .cx-video-launch span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid #ffffff80; border-radius:999px; background:#002c41ed; color:white; white-space:nowrap; font-weight:700; box-shadow:0 4px 18px #001b2a55; transition:background .2s,box-shadow .2s; }
+.crm-page .cx-video-launch span i { font-size:1.35em; }
+.crm-page .cx-video-launch:hover span, .crm-page .cx-video-launch:focus-visible span { background:#07536a; box-shadow:0 4px 20px #001b2a88; }
+.crm-page .cx-video-launch:focus-visible { outline:3px solid #73d5e4; outline-offset:-4px; }
+.crm-page .cx-video-status { position:absolute; bottom:8px; left:8px; right:8px; padding:6px; background:#002c41; color:white; text-align:center; }

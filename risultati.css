@@ -65,7 +65,7 @@
 .results-page .rp-mini-bars span {
   display: block; height: var(--bar); max-height: 100px;
   border-radius: 3px 3px 0 0; background: #65b5c7;
-  transform-origin: bottom; animation: rp-grow .8s cubic-bezier(.22,1,.36,1) both;
+  transform-origin: bottom;
 }
 .results-page .rp-mini-bars .rp-latest-bar span { background: var(--cta); }
 .results-page .rp-mini-bars small { color: #d3e6ed; font-size: .7rem; text-align: center; padding-bottom: 5px; }
@@ -243,14 +243,6 @@ html.rp-dialog-open { overflow: hidden; }
   animation: rp-enter .65s var(--reveal-delay, 0ms) cubic-bezier(.22,1,.36,1) both;
 }
 .rp-motion .rp-will-reveal:focus-within { opacity: 1; transform: none; }
-.rp-motion .rp-will-reveal .rp-bars li b::before { transform: scaleX(0); }
-.rp-motion .rp-revealed .rp-bars li b::before {
-  transform-origin: left center; animation: rp-fill .75s .2s cubic-bezier(.22,1,.36,1) both;
-}
-.rp-motion .rp-revealed .rp-bars li:nth-child(2) b::before { animation-delay: .26s; }
-.rp-motion .rp-revealed .rp-bars li:nth-child(3) b::before { animation-delay: .32s; }
-.rp-motion .rp-revealed .rp-bars li:nth-child(4) b::before { animation-delay: .38s; }
-.rp-motion .rp-revealed .rp-bars li:nth-child(5) b::before { animation-delay: .44s; }
 .rp-motion .rp-dialog[open] { animation: rp-dialog-enter .25s cubic-bezier(.22,1,.36,1) both; }
 .rp-motion .rp-dialog[open] .rp-dialog-track span { transform-origin: left; animation: rp-fill .5s .08s cubic-bezier(.22,1,.36,1) both; }
 @keyframes rp-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -279,3 +271,39 @@ html:has(.results-page) { scrollbar-gutter: stable; }
 .results-page .rp-yoy span { font-weight: 400; }
 .results-page .rp-yoy-down { background: #f9e9e4; color: #93452e; }
 .results-page .rp-hero-value { font-size: clamp(1.8rem, 3.6vw, 3.5rem); }
+
+/* Annual reviews and chart entrances */
+.results-page .rp-review-history {
+  display: grid; gap: 12px; padding: 0; margin: 0 0 10px; list-style: none;
+}
+.results-page .rp-review-history li > div {
+  display: flex; justify-content: space-between; gap: 12px; color: var(--main); font-size: .9rem;
+}
+.results-page .rp-review-history li > b {
+  display: block; width: var(--bar); height: 7px; margin-top: 5px; background: var(--main); border-radius: 3px;
+  transform-origin: left center;
+}
+.results-page .rp-review-unassigned { color: var(--text-secondary); font-size: .82rem; margin: 0 0 14px; }
+.results-page .rp-next {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 18px; padding: clamp(22px, 3vw, 42px); margin: 28px 0;
+  border-radius: 14px; background: linear-gradient(115deg, #003348, #07536a); color: #fff;
+}
+.results-page .rp-next h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 2.8vw, 2.4rem); color: #fff; }
+.results-page .rp-next p { margin: 0; color: #d3e6ed; }
+@media (prefers-reduced-motion: no-preference) {
+  .rp-graph-pending.rp-mini-bars span { transform: scaleY(0); }
+  .rp-graph-visible.rp-mini-bars span { animation: rp-grow 1.15s cubic-bezier(.22,1,.36,1) both; }
+  .rp-graph-pending.rp-bars li b::before, .rp-graph-pending.rp-review-history li > b { transform: scaleX(0); }
+  .rp-graph-visible.rp-bars li b::before, .rp-graph-visible.rp-review-history li > b {
+    transform-origin: left center; animation: rp-fill 1.1s cubic-bezier(.22,1,.36,1) both;
+  }
+}
+
+/* Confronto tra le due incidenze più recenti */
+.results-page .rp-incidence-latest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
