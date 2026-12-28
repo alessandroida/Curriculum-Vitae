@@ -520,3 +520,19 @@
 
 /* E-commerce testimonials use regular text weight. */
 .reviews-page #strategia blockquote p { font-weight: 400; }
+
+
+/* Presentazione delle recensioni */
+.reviews-page .rv-contact { background: #fff; padding: clamp(32px, 5vw, 64px) 0; }
+.reviews-page .rv-contact-inner {
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 12px;
+  background: linear-gradient(112deg, #002d42, #003f5b 70%, #07536a);
+  box-shadow: 0 10px 28px rgba(0, 35, 50, .09);
+}
+.reviews-page .rv-contact-inner h2 { color: #fff; }
+.reviews-page .rv-contact-inner .rv-eyebrow { color: #a7dce5; }
+.reviews-page .rv-contact-inner > div > p:not(.rv-eyebrow) { color: #d3e6ed; }
+@media (max-width: 575px) {
+  .reviews-page .rv-contact-inner { align-items: flex-start; }
+}
