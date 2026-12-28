@@ -594,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.querySelector('.profile-pdf-action').addEventListener('click', () => changeStep('confirm'));
     panel.querySelector('.profile-pdf-accept').addEventListener('click', () => {
       const link = document.createElement('a');
-      link.href = new URL('downloads/Dietro-le-quinte-Il-backstage-della-mia-crescita.pdf', assetBase).href;
+      link.href = new URL('downloads/Dietro-le-quinte-Il-backstage-della-mia-crescita.pdf?v=20261228', assetBase).href;
       link.download = 'Dietro le quinte - Il backstage della mia crescita.pdf';
       document.body.append(link);
       link.click();
