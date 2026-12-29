@@ -503,3 +503,10 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
   .projects-page .pj-kpi-value small { margin-left: 2px; font-size: .7rem; }
   .projects-page .pj-kpi-label { font-size: .73rem; }
 }
+
+/* Preview screenshots for the Wallet and commissions projects. */
+.projects-page .pj-case-preview-image {
+  display:block; width:100%; aspect-ratio:1.9; object-fit:contain;
+  margin:16px 0 0; border:1px solid #dfe3e5; border-radius:8px;
+  background:#f3f6f7;
+}
