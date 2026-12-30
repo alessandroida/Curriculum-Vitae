@@ -518,3 +518,10 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
   .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part:nth-child(3) { animation-delay: .24s; }
   .projects-page .pj-dialog[open] .pj-dialog-media { animation-delay: .28s; }
 }
+
+/* Separate the three stages from the project image on desktop. */
+@media (min-width: 992px) {
+  .projects-page .pj-dialog-parts + .pj-dialog-media {
+    margin-top: 32px;
+  }
+}

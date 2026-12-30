@@ -315,17 +315,8 @@ html:has(.results-page) { scrollbar-gutter: stable; }
 }
 .results-page .rp-yoy-up { background: #e4f2eb; }
 
-/* Compact forecast information on the results page. */
-.results-page .forecast-info-trigger {
-  position: relative; width: 18px; height: 18px;
-  font-size: 11px; border-width: 1px;
-}
-.results-page .forecast-info-trigger::before {
-  content: ""; position: absolute; inset: -5px;
-}
-.results-page .forecast-info-tooltip {
-  left: auto; right: -5px; transform: none;
-  bottom: calc(100% + 6px); max-width: min(155px, 70vw);
-  padding: 5px 8px; border-radius: 5px;
-  font-size: .68rem; line-height: 1.35;
-}
+
+body.results-page .rp-yoy-up,
+body.results-page .rp-yoy-up i,
+body.results-page .rp-yoy-up span { color: #17643a; }
+body.results-page .rp-yoy-up { background-color: #e4f2eb; }
