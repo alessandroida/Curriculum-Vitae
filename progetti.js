@@ -12,6 +12,15 @@
   const crmLink = dialog?.querySelector("#pj-crm-link");
   const placeholder = dialog?.querySelector('.pj-media-placeholder');
   const imageZoom = dialog?.querySelector('.pj-image-zoom');
+  const media = dialog?.querySelector('.pj-dialog-media');
+  const desktop = window.matchMedia('(min-width: 992px)');
+  function arrangeDialog() {
+    if (!parts || !media || !imageZoom) return;
+    if (desktop.matches) media.before(parts);
+    else imageZoom.after(parts);
+  }
+  arrangeDialog();
+  desktop.addEventListener('change', arrangeDialog);
   let opener = null;
   let backdropPressed = false;
 
