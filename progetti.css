@@ -511,17 +511,55 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
   background:#f3f6f7;
 }
 
-/* On desktop the project stages precede the image in the dialog. */
-@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
-  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part { animation-delay: .14s; }
-  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part:nth-child(2) { animation-delay: .19s; }
-  .projects-page .pj-dialog[open] .pj-dialog-parts .pj-part:nth-child(3) { animation-delay: .24s; }
-  .projects-page .pj-dialog[open] .pj-dialog-media { animation-delay: .28s; }
-}
-
-/* Separate the three stages from the project image on desktop. */
+/* Project preview and stages */
+.projects-page .pj-dialog-preview { margin: 0; min-width: 0; }
+.projects-page .pj-preview-caption { display: none; }
+.projects-page .pj-dialog-crm-link { margin-top: 20px; }
 @media (min-width: 992px) {
-  .projects-page .pj-dialog-parts + .pj-dialog-media {
-    margin-top: 32px;
+  .projects-page .pj-dialog { width: min(1120px, calc(100% - 64px)); }
+  .projects-page .pj-dialog-content {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+    gap: 20px 28px;
+    align-items: start;
+  }
+  .projects-page #pj-dialog-description { grid-column: 1 / -1; margin: 0; }
+  .projects-page .pj-dialog-preview {
+    grid-column: 1; grid-row: 2;
+    padding: 14px; border: 1px solid #d5e3e8; border-radius: 12px;
+    background: #edf5f7;
+  }
+  .projects-page .pj-preview-caption {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    color: #003f5b; font-size: .88rem; font-weight: 700;
+  }
+  .projects-page .pj-preview-caption i { font-size: 1.05rem; }
+  .projects-page .pj-dialog-media {
+    aspect-ratio: 16 / 9; border-radius: 7px; background: #dce8ed;
+  }
+  .projects-page .pj-image-zoom {
+    display: flex; justify-content: center; width: 100%; margin-top: 12px;
+    padding: 9px 8px; border: 1px solid #b9d1da; border-radius: 7px;
+    background: #fff; text-decoration: none; font-size: .82rem;
+  }
+  .projects-page .pj-image-zoom:hover { background: #dcecf2; }
+  .projects-page .pj-dialog-parts { grid-column: 2; grid-row: 2; min-width: 0; }
+  .projects-page .pj-dialog-parts .pj-parts {
+    grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0;
+  }
+  .projects-page .pj-dialog-parts .pj-part:nth-child(n) {
+    display: grid; grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px; align-content: start; padding: 15px 18px;
+  }
+  .projects-page .pj-dialog-parts .pj-part-top {
+    grid-column: 1; grid-row: 1 / 3; align-self: start;
+    flex-direction: column-reverse; gap: 5px; margin: 0;
+  }
+  .projects-page .pj-dialog-parts .pj-part h3,
+  .projects-page .pj-dialog-parts .pj-part p { grid-column: 2; }
+  .projects-page .pj-dialog-parts .pj-part h3 { margin-bottom: 5px; font-size: 1.08rem; }
+  .projects-page .pj-dialog-parts .pj-part p { margin: 0; line-height: 1.5; font-size: .94rem; }
+  .projects-page .pj-dialog-crm-link {
+    grid-column: 2; justify-self: end; margin: 0;
   }
 }
