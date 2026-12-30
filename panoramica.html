@@ -24,7 +24,7 @@
   <link href="site-refinements.css?v=shared-hero-7" rel="stylesheet">
   <link href="startup-video.css?v=1" rel="stylesheet">
   <link href="forecast-info.css?v=1" rel="stylesheet">
-  <link href="home-projects.css?v=1" rel="stylesheet">
+  <link href="home-projects.css?v=2" rel="stylesheet">
   <noscript><style>.home-work-index{display:none!important}.home-work-feature{display:block!important}.home-work-panel[hidden]{display:flex!important}.home-work-panel{border-bottom:1px solid #ffffff40}</style></noscript>
 </head>
 
@@ -426,7 +426,7 @@
             </div>
 
             <div class="home-work-showcase" data-reveal>
-                <div class="home-work-feature">
+                <div class="home-work-feature" id="home-work-feature">
                     <div class="home-work-lines" aria-hidden="true"></div>
                     <article class="home-work-panel" id="work-panel-0" role="tabpanel" aria-labelledby="work-tab-0" tabindex="0">
                         <span class="home-work-watermark" aria-hidden="true">01</span>
@@ -434,7 +434,7 @@
                         <div class="home-work-panel-copy">
                             <p class="home-work-overline">Progetto 01 <span>/ 08</span></p>
                             <h3>CRM Custom</h3>
-                            <p class="home-work-description">Creato un CRM custom costruito da zero, completo di automazioni, workflow personalizzati e integrazioni API con servizi esterni.</p>
+                            <p class="home-work-description">Sviluppato un CRM custom da zero, completo di automazioni, workflow personalizzati e integrazioni API con servizi esterni.</p>
                             <a class="home-work-crm-link" href="crm.html">Vedi dettagli CRM <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                         </div>
                     </article>
@@ -545,6 +545,20 @@
                         <span class="home-work-tab-title">Dall'idea all'impresa</span>
                         <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                     </button>
+                    </div>
+                    <div class="home-work-controls" aria-label="Navigazione progetti">
+                        <div class="home-work-position">
+                            <span class="home-work-count" aria-live="polite" aria-atomic="true">01 / 08</span>
+                            <span class="home-work-progress" aria-hidden="true"><span></span></span>
+                        </div>
+                        <div class="home-work-arrows">
+                            <button type="button" class="home-work-prev" aria-label="Progetto precedente" aria-controls="home-work-feature" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                            </button>
+                            <button type="button" class="home-work-next" aria-label="Progetto successivo" aria-controls="home-work-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -945,7 +959,7 @@
     
 
   <script src="forecast-info.js?v=1"></script>
-  <script src="home-projects.js?v=1"></script>
+  <script src="home-projects.js?v=2"></script>
 </body>
 
 </html>
