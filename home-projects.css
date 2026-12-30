@@ -83,20 +83,61 @@
   outline: 3px solid #e86b43; outline-offset: 3px;
 }
 .home-work-footer { display: flex; justify-content: flex-end; margin-top: 26px; }
+.home-work-controls { display: none; }
+.home-work-footer { justify-content: center; }
+
 @media (max-width: 767.98px) {
-  .home-page .home-work-showcase { grid-template-columns: 1fr; gap: 16px; }
-  .home-work-index { grid-row: 1; }
-  .home-work-tabs { flex-direction: row; gap: 7px; overflow-x: auto; padding: 4px 3px 10px; border: 0; scrollbar-width: thin; }
-  .home-work-tab { flex: 0 0 auto; width: auto; min-height: 42px; gap: 7px; padding: 7px 10px; border: 1px solid #b9d1da; border-radius: 8px; }
-  .home-work-tab:hover { padding-left: 10px; }
-  .home-work-number { flex-basis: auto; }
-  .home-work-tab-title { font-size: .87rem; white-space: nowrap; }
-  .home-work-tab > i { display: none; }
-  .home-page .home-work-feature { min-height: 265px; border-radius: 15px; }
-  .home-work-panel { gap: 20px; padding: 23px; }
-  .home-work-footer { justify-content: flex-start; margin-top: 18px; }
+  .home-page .home-work-showcase.is-carousel-ready { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .is-carousel-ready .home-work-index { grid-row: auto; }
+  .is-carousel-ready .home-work-index-label,
+  .is-carousel-ready .home-work-tabs { display: none; }
+  .home-page .is-carousel-ready .home-work-feature {
+    display: flex; min-height: 285px; border-radius: 17px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .is-carousel-ready .home-work-feature::-webkit-scrollbar { display: none; }
+  .is-carousel-ready .home-work-lines { display: none; }
+  .is-carousel-ready .home-work-panel,
+  .is-carousel-ready .home-work-panel[hidden] {
+    display: flex !important; flex: 0 0 100%; min-width: 0;
+    min-height: 285px; scroll-snap-align: start; scroll-snap-stop: always;
+    gap: 22px; padding: 23px; overflow: hidden;
+  }
+  .is-carousel-ready .home-work-panel::before {
+    content: ""; position: absolute; pointer-events: none;
+    width: 65%; aspect-ratio: 1; right: -25%; top: -34%;
+    border: 1px solid #a1e2ed30; border-radius: 50%;
+    box-shadow: 0 0 0 14px #70c4d014, 0 0 0 15px #a1e2ed27,
+      0 0 0 30px #70c4d010, 0 0 0 31px #a1e2ed24,
+      0 0 0 48px #70c4d00c, 0 0 0 49px #a1e2ed20;
+  }
+  .is-carousel-ready .home-work-panel.is-entering { animation: none; }
+  .is-carousel-ready .home-work-panel h3 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .is-carousel-ready .home-work-description { font-size: .95rem; line-height: 1.55; }
+  .is-carousel-ready .home-work-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 0 2px;
+  }
+  .home-work-position { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .home-work-count { color: #16465c; font-size: .8rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .home-work-progress { display: block; width: clamp(44px, 17vw, 92px); height: 4px; background: #c3dbe3; border-radius: 4px; overflow: hidden; }
+  .home-work-progress > span { display: block; height: 100%; width: 12.5%; background: #006381; border-radius: inherit; transition: width .22s ease; }
+  .home-work-arrows { display: flex; gap: 8px; }
+  .home-work-arrows button {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 1px solid #a3c6d3; border-radius: 11px; background: #fff;
+    color: #003f5b; cursor: pointer; transition: background .2s, color .2s, opacity .2s;
+  }
+  .home-work-arrows button:not(:disabled):hover { background: #003f5b; color: #fff; }
+  .home-work-arrows button:disabled { opacity: .4; cursor: default; }
+  .home-work-arrows svg { width: 21px; height: 21px; }
+  .home-work-arrows button:focus-visible, .is-carousel-ready .home-work-feature:focus-visible { outline: 3px solid #e86b43; outline-offset: 3px; }
+  .home-work-footer { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-work-panel.is-entering { animation: none; }
+  .home-work-progress > span { transition: none; }
   .home-work-tab, .home-work-tab > i, .home-work-crm-link { transition: none; }
 }
