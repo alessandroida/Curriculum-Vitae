@@ -19,25 +19,26 @@ document.addEventListener('DOMContentLoaded', () => {
         onScroll();
     }
 
-    /* ── Smooth scroll for anchor links ── */
+    /* Section navigation keeps URLs and browser history in sync. */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const id = this.getAttribute('href');
-            if (id === '#' || this.id === 'scrollTopBtn') return;
-
-            const target = document.querySelector(id);
-            if (target) {
-                e.preventDefault();
-                const offset = navbar ? navbar.offsetHeight + 30 : 80;
-                const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-
-                closeMobileMenu({ restoreFocus: false });
+        anchor.addEventListener('click', function (event) {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || this.id === 'scrollTopBtn') return;
+            const hash = this.getAttribute('href');
+            if (!hash || hash === '#') return;
+            const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (!target) return;
+            event.preventDefault();
+            if (window.location.hash !== hash) history.pushState(null, '', hash);
+            const offset = navbar ? navbar.offsetHeight + 30 : 80;
+            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+            closeMobileMenu({ restoreFocus: false });
+            window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            if (event.detail === 0) {
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
             }
         });
     });
-
-
 
     /* ── Animate progress bars on scroll ── */
     const progressBars = document.querySelectorAll('.progress-bar-fill');
