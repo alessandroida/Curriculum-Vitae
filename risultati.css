@@ -307,3 +307,16 @@ html:has(.results-page) { scrollbar-gutter: stable; }
   flex-wrap: wrap;
   gap: .45rem;
 }
+
+/* Positive annual changes share the revenue indicator's green. */
+.results-page .rp-yoy-up,
+.results-page .rp-yoy-up :is(i, span) {
+  color: #246548;
+}
+.results-page .rp-yoy-up { background: #e4f2eb; }
+
+
+body.results-page .rp-yoy-up,
+body.results-page .rp-yoy-up i,
+body.results-page .rp-yoy-up span { color: #17643a; }
+body.results-page .rp-yoy-up { background-color: #e4f2eb; }

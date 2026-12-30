@@ -510,3 +510,51 @@ html.pj-dialog-open .scroll-top-btn { visibility: hidden; }
   margin:0 0 14px; border:1px solid #dfe3e5; border-radius:8px;
   background:#f3f6f7;
 }
+
+/* Project preview and stages */
+.projects-page .pj-dialog-preview { margin: 0; min-width: 0; }
+.projects-page .pj-preview-caption { display: none; }
+.projects-page .pj-dialog-crm-link { margin-top: 20px; }
+@media (min-width: 992px) {
+  .projects-page .pj-dialog { width: min(1120px, calc(100% - 64px)); }
+  .projects-page .pj-dialog-content {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+    gap: 20px 28px;
+    align-items: stretch;
+  }
+  .projects-page #pj-dialog-description { grid-column: 1 / -1; margin: 0; }
+  .projects-page .pj-dialog-preview {
+    grid-column: 1; grid-row: 2;
+    display: flex; flex-direction: column; min-height: 0;
+    padding: 14px; border: 1px solid #d5e3e8; border-radius: 12px;
+    background: #edf5f7;
+  }
+  .projects-page .pj-preview-caption {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    color: #003f5b; font-size: .88rem; font-weight: 700;
+  }
+  .projects-page .pj-preview-caption i { font-size: 1.05rem; }
+  .projects-page .pj-dialog-media {
+    flex: 1 1 auto; min-height: 160px; aspect-ratio: auto;
+    border-radius: 7px; background: #dce8ed;
+  }
+  .projects-page .pj-image-zoom {
+    display: flex; justify-content: center; width: 100%; margin-top: 12px;
+    padding: 9px 8px; border: 1px solid #b9d1da; border-radius: 7px;
+    background: #fff; text-decoration: none; font-size: .82rem;
+  }
+  .projects-page .pj-image-zoom:hover { background: #dcecf2; }
+  .projects-page .pj-dialog-parts { grid-column: 2; grid-row: 2; min-width: 0; }
+  .projects-page .pj-dialog-parts .pj-parts {
+    height: 100%; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, 1fr); gap: 12px; margin: 0;
+  }
+  .projects-page .pj-dialog-parts .pj-part:nth-child(n) { padding: 15px 18px; }
+  .projects-page .pj-dialog-parts .pj-part-top { display: none; }
+  .projects-page .pj-dialog-parts .pj-part h3 { margin-bottom: 5px; font-size: 1.08rem; }
+  .projects-page .pj-dialog-parts .pj-part p { margin: 0; line-height: 1.5; font-size: .94rem; }
+  .projects-page .pj-dialog-crm-link {
+    grid-column: 2; justify-self: end; margin: 0;
+  }
+}

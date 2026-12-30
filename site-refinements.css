@@ -344,3 +344,12 @@
     font-size: clamp(1.55rem, 6.5vw, 2.45rem);
   }
 }
+
+/* Offset for direct section links and browser history navigation. */
+section[id] { scroll-margin-top: 100px; }
+@media (max-width: 767.98px) { section[id] { scroll-margin-top: 76px; } }
+
+/* Annual increases on the dark overview panel. */
+.home-page .results-current small.results-positive {
+  color: #a6e8b3; font-weight: 700;
+}
